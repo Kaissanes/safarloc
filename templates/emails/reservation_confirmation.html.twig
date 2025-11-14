@@ -1,0 +1,85 @@
+{# templates/emails/reservation_confirmation.html.twig #}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; background: linear-gradient(135deg, #1a56db, #3f83f8); color: white; padding: 30px; border-radius: 10px 10px 0 0; }
+        .content { background: #f8fafc; padding: 30px; border-radius: 0 0 10px 10px; }
+        .success-icon { font-size: 48px; color: #10b981; margin-bottom: 20px; }
+        .reservation-details { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid #1a56db; }
+        .detail-item { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+        .detail-item:last-child { border-bottom: none; }
+        .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 14px; }
+        .btn { display: inline-block; padding: 12px 24px; background: #1a56db; color: white; text-decoration: none; border-radius: 6px; margin: 10px 5px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎉 Réservation Confirmée !</h1>
+        <p>Votre véhicule vous attend</p>
+    </div>
+    
+    <div class="content">
+        <div style="text-align: center;">
+            <div class="success-icon">✅</div>
+            <h2 style="color: #059669;">Félicitations {{ user.fullName }} !</h2>
+            <p>Votre réservation a été confirmée et votre paiement a été traité avec succès.</p>
+        </div>
+
+        <div class="reservation-details">
+            <h3 style="color: #1a56db; margin-bottom: 20px;">Détails de votre réservation</h3>
+            
+            <div class="detail-item">
+                <span><strong>Numéro de réservation:</strong></span>
+                <span>{{ reservation.numeroReservation }}</span>
+            </div>
+            <div class="detail-item">
+                <span><strong>Véhicule:</strong></span>
+                <span>{{ vehicule.marque }} {{ vehicule.modele }}</span>
+            </div>
+            <div class="detail-item">
+                <span><strong>Dates:</strong></span>
+                <span>{{ reservation.dateDebut|date('d/m/Y') }} - {{ reservation.dateFin|date('d/m/Y') }}</span>
+            </div>
+            <div class="detail-item">
+                <span><strong>Lieu de départ:</strong></span>
+                <span>{{ reservation.lieuDepart }}</span>
+            </div>
+            <div class="detail-item">
+                <span><strong>Montant payé:</strong></span>
+                <span style="color: #1a56db; font-weight: bold;">{{ reservation.prixTotal }} €</span>
+            </div>
+        </div>
+
+        <div style="background: #f0f9ff; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h4 style="color: #1a56db; margin-bottom: 15px;">📎 Documents joints à cet email :</h4>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li><strong>Reçu de paiement</strong> - Pour vos archives</li>
+                <li><strong>Contrat de location</strong> - À conserver pendant la durée de la location</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <p><strong>Prochaine étape :</strong></p>
+            <p>Présentez-vous au lieu de départ le jour convenu avec :</p>
+            <ul style="text-align: left; display: inline-block; margin: 15px 0;">
+                <li>Votre pièce d'identité</li>
+                <li>Votre permis de conduire</li>
+                <li>Ce contrat de location</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center;">
+            <p>Des questions ? Contactez-nous :</p>
+            <p>📞(+262) 693 49 75 34 | ✉️ contact@safarloc.fr</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; {{ "now"|date("Y") }} Safarloc. Tous droits réservés.</p>
+        <p>LA REUNION, 9 RUE PIERRE MARINIER, 97438 SAINTE-MARIE</p>
+    </div>
+</body>
+</html>

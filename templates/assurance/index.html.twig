@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Assurance index{% endblock %}
+
+{% block body %}
+    <h1>Assurance index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Prix_jour</th>
+                <th>Franchise</th>
+                <th>Couverture_dommages</th>
+                <th>Couverture_vol</th>
+                <th>Assistance_24h</th>
+                <th>Vehicule_remplacement</th>
+                <th>Conducteur_supplementaire</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for assurance in assurances %}
+            <tr>
+                <td>{{ assurance.id }}</td>
+                <td>{{ assurance.nom }}</td>
+                <td>{{ assurance.description }}</td>
+                <td>{{ assurance.type }}</td>
+                <td>{{ assurance.prixJour }}</td>
+                <td>{{ assurance.franchise }}</td>
+                <td>{{ assurance.couvertureDommages }}</td>
+                <td>{{ assurance.couvertureVol }}</td>
+                <td>{{ assurance.assistance24h }}</td>
+                <td>{{ assurance.vehiculeRemplacement }}</td>
+                <td>{{ assurance.conducteurSupplementaire }}</td>
+                <td>
+                    <a href="{{ path('app_assurance_show', {'id': assurance.id}) }}">show</a>
+                    <a href="{{ path('app_assurance_edit', {'id': assurance.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="12">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_assurance_new') }}">Create new</a>
+{% endblock %}

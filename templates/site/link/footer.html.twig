@@ -1,0 +1,58 @@
+<footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Safarloc</h3>
+                    <p>
+                        SAFARLOC centralise la location de véhicules sur une seule plateforme, facilitant la mise en relation entre propriétaires (particuliers ou professionnels) et locataires pour des réservations simples, rapides et sécurisées.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        {#<li><a href="#home">Accueil</a></li>#}
+                        {#<li><a href="#vehicles">Nos Véhicules</a></li>#}
+                        {#<li><a href="#services">Services</a></li>#}
+                        {#<li><a href="#rent">Louer sa Voiture</a></li>#}
+                        {#<li><a href="#about">À Propos</a></li>#}
+                        {#<li><a href="#contact">Contact</a></li>#}
+                        <li><a href="{{ path('app_site') }}">Accueil</a></li>
+                <li><a href="{{ path('app_vehicule_location') }}" class="active">Nos Véhicules</a></li>
+                <li><a href="{{ path('app_site') }}#service">Services</a></li>
+                {#<li><a href="{{ path('app_site') }}#contact">Louer sa Voiture</a></li>#}
+                <li><a href="{{ path('app_apropos') }}">À Propos</a></li>
+                <li><a href="{{ path('app_site') }}#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Location Longue Durée</a></li>
+                        <li><a href="#">Location avec Chauffeur</a></li>
+                        <li><a href="#">Voitures de Luxe</a></li>
+                        <li><a href="#">Véhicules Utilitaire</a></li>
+                        <li><a href="#">Service Entreprise</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Abonnez-vous à notre newsletter pour recevoir nos offres exclusives.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Votre email">
+                        </div>
+                        <button type="submit" class="btn btn-primary">S'abonner</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Safarloc. Tous droits réservés. | <a href="{{ path('app_juridique') }}" style="color: #b0b3b8;">Mentions légales</a>|</p>
+            </div>
+        </div>
+    </footer>

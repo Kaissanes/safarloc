@@ -1,0 +1,659 @@
+<style>
+/* Styles pour le menu mobile clair et professionnel */
+.mobile-menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 9998;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+}
+
+.mobile-menu-sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 320px;
+    height: 100%;
+    background: white;
+    z-index: 9999;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-menu-sidebar.active {
+    right: 0;
+}
+
+/* Header du menu mobile */
+.mobile-menu-header {
+    padding: 20px;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-menu-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1a56db;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.mobile-menu-logo img {
+    width: 40px;
+    height: auto;
+}
+
+.mobile-close-btn {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #64748b;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mobile-close-btn:hover {
+    background: #3b82f6;
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* Section utilisateur */
+.mobile-user-section {
+    padding: 20px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.mobile-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+.mobile-user-profile:hover {
+    background: #3b82f6;
+    transform: translateX(5px);
+}
+
+.mobile-user-profile:hover .mobile-user-name,
+.mobile-user-profile:hover .mobile-user-email {
+    color: white;
+}
+
+.mobile-user-avatar {
+    position: relative;
+}
+
+.mobile-avatar-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #3b82f6;
+}
+
+.mobile-default-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    border: 2px solid #3b82f6;
+}
+
+.mobile-user-info {
+    flex: 1;
+}
+
+.mobile-user-name {
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    transition: color 0.3s ease;
+}
+
+.mobile-user-email {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.mobile-admin-badge {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.mobile-dropdown-arrow {
+    color: #64748b;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.mobile-user-profile.active .mobile-dropdown-arrow {
+    transform: rotate(180deg);
+    color: #3b82f6;
+}
+
+.mobile-user-profile:hover .mobile-dropdown-arrow {
+    color: white;
+}
+
+/* Menu déroulant utilisateur */
+.mobile-user-dropdown {
+    display: none;
+    margin-top: 10px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    animation: slideDown 0.3s ease;
+}
+
+.mobile-user-dropdown.active {
+    display: block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: #475569;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.mobile-menu-item:hover {
+    background: #3b82f6;
+    color: white;
+    border-left-color: #1d4ed8;
+    padding-left: 20px;
+}
+
+.mobile-menu-item i {
+    width: 16px;
+    text-align: center;
+    color: #3b82f6;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.mobile-menu-item:hover i {
+    color: white;
+}
+
+.mobile-menu-item.logout {
+    color: #dc2626;
+    border-top: 1px solid #f1f5f9;
+}
+
+.mobile-menu-item.logout:hover {
+    background: #dc2626;
+    color: white;
+    border-left-color: #dc2626;
+}
+
+.mobile-menu-item.logout:hover i {
+    color: white;
+}
+
+/* Navigation principale */
+.mobile-nav-section {
+    padding: 20px 0;
+    flex: 1;
+}
+
+.mobile-nav-title {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0 20px 12px 20px;
+}
+
+.mobile-nav-links {
+    list-style: none;
+}
+
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 25px;
+    color: #475569;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+    position: relative;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+    background: #f1f5f9;
+    color: #1d4ed8;
+    border-left-color: #3b82f6;
+    padding-left: 28px;
+}
+
+.mobile-nav-link i {
+    width: 18px;
+    text-align: center;
+    color: #3b82f6;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.mobile-nav-link:hover i,
+.mobile-nav-link.active i {
+    transform: scale(1.1);
+    color: #1d4ed8;
+}
+
+.mobile-nav-link::after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: #3b82f6;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mobile-nav-link.active::after {
+    opacity: 1;
+}
+
+/* Section authentification */
+.mobile-auth-section {
+    padding: 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.mobile-auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-auth-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-size: 14px;
+}
+
+.mobile-auth-btn.login {
+    background: white;
+    color: #475569;
+    border: 1px solid #d1d5db;
+}
+
+.mobile-auth-btn.login:hover {
+    background: #3b82f6;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.mobile-auth-btn.register {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.mobile-auth-btn.register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Indicateur de page active */
+.mobile-nav-link.active {
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
+}
+
+/* Animation d'entrée */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.mobile-nav-link {
+    animation: slideInRight 0.3s ease forwards;
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.mobile-nav-link:nth-child(1) { animation-delay: 0.1s; }
+.mobile-nav-link:nth-child(2) { animation-delay: 0.15s; }
+.mobile-nav-link:nth-child(3) { animation-delay: 0.2s; }
+.mobile-nav-link:nth-child(4) { animation-delay: 0.25s; }
+.mobile-nav-link:nth-child(5) { animation-delay: 0.3s; }
+
+/* Scrollbar personnalisée */
+.mobile-menu-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.mobile-menu-sidebar::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.mobile-menu-sidebar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.mobile-menu-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .mobile-menu-sidebar {
+        width: 280px;
+    }
+    
+    .mobile-user-profile {
+        padding: 12px;
+    }
+    
+    .mobile-avatar-img,
+    .mobile-default-avatar {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .mobile-nav-link {
+        padding: 12px 20px;
+    }
+}
+
+/* Styles pour le hamburger */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: #1e293b;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.hamburger:hover {
+    background: #f1f5f9;
+    color: #3b82f6;
+}
+
+@media (max-width: 992px) {
+    .hamburger {
+        display: block;
+    }
+}
+</style>
+
+<!-- Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+<!-- Menu Mobile -->
+<div class="mobile-menu-sidebar" id="mobileMenuSidebar">
+    <!-- Header -->
+    <div class="mobile-menu-header">
+        <a href="{{ path('app_site') }}" class="mobile-menu-logo">
+            <img src="{{ asset('images/photos/logo.png') }}" alt="SafarLoc" loading="lazy">
+            <span>Safar<span style="color: #1e293b;">loc</span></span>
+        </a>
+        <button class="mobile-close-btn" id="mobileCloseBtn">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Section Utilisateur Connecté -->
+    {% if app.user %}
+    <div class="mobile-user-section">
+        <div class="mobile-user-profile" id="mobileUserProfile">
+            <div class="mobile-user-avatar">
+                {% if app.user.photoProfil %}
+                    <img src="{{ asset('uploads/profils/' ~ app.user.photoProfil) }}" 
+                         alt="Photo de profil" 
+                         class="mobile-avatar-img">
+                {% else %}
+                    <div class="mobile-default-avatar">
+                        {{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="mobile-user-info">
+                <div class="mobile-user-name">{{ app.user.prenom }} {{ app.user.nom }}</div>
+                <div class="mobile-user-email">{{ app.user.email }}</div>
+                {% if 'ROLE_ADMIN' in app.user.roles %}
+                    <div class="mobile-admin-badge">ADMIN</div>
+                {% endif %}
+            </div>
+            <i class="fas fa-chevron-down mobile-dropdown-arrow"></i>
+        </div>
+        
+        <!-- Menu déroulant utilisateur -->
+        <div class="mobile-user-dropdown" id="mobileUserDropdown">
+            <a href="{{ path('app_profile') }}" class="mobile-menu-item">
+                <i class="fas fa-user-circle"></i>
+                Mon Profil
+            </a>
+            <a href="{{ path('app_logout') }}" class="mobile-menu-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                Déconnexion
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Navigation Principale -->
+    <div class="mobile-nav-section">
+        <div class="mobile-nav-title">Navigation</div>
+        <ul class="mobile-nav-links">
+            <li>
+                <a href="{{ path('app_site') }}" class="mobile-nav-link {{ app.request.get('_route') == 'app_site' ? 'active' : '' }}">
+                    <i class="fas fa-home"></i>
+                    Accueil
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_vehicule_location') }}" class="mobile-nav-link {{ app.request.get('_route') == 'app_vehicule_location' ? 'active' : '' }}">
+                    <i class="fas fa-search"></i>
+                    Louer un véhicule
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_site') }}#contact" class="mobile-nav-link">
+                    <i class="fas fa-car-side"></i>
+                    Mettre en location
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_site') }}#service" class="mobile-nav-link">
+                    <i class="fas fa-concierge-bell"></i>
+                    Nos Services
+                </a>
+            </li>
+            <li>
+                <a href="{{ path('app_apropos') }}" class="mobile-nav-link {{ app.request.get('_route') == 'app_apropos' ? 'active' : '' }}">
+                    <i class="fas fa-info-circle"></i>
+                    Découvrir SAFARLOC
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Section Authentification (non connecté) -->
+    {% if not app.user %}
+    <div class="mobile-auth-section">
+        <div class="mobile-auth-buttons">
+            <a href="{{ path('app_login') }}" class="mobile-auth-btn login">
+                <i class="fas fa-sign-in-alt"></i>
+                Connexion
+            </a>
+            <a href="{{ path('app_register') }}" class="mobile-auth-btn register">
+                <i class="fas fa-user-plus"></i>
+                Créer un compte
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileMenuSidebar = document.getElementById('mobileMenuSidebar');
+    const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+    const mobileUserProfile = document.getElementById('mobileUserProfile');
+    const mobileUserDropdown = document.getElementById('mobileUserDropdown');
+
+    // Ouvrir le menu
+    if (hamburger) {
+        hamburger.addEventListener('click', function() {
+            mobileMenuOverlay.style.display = 'block';
+            mobileMenuSidebar.style.display = 'flex';
+            
+            setTimeout(() => {
+                mobileMenuOverlay.classList.add('active');
+                mobileMenuSidebar.classList.add('active');
+            }, 10);
+            
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    // Fermer le menu
+    function closeMobileMenu() {
+        mobileMenuOverlay.classList.remove('active');
+        mobileMenuSidebar.classList.remove('active');
+        
+        setTimeout(() => {
+            mobileMenuOverlay.style.display = 'none';
+            mobileMenuSidebar.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Fermer le menu déroulant utilisateur
+            if (mobileUserProfile && mobileUserDropdown) {
+                mobileUserProfile.classList.remove('active');
+                mobileUserDropdown.classList.remove('active');
+            }
+        }, 300);
+    }
+
+    if (mobileCloseBtn) {
+        mobileCloseBtn.addEventListener('click', closeMobileMenu);
+    }
+
+    if (mobileMenuOverlay) {
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+    }
+
+    // Menu déroulant utilisateur
+    if (mobileUserProfile && mobileUserDropdown) {
+        mobileUserProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            mobileUserProfile.classList.toggle('active');
+            mobileUserDropdown.classList.toggle('active');
+        });
+
+        // Empêcher la fermeture quand on clique dans le menu déroulant
+        mobileUserDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    // Fermer avec la touche Échap
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileMenuSidebar.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Animation des liens au chargement
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    mobileNavLinks.forEach(link => {
+        link.style.animation = 'slideInRight 0.3s ease forwards';
+    });
+});
+</script>

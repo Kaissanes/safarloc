@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Paiement Confirmé - Safarloc{% endblock %}
+
+{% block body %}
+<div class="container" style="padding: 100px 0; text-align: center;">
+    <div class="confirmation-success">
+        <i class="fas fa-check-circle" style="font-size: 80px; color: var(--success); margin-bottom: 20px;"></i>
+        <h1 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 20px;">Paiement Confirmé !</h1>
+        <p style="font-size: 1.2rem; color: var(--gray); margin-bottom: 30px;">
+            Votre réservation a été confirmée avec succès
+        </p>
+        
+        <div class="reservation-details" style="background: var(--gray-light); padding: 30px; border-radius: 15px; max-width: 500px; margin: 0 auto;">
+            <h3 style="color: var(--primary); margin-bottom: 20px;">Détails de la réservation</h3>
+            <div class="detail-item" style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd;">
+                <span style="font-weight: 600;">Numéro:</span>
+                <span>{{ reservation.numeroReservation }}</span>
+            </div>
+            <div class="detail-item" style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd;">
+                <span style="font-weight: 600;">Véhicule:</span>
+                <span>{{ reservation.vehicule.marque }} {{ reservation.vehicule.modele }}</span>
+            </div>
+            <div class="detail-item" style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd;">
+                <span style="font-weight: 600;">Période:</span>
+                <span>{{ reservation.dateDebut|date('d/m/Y') }} - {{ reservation.dateFin|date('d/m/Y') }}</span>
+            </div>
+            <div class="detail-item" style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <span style="font-weight: 600;">Montant payé:</span>
+                <span style="font-size: 1.2rem; color: var(--primary); font-weight: 700;">{{ reservation.prixTotal }}€</span>
+            </div>
+        </div>
+
+        <div class="confirmation-actions" style="margin-top: 40px;">
+            <a href="{{ path('app_site') }}" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem;">
+                <i class="fas fa-home"></i> Retour à l'accueil
+            </a>
+            <button onclick="window.print()" class="btn btn-outline" style="padding: 15px 30px; font-size: 1.1rem;">
+                <i class="fas fa-print"></i> Imprimer le reçu
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

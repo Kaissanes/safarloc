@@ -1,0 +1,2891 @@
+{% extends 'base.html.twig' %}
+{% block title %}Safarloc - Location de véhicule Premium{% endblock %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safarloc - Location de véhicule Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #1a56db;
+            --primary-light: #3f83f8;
+            --primary-dark: #1e3a8a;
+            --secondary: #f8fafc;
+            --accent: #1a56db;
+            --dark: #1e293b;
+            --light: #ffffff;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --gradient-light: linear-gradient(135deg, var(--primary-light), #60a5fa);
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Header et Navigation */
+        header {
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 10px rgba(26, 86, 219, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(26, 86, 219, 0.4);
+            background: var(--gradient-light);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: var(--dark);
+        }
+
+        /* Section Hero */
+        .hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(30, 41, 59, 0.9)), url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0V100H1000V0C1000,0 800,50 500,50C200,50 0,0 0,0Z" fill="white"/></svg>');
+            background-size: 100% 80px;
+            background-position: bottom;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+            min-height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Boutons Hero */
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 0.5s;
+        }
+
+        .hero-buttons.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-btn {
+            flex: 1;
+            min-width: 280px;
+            padding: 20px 35px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 17px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-btn i {
+            font-size: 20px;
+        }
+
+        .hero-btn-search {
+            background: white;
+            color: var(--primary);
+        }
+
+        .hero-btn-search:hover {
+            background: var(--gray-light);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-btn-propose {
+            background: var(--accent);
+            color: white;
+        }
+
+        .hero-btn-propose:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(26, 86, 219, 0.4);
+        }
+
+        /* Animation de texte */
+        .typing-container {
+            display: inline-block;
+            position: relative;
+        }
+
+        .car-cursor {
+            display: inline-block;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+            font-size: 1.2em;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Section Services */
+        .services {
+            padding: 80px 0;
+            background-color: var(--gray-light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Section Valeurs */
+       /* Section Valeurs */
+.values-section {
+    padding: 80px 0;
+    background: white;
+}
+
+.values-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.values-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.values-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.value-card {
+    flex: 1;
+    text-align: center;
+    padding: 40px 25px;
+    border-radius: 15px;
+    background: var(--gray-light);
+    transition: var(--transition);
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.value-card.animate {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.value-card:nth-child(1) { animation-delay: 0.1s; }
+.value-card:nth-child(2) { animation-delay: 0.2s; }
+.value-card:nth-child(3) { animation-delay: 0.3s; }
+.value-card:nth-child(4) { animation-delay: 0.4s; }
+
+.value-card:hover {
+    background: white;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-8px);
+}
+
+.value-icon {
+    width: 90px;
+    height: 90px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: white;
+    font-size: 38px;
+}
+
+.value-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: var(--primary);
+}
+
+.value-card p {
+    color: var(--gray);
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.value-card .btn {
+    margin-top: 15px;
+}
+
+/* Responsive pour les valeurs */
+@media (max-width: 992px) {
+    .values-grid {
+        flex-direction: column;
+        gap: 25px;
+    }
+    
+    .value-card {
+        padding: 30px 20px;
+    }
+    
+    .value-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+        margin-bottom: 20px;
+    }
+    
+    .value-card h3 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .values-grid {
+        gap: 20px;
+    }
+    
+    .value-card {
+        padding: 25px 20px;
+    }
+    
+    .value-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+    
+    .value-card h3 {
+        font-size: 1.3rem;
+    }
+    
+    .value-card p {
+        font-size: 0.95rem;
+    }
+}
+
+        .value-card .btn {
+            margin-top: 15px;
+        }
+
+        /* Section Agences & Particuliers */
+        .target-audience {
+            padding: 80px 0;
+            background: var(--gray-light);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .audience-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .audience-card.animate {
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        .audience-card:nth-child(2) {
+            transform: translateX(30px);
+        }
+
+        .audience-card:nth-child(1) { animation-delay: 0.2s; }
+        .audience-card:nth-child(2) { animation-delay: 0.4s; }
+
+        .audience-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .audience-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            color: white;
+            font-size: 36px;
+        }
+
+        .audience-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .audience-card p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .audience-benefits {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .audience-benefits li {
+            padding: 12px 0;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .audience-benefits li i {
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        /* Section Sécurité */
+        .security-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .security-section .section-title h2,
+        .security-section .section-title p {
+            color: white;
+        }
+
+        .security-section .section-title::after {
+            background: white;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .security-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .security-item.animate {
+            animation: scaleIn 0.6s ease forwards;
+        }
+
+        .security-item:nth-child(1) { animation-delay: 0.1s; }
+        .security-item:nth-child(2) { animation-delay: 0.2s; }
+        .security-item:nth-child(3) { animation-delay: 0.3s; }
+        .security-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .security-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-8px);
+        }
+
+        .security-item i {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .security-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Section Comment ça marche */
+        .how-it-works {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .steps-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: var(--gradient);
+            z-index: 0;
+        }
+
+        .step-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .step-item.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .step-item:nth-child(1) { animation-delay: 0.2s; }
+        .step-item:nth-child(2) { animation-delay: 0.4s; }
+        .step-item:nth-child(3) { animation-delay: 0.6s; }
+
+        .step-number {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .step-item:hover .step-number {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .step-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .step-item p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Section Véhicules populaires */
+        .featured-vehicles {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 50px;
+        }
+
+        .section-header .section-title {
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        .section-header .section-title::after {
+            left: 0;
+            transform: none;
+        }
+
+        .view-all {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            gap: 12px;
+        }
+
+        .swiper {
+            width: 100%;
+            padding: 20px 10px 50px;
+        }
+
+        .swiper-slide {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .swiper-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .vehicle-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .swiper-slide:hover .vehicle-image img {
+            transform: scale(1.05);
+        }
+
+        .vehicle-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .vehicle-location {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .vehicle-info {
+            padding: 25px;
+        }
+
+        .vehicle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .vehicle-name h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .vehicle-category {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .vehicle-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .vehicle-price span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: var(--gray);
+        }
+
+        .vehicle-features {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .feature i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .feature span {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .vehicle-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-details {
+            flex: 1;
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        .btn-details:hover {
+            background: #e2e8f0;
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            color: var(--primary);
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+        }
+
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 20px;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--primary);
+        }
+
+        /* Section Témoignages */
+        .testimonials {
+            padding: 80px 0;
+            background-color: var(--gray-light);
+        }
+
+        .testimonial-slider {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin: 20px;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-content {
+            margin-bottom: 25px;
+        }
+
+        .testimonial-content p {
+            font-style: italic;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .star-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .star-active {
+            color: #f59e0b;
+        }
+
+        .star-inactive {
+            color: #ddd;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            margin: 0 0 5px 0;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .author-info p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Section Statistiques */
+        .stats {
+            padding: 60px 0;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Section Contact */
+        .contact {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 60px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .contact-text p {
+            margin-bottom: 0;
+            color: var(--gray);
+        }
+
+        .contact-form {
+            flex: 1;
+            background: var(--gray-light);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Alertes */
+        .alert {
+            border-radius: 10px;
+            border: none;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            padding: 15px 20px;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            color: #b0b3b8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #b0b3b8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 1000px;
+            margin: 50px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.5s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 0px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .modal-image-slider {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .modal-image-slider .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .modal-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .modal-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--gray-light);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .modal-feature:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .modal-feature:hover i {
+            color: white;
+        }
+
+        .modal-feature i {
+            color: var(--primary);
+            font-size: 1.1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .modal-feature span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .modal-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .modal-specs {
+            margin-top: 20px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .spec-name {
+            color: var(--gray);
+        }
+
+        .spec-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+
+
+        /* Design Elements */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .shape-1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 100px;
+            height: 100px;
+            bottom: 15%;
+            right: 8%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            top: 40%;
+            right: 15%;
+            animation: float 7s ease-in-out infinite 1s;
+        }
+
+        .decorative-line {
+            height: 3px;
+            background: var(--gradient);
+            width: 60px;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        .highlight-box {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .contact-content,
+            .audience-grid {
+                flex-direction: column;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-details {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                flex-direction: column;
+                gap: 60px;
+            }
+
+            .steps-grid::before {
+                display: none;
+            }
+
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 100px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+                min-height: auto;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                min-height: auto;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-btn {
+                width: 100%;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .services-grid,
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .audience-card {
+                padding: 35px 25px;
+            }
+
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-features {
+                grid-template-columns: 1fr;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 80px 0 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+
+            .step-number {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    {% include "site/link/navbar.html.twig" %}
+
+    <!-- Menu Mobile -->
+    {% include "site/link/navbarmobil.html.twig" %}
+
+    <!-- Section Hero -->
+    <section class="hero" id="home">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="animated-title"></h1>
+                <p id="animated-subtitle"></p>
+                <div class="hero-buttons" id="heroButtons">
+                    <a href="{{ path('app_vehicule_location') }}" class="hero-btn hero-btn-search">
+                        <i class="fas fa-search"></i>
+                        Je cherche un véhicule
+                    </a>
+                    <a href="#contact" class="hero-btn hero-btn-propose">
+                        <i class="fas fa-car"></i>
+                        Je propose mon véhicule
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 id="service">Nos Services</h2>
+                <p>Simple. Fiable. 100% local.</p>
+                <div class="decorative-line"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Louez votre véhicule en quelques clics</h3>
+                    <p>Trouvez facilement le véhicule qu'il vous faut, au meilleur prix, partout à La Réunion. Réservation rapide, paiement sécurisé, zéro stress.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Proposez votre véhicule et gagnez de l'argent</h3>
+                    <p>Rentabilisez votre véhicule en le mettant à disposition sur SAFARLOC. Vous fixez le prix, nous gérons le reste.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Espace Agence Professionnelle</h3>
+                    <p>Boostez votre visibilité et gérez vos réservations depuis une seule plateforme. Une solution digitale pensée pour les pros.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Paiement & Sécurité Garantie</h3>
+                    <p>Chaque transaction est protégée et chaque utilisateur vérifié. Louez ou encaissez en toute confiance.</p>
+                </div>
+               
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Contrats automatiques</h3>
+                    <p>Chaque location est accompagnée d'un contrat numérique sécurisé. Moins de paperasse, plus d'efficacité.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Assistance 7j/7</h3>
+                    <p>Un service client local, réactif et à l'écoute. On vous répond, on vous accompagne, on vous rassure.</p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p style="font-size: 1.1rem; font-weight: 600; margin: 0;">
+                    <i class="fas fa-comment me-2"></i>SAFAR LOC – Louez, partagez, profitez.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Valeurs -->
+    <!-- Section Valeurs -->
+<section class="values-section">
+    <div class="container">
+        <div class="values-container">
+            <div class="values-header">
+                <div class="section-title">
+                    <h2>Nos 4 valeurs – L'esprit SAFAR LOC</h2>
+                    <div class="decorative-line"></div>
+                </div>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Confiance</h3>
+                    <p>Louez ou proposez votre véhicule en toute sécurité. Chaque profil, chaque véhicule, chaque paiement est vérifié. Faites confiance à une plateforme qui protège vos trajets.</p>
+                    {#<a href="{{ path('app_register') }}" class="btn btn-outline">Rejoignez une communauté fiable</a>#}
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-mouse-pointer"></i>
+                    </div>
+                    <h3>Simplicité</h3>
+                    <p>Plus de paperasse, plus de stress. Avec SAFAR LOC, tout se fait en quelques clics : réserver, publier, gérer. Une expérience fluide, rapide et accessible à tous.</p>
+                    {#<a href="{{ path('app_vehicule_location') }}" class="btn btn-outline">Essayez dès maintenant</a>#}
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Proximité</h3>
+                    <p>Un service local, humain et à l'écoute. Né à La Réunion, SAFAR LOC place la relation client au cœur de tout. Vous n'êtes pas un numéro, vous êtes notre priorité.</p>
+                    {#<a href="#contact" class="btn btn-outline">Contactez-nous</a>#}
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>Une plateforme moderne pour une mobilité nouvelle. Technologie, durabilité et partage se rencontrent pour repenser la location auto. Avec SAFAR LOC, vous faites partie du changement.</p>
+                    {#<a href="{{ path('app_register') }}" class="btn btn-outline">Inscrivez-vous</a>#}
+                </div>
+            </div>
+        </div>
+        <div class="highlight-box">
+            <p style="font-size: 1.1rem; font-weight: 600; margin: 0;">
+                <i class="fas fa-comment me-2"></i>SAFAR LOC – La mobilité simple, humaine et sécurisée.
+            </p>
+        </div>
+    </div>
+</section>
+
+    <!-- Section Pour les Agences et Particuliers -->
+    <section class="target-audience">
+        <div class="container">
+            <div class="audience-grid">
+                <!-- Pour les Agences -->
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Pour les agences</h3>
+                    <p>Boostez votre visibilité à La Réunion. SAFARLOC vous aide à développer votre activité et à gagner du temps. Centralisez vos annonces, gérez vos réservations et touchez une clientèle plus large sur toute l'île.</p>
+                    <ul class="audience-benefits">
+                        <li><i class="fas fa-check-circle"></i> Espace professionnel de gestion</li>
+                        <li><i class="fas fa-check-circle"></i> Réservations et paiements automatisés</li>
+                        <li><i class="fas fa-check-circle"></i> Contrats numériques intégrés</li>
+                        <li><i class="fas fa-check-circle"></i> Visibilité locale optimisée</li>
+                    </ul>
+                    <p style="font-style: italic; color: var(--primary); font-weight: 600;">
+                        "Rejoignez dès aujourd'hui le réseau des agences connectées SAFARLOC"
+                    </p>
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-pen"></i> Ecrire à l'équipe
+                    </a>
+                </div>
+
+                <!-- Pour les Particuliers -->
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Pour les particuliers</h3>
+                    <p>Faites rouler votre véhicule… et vos revenus ! Ne laissez plus votre véhicule dormir au garage. Grâce à SAFAR LOC, louez-la quand vous ne l'utilisez pas et gagnez de l'argent en toute sécurité.</p>
+                    <ul class="audience-benefits">
+                        <li><i class="fas fa-check-circle"></i> Vous fixez vos prix et vos disponibilités</li>
+                        <li><i class="fas fa-check-circle"></i> Vous gardez le contrôle à chaque étape</li>
+                        <li><i class="fas fa-check-circle"></i> Les contrats et paiements sont automatisés</li>
+                        <li><i class="fas fa-check-circle"></i> Vous êtes accompagné par l'équipe SAFAR LOC</li>
+                    </ul>
+                    <p style="font-style: italic; color: var(--primary); font-weight: 600;">
+                        Rentabilisez votre véhicule simplement, localement et sans risque.
+                    </p>
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-money-bill-wave"></i> Proposer mon véhicule à la location
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Sécurité -->
+    <section class="security-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Une expérience 100% sécurisée</h2>
+                <p>Chez SAFAR LOC, la confiance est notre priorité. Nous mettons en place un système complet pour garantir la sécurité de tous nos utilisateurs.</p>
+                <div class="decorative-line" style="background: white;"></div>
+            </div>
+            <div class="security-grid">
+                <div class="security-item">
+                    <i class="fas fa-id-card"></i>
+                    <h4>Vérification des identités et documents</h4>
+                </div>
+                <div class="security-item">
+                    <i class="fas fa-credit-card"></i>
+                    <h4>Paiements en ligne sécurisés</h4>
+                </div>
+                <div class="security-item">
+                    <i class="fas fa-file-signature"></i>
+                    <h4>Contrats numériques signés automatiquement</h4>
+                </div>
+                <div class="security-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>Assistance réactive 7j/7</h4>
+                </div>
+            </div>
+            <div class="highlight-box" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+                <p style="font-size: 1rem; font-weight: 600; margin: 0;">
+                    <i class="fas fa-shield-alt me-2"></i>Louez ou partagez en toute sérénité, où que vous soyez à La Réunion.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Comment ça marche -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>Comment ça marche ?</h2>
+                <div class="decorative-line"></div>
+            </div>
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3>Recherchez</h3>
+                    <p>Choisissez un véhicule selon votre lieu, vos dates et votre budget.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3>Réservez</h3>
+                    <p>Payez en ligne, recevez votre confirmation et votre contrat instantanément.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3>Roulez !</h3>
+                    <p>Récupérez votre véhicule et profitez de votre trajet en toute tranquillité.</p>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p style="font-size: 1rem; font-weight: 600; margin: 0;">
+                    <i class="fas fa-bolt me-2"></i>Simple, rapide et 100% digital.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Véhicules en vedette -->
+    <section class="featured-vehicles" id="vehicles">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Véhicules les Plus Populaires</h2>
+                    <p>Découvrez nos véhicules les plus demandés par nos clients</p>
+                </div>
+                <a href="{{ path('app_vehicule_location') }}" class="view-all">
+                    Voir tout <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+           
+            <div class="swiper vehicles-slider">
+                <div class="swiper-wrapper">
+                    {% if popular_vehicles is defined and popular_vehicles is not empty %}
+                        {% for vehicle in popular_vehicles %}
+                            <div class="swiper-slide">
+                                <div class="vehicle-card">
+                                    <div class="vehicle-image">
+                                        {% if vehicle.photos is defined and vehicle.photos is not empty and vehicle.photos.first %}
+                                            <img src="{{ vich_uploader_asset(vehicle.photos.first, 'fichierFile') }}"
+                                                 alt="{{ vehicle.marque }} {{ vehicle.modele }}">
+                                        {% else %}
+                                            <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                                                 alt="Image non disponible">
+                                        {% endif %}
+                                        <div class="vehicle-badge">Populaire</div>
+                                        {% if vehicle.agence is defined and vehicle.agence %}
+                                            <div class="vehicle-location">
+                                                <i class="fas fa-map-marker-alt"></i>
+                                                {{ vehicle.agence.ville }}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="vehicle-info">
+                                        <div class="vehicle-header">
+                                            <div class="vehicle-name">
+                                                <h3>{{ vehicle.marque }} {{ vehicle.modele }}</h3>
+                                                <div class="vehicle-category">{{ vehicle.marque }} • {{ vehicle.annee }}</div>
+                                            </div>
+                                            <div class="vehicle-price">
+                                                {% if vehicle.prixJour is defined and vehicle.prixJour %}
+                                                    {{ vehicle.prixJour }}€<span>/jour</span>
+                                                {% else %}
+                                                    Sur demande<span>/jour</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        <div class="vehicle-features">
+                                            <div class="feature">
+                                                <i class="fas fa-user-friends"></i>
+                                                <span>{{ vehicle.nbPlaces ?? '5' }} places</span>
+                                            </div>
+                                            <div class="feature">
+                                                <i class="fas fa-door-open"></i>
+                                                <span>{{ vehicle.nbPortes ?? '5' }} portes</span>
+                                            </div>
+                                            <div class="feature">
+                                                <i class="fas fa-gas-pump"></i>
+                                                <span>{{ vehicle.typeCarburant ?? 'Essence' }}</span>
+                                            </div>
+                                            {% if vehicle.equipements is not empty %}
+                                            <div class="feature">
+                                                <i class="fas fa-list-check"></i>
+                                                <span>{{ vehicle.equipements|length }} équip.</span>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="vehicle-actions">
+                                            <button class="btn btn-details" onclick="showVehicleDetails({{ vehicle.id }})">Détails</button>
+                                            <button class="btn btn-primary" onclick="reserveVehicle({{ vehicle.id }})">Réserver</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Témoignages -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ce Que Disent Nos Clients</h2>
+                <p>Découvrez les expériences authentiques de nos clients satisfaits</p>
+                <div class="decorative-line"></div>
+            </div>
+           
+            {% if avis_approuves is not empty %}
+                <div class="testimonial-slider swiper">
+                    <div class="swiper-wrapper">
+                        {% for avis in avis_approuves %}
+                            <div class="swiper-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-content">
+                                        <div class="star-rating">
+                                            {% for i in 1..5 %}
+                                                <i class="fas fa-star {% if i <= avis.note %}star-active{% else %}star-inactive{% endif %}"></i>
+                                            {% endfor %}
+                                            <span style="margin-left: 10px; font-weight: 600; color: #f59e0b;">
+                                                {{ avis.note }}/5
+                                            </span>
+                                        </div>
+                                        <p>"{{ avis.commentaire }}"</p>
+                                    </div>
+                                    <div class="testimonial-author">
+                                        <div class="author-avatar">
+                                            {% if avis.user.photoProfil %}
+                                                <img src="{{ asset('uploads/profils/' ~ avis.user.photoProfil) }}"
+                                                     alt="{{ avis.user.prenom }} {{ avis.user.nom }}">
+                                            {% else %}
+                                                <img src="https://ui-avatars.com/api/?name={{ avis.user.prenom }}+{{ avis.user.nom }}&background=3b82f6&color=fff"
+                                                     alt="{{ avis.user.prenom }} {{ avis.user.nom }}">
+                                            {% endif %}
+                                        </div>
+                                        <div class="author-info">
+                                            <h4>
+                                                {% if avis.user %}
+                                                    {{ avis.user.prenom }} {{ avis.user.nom }}
+                                                {% else %}
+                                                    Client anonyme
+                                                {% endif %}
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            {% else %}
+                <div class="testimonial-slider swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="testimonial-card">
+                                <div class="testimonial-content">
+                                    <div class="star-rating">
+                                        {% for i in 1..5 %}
+                                            <i class="fas fa-star star-active"></i>
+                                        {% endfor %}
+                                        <span style="margin-left: 10px; font-weight: 600; color: #f59e0b;">5/5</span>
+                                    </div>
+                                    <p>J'ai trouvé un véhicule à Saint-Denis en 5 minutes, super pratique et bien organisé</p>
+                                </div>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">
+                                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah">
+                                    </div>
+                                    <div class="author-info">
+                                        <h4>Sarah</h4>
+                                        <p>Étudiante à Saint-Denis</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            {% endif %}
+           
+            <div class="highlight-box">
+                <h3 style="margin-bottom: 10px;">Partagez votre expérience</h3>
+                <p style="margin-bottom: 15px; opacity: 0.9;">Votre avis compte pour nous et pour les futurs clients</p>
+                {% if app.user %}
+                    <a href="{{ path('app_profile') }}#avis" class="btn" style="background: white; color: var(--primary); font-weight: 600;">
+                        <i class="fas fa-star"></i> Laisser un avis
+                    </a>
+                {% else %}
+                    <a href="{{ path('app_register') }}" class="btn" style="background: white; color: var(--primary); font-weight: 600;">
+                        <i class="fas fa-user-plus"></i> Rejoignez-nous
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Statistiques -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">12+</div>
+                    <div class="stat-text">Agences</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5,000+</div>
+                    <div class="stat-text">Clients satisfaits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-text">Véhicules disponibles</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-text">Taux de satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-Nous</h2>
+                <p>Rejoignez la communauté SAFAR LOC à La Réunion.</p>
+                <p>Particuliers, agences, voyageurs : votre mobilité commence ici.</p>
+                <div class="decorative-line"></div>
+            </div>
+
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+           
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Prenez Contact avec Safarloc</h2>
+                    <p>Que vous souhaitiez réserver un véhicule, proposer le vôtre, ou collaborer avec nous, notre équipe est là pour vous accompagner.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-text">
+                                <h4>Adresse</h4>
+                                <p>LA REUNION, 9 RUE PIERRE MARINIER, 97438 SAINTE-MARIE</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div class="contact-text">
+                                <h4>Téléphone</h4>
+                                <p>(+262) 693 49 75 34</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>contact@safarloc.fr</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="contact-text">
+                                <h4>Horaires</h4>
+                                <p>Lundi - Samedi: 8h00 - 20h00 <br>Dimanche: 9h00 - 18h00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form method="post" action="{{ path('app_contact_submit') }}" id="contactForm">
+                        <div class="form-group">
+                            <label for="nom">Nom complet *</label>
+                            <input type="text" id="nom" name="nom" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telephone">Téléphone</label>
+                            <input type="tel" id="telephone" name="telephone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="sujet">Sujet *</label>
+                            <select id="sujet" name="sujet" class="form-control" required>
+                                <option value="">Choisissez un sujet</option>
+                                <option value="Demande d'information">Demande d'information</option>
+                                <option value="Réservation">Réservation</option>
+                                <option value="Problème technique">Problème technique</option>
+                                <option value="Réclamation">Réclamation</option>
+                                <option value="Partenaire">Devenir partenaire</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Envoyer le Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    {% include "site/link/footer.html.twig" %}
+
+    <!-- Modal pour détails véhicules -->
+    <div id="vehicleModal" class="modal"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // Données véhicules
+        const popularVehiclesData = [
+            {% if popular_vehicles is defined and popular_vehicles is not empty %}
+                {% for vehicle in popular_vehicles %}
+                {
+                    id: {{ vehicle.id }},
+                    name: "{{ (vehicle.marque ~ ' ' ~ vehicle.modele)|default('Véhicule')|e('js') }}",
+                    category: "{{ vehicle.marque|default('')|lower|e('js') }}",
+                    price: {{ vehicle.prixJour is defined and vehicle.prixJour ? vehicle.prixJour : 0 }},
+                    fuel: "{{ (vehicle.typeCarburant is defined and vehicle.typeCarburant ? vehicle.typeCarburant : 'essence')|lower|e('js') }}",
+                    year: {{ vehicle.annee is defined and vehicle.annee ? vehicle.annee : '2023' }},
+                    location: "{{ (vehicle.agence and vehicle.agence.ville) ? vehicle.agence.ville : 'Non spécifiée'|e('js') }}",
+                    equipements: [
+                        {% if vehicle.equipements is defined and vehicle.equipements is not empty %}
+                            {% for equipement in vehicle.equipements %}
+                            {id: {{ equipement.id }}, nom: "{{ equipement.nom|default('')|e('js') }}"}{% if not loop.last %},{% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    ],
+                    images: [
+                        {% if vehicle.photos is defined and vehicle.photos is not empty %}
+                            {% for photo in vehicle.photos %}
+                                "{{ vich_uploader_asset(photo, 'fichierFile')|default('') }}"{% if not loop.last %},{% endif %}
+                            {% endfor %}
+                        {% else %}
+                            "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        {% endif %}
+                    ],
+                    features: {
+                        seats: {{ vehicle.nbPlaces is defined and vehicle.nbPlaces ? vehicle.nbPlaces : 5 }},
+                        luggage: {{ vehicle.nbPortes is defined and vehicle.nbPortes ? vehicle.nbPortes : 5 }},
+                        transmission: "{{ vehicle.transmission is defined and vehicle.transmission ? vehicle.transmission : 'Manuelle'|e('js') }}"
+                    },
+                    specs: {
+                        engine: "{{ vehicle.cylindree is defined and vehicle.cylindree ? vehicle.cylindree : '1.6L'|e('js') }}",
+                        power: "{{ vehicle.puissanceFiscale is defined and vehicle.puissanceFiscale ? vehicle.puissanceFiscale : '120 ch'|e('js') }}",
+                        consumption: "{{ vehicle.consommation is defined and vehicle.consommation ? vehicle.consommation : '6.5L/100km'|e('js') }}",
+                        acceleration: "9.5 s",
+                        trunk: "{{ vehicle.nbPlaces is defined ? (vehicle.nbPlaces * 100) : '450' }} L"
+                    },
+                    description: "{{ vehicle.description is defined and vehicle.description ? vehicle.description|e('js') : 'Véhicule de qualité, parfaitement entretenu et prêt pour la route.' }}"
+                }{% if not loop.last %},{% endif %}
+                {% endfor %}
+            {% endif %}
+        ];
+
+        let modalSwiper = null;
+
+        // Animation texte
+        document.addEventListener('DOMContentLoaded', function() {
+            const titleElement = document.getElementById('animated-title');
+            const subtitleElement = document.getElementById('animated-subtitle');
+            const heroButtons = document.getElementById('heroButtons');
+           
+            const titleText = "Bienvenue dans SAFARLOC";
+            const subtitleText = "La plateforme qui connecte particuliers et agences de location à La Réunion. Réservez un véhicule ou proposez le vôtre en toute confiance, depuis une seule application. Simple. Sécurisé. 100% local.";
+           
+            let titleIndex = 0;
+            let subtitleIndex = 0;
+           
+            function typeTitle() {
+                if (titleIndex < titleText.length) {
+                    const container = document.createElement('span');
+                    container.className = 'typing-container';
+                   
+                    const textSpan = document.createElement('span');
+                    textSpan.textContent = titleText.substring(0, titleIndex + 1);
+                    container.appendChild(textSpan);
+                   
+                    const cursorSpan = document.createElement('span');
+                    cursorSpan.className = 'car-cursor';
+                    cursorSpan.textContent = ' 🚗';
+                    container.appendChild(cursorSpan);
+                   
+                    titleElement.innerHTML = '';
+                    titleElement.appendChild(container);
+                   
+                    titleIndex++;
+                    setTimeout(typeTitle, 100);
+                } else {
+                    titleElement.innerHTML = titleText;
+                    setTimeout(typeSubtitle, 500);
+                }
+            }
+           
+            function typeSubtitle() {
+                if (subtitleIndex < subtitleText.length) {
+                    const container = document.createElement('span');
+                    container.className = 'typing-container';
+                   
+                    const textSpan = document.createElement('span');
+                    textSpan.textContent = subtitleText.substring(0, subtitleIndex + 1);
+                    container.appendChild(textSpan);
+                   
+                    const cursorSpan = document.createElement('span');
+                    cursorSpan.className = 'car-cursor';
+                    cursorSpan.textContent = ' 🚗';
+                    container.appendChild(cursorSpan);
+                   
+                    subtitleElement.innerHTML = '';
+                    subtitleElement.appendChild(container);
+                   
+                    subtitleIndex++;
+                    setTimeout(typeSubtitle, 50);
+                } else {
+                    subtitleElement.innerHTML = subtitleText;
+                    heroButtons.classList.add('visible');
+                }
+            }
+           
+            setTimeout(typeTitle, 1000);
+
+            // Menu mobile
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            const mobileUserProfile = document.getElementById('mobileUserProfile');
+            const mobileUserDropdown = document.getElementById('mobileUserDropdown');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    mobileMenu.style.display = 'flex';
+                    setTimeout(() => mobileMenu.classList.add('active'), 10);
+                });
+            }
+
+            if (closeMenu) {
+                closeMenu.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    setTimeout(() => mobileMenu.style.display = 'none', 300);
+                });
+            }
+
+            if (mobileNavLinks) {
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.remove('active');
+                        setTimeout(() => mobileMenu.style.display = 'none', 300);
+                    });
+                });
+            }
+
+            if (mobileUserProfile && mobileUserDropdown) {
+                mobileUserProfile.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    mobileUserProfile.classList.toggle('active');
+                    mobileUserDropdown.classList.toggle('active');
+                });
+            }
+
+            // Swiper véhicules
+            const vehicleSwiper = new Swiper('.vehicles-slider', {
+                slidesPerView: 1,
+                spaceBetween: 15,
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                breakpoints: {
+                    640: { slidesPerView: 2 },
+                    992: { slidesPerView: 3 },
+                    1200: { slidesPerView: 4 },
+                },
+            });
+
+            // Swiper témoignages
+            const testimonialSwiper = new Swiper('.testimonial-slider', {
+                slidesPerView: 1,
+                spaceBetween: 20,
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                autoplay: { delay: 5000 },
+            });
+
+            // Animation au scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+
+            // Observer les éléments à animer
+            document.querySelectorAll('.service-card, .value-card, .audience-card, .security-item, .step-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        function showVehicleDetails(vehicleId) {
+            const vehicle = popularVehiclesData.find(v => v.id === vehicleId);
+            if (!vehicle) return;
+
+            let modal = document.getElementById('vehicleModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'vehicleModal';
+                modal.className = 'modal';
+                document.body.appendChild(modal);
+            }
+
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title">${vehicle.name}</h2>
+                        <button class="close-modal" onclick="closeModal('vehicleModal')">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-image-slider swiper" id="modalSlider">
+                            <div class="swiper-wrapper">
+                                ${vehicle.images.map(img => `
+                                    <div class="swiper-slide">
+                                        <img src="${img}" alt="${vehicle.name}">
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                        <div class="modal-details">
+                            <div>
+                                <h3>Description</h3>
+                                <p>${vehicle.description}</p>
+                                <h3>Caractéristiques</h3>
+                                <div class="modal-features">
+                                    <div class="modal-feature">
+                                        <i class="fas fa-user-friends"></i>
+                                        <span>${vehicle.features.seats} places</span>
+                                    </div>
+                                    <div class="modal-feature">
+                                        <i class="fas fa-door-open"></i>
+                                        <span>${vehicle.features.luggage} portes</span>
+                                    </div>
+                                    <div class="modal-feature">
+                                        <i class="fas fa-gas-pump"></i>
+                                        <span>${getFuelLabel(vehicle.fuel)}</span>
+                                    </div>
+                                    <div class="modal-feature">
+                                        <i class="fas fa-cogs"></i>
+                                        <span>${vehicle.features.transmission}</span>
+                                    </div>
+                                    ${vehicle.equipements.map(eq => `
+                                        <div class="modal-feature">
+                                            <i class="${getEquipementIcon(eq.nom)}"></i>
+                                            <span>${eq.nom}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            <div>
+                                <h3>Spécifications techniques</h3>
+                                <div class="modal-specs">
+                                    <div class="specs-grid">
+                                        <div class="spec-item">
+                                            <span class="spec-name">Moteur</span>
+                                            <span class="spec-value">${vehicle.specs.engine}</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-name">Puissance</span>
+                                            <span class="spec-value">${vehicle.specs.power}</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-name">Consommation</span>
+                                            <span class="spec-value">${vehicle.specs.consumption}</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-name">0-100 km/h</span>
+                                            <span class="spec-value">${vehicle.specs.acceleration}</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-name">Coffre</span>
+                                            <span class="spec-value">${vehicle.specs.trunk}</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-name">Année</span>
+                                            <span class="spec-value">${vehicle.year}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-price">${vehicle.price}€ <span>/jour</span></div>
+                                <div class="modal-actions">
+                                    <button class="btn btn-primary" onclick="reserveVehicle(${vehicle.id})">Réserver Maintenant</button>
+                                    <button class="btn btn-outline" onclick="closeModal('vehicleModal')">Fermer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            openModal('vehicleModal');
+
+            setTimeout(() => {
+                modalSwiper = new Swiper('#modalSlider', {
+                    slidesPerView: 1,
+                    spaceBetween: 10,
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                    },
+                    autoplay: { delay: 4000 },
+                    loop: vehicle.images.length > 1,
+                });
+            }, 100);
+        }
+
+        function getFuelLabel(fuel) {
+            const labels = {
+                'essence': 'Essence',
+                'diesel': 'Diesel',
+                'hybride': 'Hybride',
+                'electrique': 'Électrique'
+            };
+            return labels[fuel] || fuel;
+        }
+
+        function getEquipementIcon(equipementName) {
+            const iconMap = {
+                'climatisation': 'fas fa-snowflake',
+                'gps': 'fas fa-map-marker-alt',
+                'bluetooth': 'fas fa-bluetooth',
+                'siège chauffant': 'fas fa-temperature-high',
+                'toit ouvrant': 'fas fa-sun',
+                'caméra de recul': 'fas fa-camera',
+                'régulateur de vitesse': 'fas fa-tachometer-alt',
+                'apple carplay': 'fab fa-apple',
+                'android auto': 'fab fa-android',
+                'jantes alliage': 'fas fa-circle-notch',
+                'phares led': 'fas fa-lightbulb',
+                'vitres électriques': 'fas fa-window-maximize'
+            };
+
+            const searchName = equipementName.toLowerCase();
+            for (const [key, value] of Object.entries(iconMap)) {
+                if (searchName.includes(key.toLowerCase())) {
+                    return value;
+                }
+            }
+            return 'fas fa-check-circle';
+        }
+
+        function reserveVehicle(vehicleId) {
+            window.location.href = `/site/reservation/${vehicleId}`;
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+            if (modalSwiper) {
+                modalSwiper.destroy();
+                modalSwiper = null;
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                if (modalSwiper) {
+                    modalSwiper.destroy();
+                    modalSwiper = null;
+                }
+            }
+        }
+
+        // Animation au scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (header && window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else if (header) {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Formulaire de contact
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+           
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                   
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                   
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Envoi en cours...';
+
+                    try {
+                        const formData = new FormData(contactForm);
+                        const data = {
+                            nom: formData.get('nom') || '',
+                            email: formData.get('email') || '',
+                            telephone: formData.get('telephone') || '',
+                            whatsapp: formData.get('whatsapp') || '',
+                            sujet: formData.get('sujet') || '',
+                            message: formData.get('message') || ''
+                        };
+
+                        const response = await fetch('{{ path('app_contact_submit') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            body: JSON.stringify(data)
+                        });
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            showAlert(result.message, 'success');
+                            contactForm.reset();
+                            setTimeout(() => {
+                                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                            }, 500);
+                        } else {
+                            showAlert(result.message, 'error');
+                        }
+                    } catch (error) {
+                        showAlert(error.message, 'error');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }
+                });
+            }
+
+            function showAlert(message, type) {
+                const existingAlerts = document.querySelectorAll('.custom-alert');
+                existingAlerts.forEach(alert => alert.remove());
+
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `custom-alert alert-${type}`;
+                alertDiv.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    padding: 12px 15px;
+                    border-radius: 8px;
+                    color: white;
+                    font-weight: 500;
+                    z-index: 10000;
+                    max-width: 350px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    animation: slideIn 0.3s ease;
+                `;
+
+                if (type === 'success') {
+                    alertDiv.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                } else {
+                    alertDiv.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                }
+
+                alertDiv.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+
+                document.body.appendChild(alertDiv);
+
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.style.animation = 'slideOut 0.3s ease';
+                        setTimeout(() => alertDiv.remove(), 300);
+                    }
+                }, 5000);
+            }
+
+            if (!document.querySelector('#alert-styles')) {
+                const style = document.createElement('style');
+                style.id = 'alert-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                    .spinner-border-sm {
+                        width: 1rem;
+                        height: 1rem;
+                        border: 2px solid currentColor;
+                        border-right-color: transparent;
+                        border-radius: 50%;
+                        display: inline-block;
+                        animation: spinner-border 0.75s linear infinite;
+                    }
+                    @keyframes spinner-border {
+                        to { transform: rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+    </script>
+    <script>
+// Gestion du menu déroulant du profil utilisateur mobile
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileUserProfile = document.getElementById('mobileUserProfile');
+    const mobileUserDropdown = document.getElementById('mobileUserDropdown');
+    
+    if (mobileUserProfile && mobileUserDropdown) {
+        // Toggle du menu déroulant au clic sur le profil
+        mobileUserProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            mobileUserProfile.classList.toggle('active');
+            mobileUserDropdown.classList.toggle('active');
+        });
+
+        // Fermer le menu déroulant en cliquant ailleurs
+        document.addEventListener('click', function(e) {
+            if (!mobileUserProfile.contains(e.target) && !mobileUserDropdown.contains(e.target)) {
+                mobileUserProfile.classList.remove('active');
+                mobileUserDropdown.classList.remove('active');
+            }
+        });
+
+        // Empêcher la fermeture quand on clique dans le menu déroulant
+        mobileUserDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    // Gestion du menu mobile principal
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.querySelector('.close-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    // Menu principal mobile
+    if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', function() {
+            mobileMenu.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                mobileMenu.classList.add('active');
+            }, 10);
+        });
+    }
+
+    if (closeMenu && mobileMenu) {
+        closeMenu.addEventListener('click', function() {
+            mobileMenu.classList.remove('active');
+            setTimeout(() => {
+                mobileMenu.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                // Fermer aussi le menu déroulant du profil
+                if (mobileUserProfile && mobileUserDropdown) {
+                    mobileUserProfile.classList.remove('active');
+                    mobileUserDropdown.classList.remove('active');
+                }
+            }, 300);
+        });
+    }
+
+    if (mobileNavLinks) {
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+                setTimeout(() => {
+                    mobileMenu.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }, 300);
+            });
+        });
+    }
+
+    // Fermer le menu avec la touche Échap
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
+            closeMenu.click();
+        }
+    });
+});
+</script>
+</body>
+</html>
+{% endblock %}

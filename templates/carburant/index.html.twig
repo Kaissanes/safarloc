@@ -1,0 +1,90 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suivi Carburant{% endblock %}
+
+{% block body %}
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-fuel-pump"></i> Suivi Carburant</h1>
+        <a href="{{ path('app_carburant_new') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Nouvel enregistrement
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    <div class="card">
+        <div class="card-body">
+            {% if carburants is empty %}
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> Aucun enregistrement de carburant pour le moment.
+                </div>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>Réservation</th>
+                                <th>Type</th>
+                                <th>Niveau (%)</th>
+                                <th>Quantité (L)</th>
+                                <th>Coût (€)</th>
+                                <th>Kilométrage</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for carburant in carburants %}
+                            <tr>
+                                <td>{{ carburant.id }}</td>
+                                <td>{{ carburant.date ? carburant.date|date('d/m/Y H:i') : '' }}</td>
+                                <td>
+                                    {% if carburant.reservation %}
+                                        <small>
+                                            Rés. #{{ carburant.reservation.id }}<br>
+                                            {{ carburant.reservation.vehicule ? carburant.reservation.vehicule.immatriculation : 'N/A' }}
+                                        </small>
+                                    {% else %}
+                                        <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge bg-{{ carburant.type == 'plein' ? 'success' : (carburant.type == 'declaration' ? 'info' : 'secondary') }}">
+                                        {{ carburant.type|upper }}
+                                    </span>
+                                </td>
+                                <td>{{ carburant.niveauCarburant ? carburant.niveauCarburant|number_format(1, ',', ' ') ~ '%' : '-' }}</td>
+                                <td>{{ carburant.quantite ? carburant.quantite|number_format(2, ',', ' ') : '-' }}</td>
+                                <td>{{ carburant.coutTotal ? carburant.coutTotal|number_format(2, ',', ' ') ~ ' €' : '-' }}</td>
+                                <td>{{ carburant.kilometrage ? carburant.kilometrage|number_format(0, ',', ' ') ~ ' km' : '-' }}</td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{{ path('app_carburant_show', {'id': carburant.id}) }}" 
+                                           class="btn btn-info" 
+                                           title="Voir">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{{ path('app_carburant_edit', {'id': carburant.id}) }}" 
+                                           class="btn btn-warning" 
+                                           title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

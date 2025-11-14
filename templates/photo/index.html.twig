@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Photos{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Liste des Photos</h1>
+
+    <a href="{{ path('app_photo_new') }}" class="btn btn-primary mb-3">
+        <i class="fas fa-plus"></i> Ajouter une photo
+    </a>
+    <a href="{{ path('app_dashboard') }}" class="btn btn-primary btn-lg shadow">
+                        <i class="fas fa-home me-2"></i> Dashboard 
+                    </a>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Miniature</th>
+                    <th>Véhicule</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for photo in photos %}
+                <tr>
+                    <td>{{ photo.id }}</td>
+                    <td>
+                        {% if photo.fichier %}
+                            <img src="{{ vich_uploader_asset(photo, 'fichierFile') }}" 
+                                 alt="Photo" 
+                                 style="max-width: 100px; max-height: 100px;">
+                        {% else %}
+                            <span class="text-muted">Aucune image</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ photo.vehicule }}</td>
+                    <td>
+                        <a href="{{ path('app_photo_show', {'id': photo.id}) }}" class="btn btn-sm btn-info">
+                            <i class="fas fa-eye"></i> Voir
+                        </a>
+                        <a href="{{ path('app_photo_edit', {'id': photo.id}) }}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i> Modifier
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center">Aucune photo trouvée</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

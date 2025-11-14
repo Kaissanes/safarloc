@@ -1,0 +1,302 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Avis{% endblock %}
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {%  include "dashboard/css.html.twig"  %}
+    <style>
+        .avis-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px;
+        }
+
+        .table-responsive {
+            border-radius: 0 0 12px 12px;
+        }
+
+        .badge-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-approved {
+            background-color: #d1edff;
+            color: #0c5460;
+        }
+
+        .badge-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .note-stars {
+            color: #ffc107;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-view {
+            background-color: #e7f3ff;
+            color: #0066cc;
+            border: 1px solid #b3d9ff;
+        }
+
+        .btn-view:hover {
+            background-color: #0066cc;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #fff0e6;
+            color: #cc6600;
+            border: 1px solid #ffd9b3;
+        }
+
+        .btn-edit:hover {
+            background-color: #cc6600;
+            color: white;
+        }
+
+        .btn-approve {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .btn-approve:hover {
+            background-color: #155724;
+            color: white;
+        }
+
+        .btn-reject {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .btn-reject:hover {
+            background-color: #721c24;
+            color: white;
+        }
+
+        .btn-new {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-new:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .moderation-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .comment-preview {
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .moderation-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    {% include "dashboard/navigation.html.twig" %}
+     
+    <main class="main-content">
+        {% include "dashboard/topbar.html.twig" %}
+
+        <div class="container-fluid py-4">
+            <div class="avis-container">
+                <div class="table-header d-flex justify-content-between align-items-center">
+                    <h1>
+                        <i class="fas fa-comments me-2"></i>
+                        Gestion des Avis Clients
+                    </h1>
+                    <a href="{{ path('app_a_v_i_s_new') }}" class="btn-new">
+                        <i class="fas fa-plus-circle"></i>
+                        Nouvel Avis
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Client</th>
+                                <th>Commentaire</th>
+                                <th>Note</th>
+                                <th>Date Avis</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        {% for a_v_i in a_v_is %}
+                            <tr>
+                                <td data-label="ID">
+                                    <strong>#{{ a_v_i.id }}</strong>
+                                </td>
+                                <td data-label="Client">
+                                    {% if a_v_i.user %}
+                                        {{ a_v_i.user.getNom() }} {{ a_v_i.user.getPrenom() }}
+                                    {% else %}
+                                        <span class="text-muted">Anonyme</span>
+                                    {% endif %}
+                                </td>
+                                <td data-label="Commentaire">
+                                    <div class="comment-preview" title="{{ a_v_i.commentaire }}">
+                                        {{ a_v_i.commentaire|length > 50 ? a_v_i.commentaire|slice(0, 50) ~ '...' : a_v_i.commentaire }}
+                                    </div>
+                                </td>
+                                <td data-label="Note">
+                                    <div class="note-stars">
+                                        {% for i in 1..5 %}
+                                            <i class="fas fa-star{{ i > a_v_i.note ? '-half-alt' : '' }}"></i>
+                                        {% endfor %}
+                                        <small class="ms-1 text-muted">({{ a_v_i.note }}/5)</small>
+                                    </div>
+                                </td>
+                                <td data-label="Date Avis">
+                                    {{ a_v_i.dateAvis|date('d/m/Y H:i') }}
+                                </td>
+                                <td data-label="Statut">
+                                    {% if a_v_i.statut == 'En attente' %}
+                                        <span class="badge-status badge-pending">
+                                            <i class="fas fa-clock me-1"></i>
+                                            {{ a_v_i.statut }}
+                                        </span>
+                                    {% elseif a_v_i.statut == 'Approuvé' %}
+                                        <span class="badge-status badge-approved">
+                                            <i class="fas fa-check me-1"></i>
+                                            {{ a_v_i.statut }}
+                                        </span>
+                                    {% elseif a_v_i.statut == 'Rejeté' %}
+                                        <span class="badge-status badge-rejected">
+                                            <i class="fas fa-times me-1"></i>
+                                            {{ a_v_i.statut }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td data-label="Actions">
+                                    <div class="action-buttons">
+                                        <a href="{{ path('app_a_v_i_s_show', {'id': a_v_i.id}) }}" 
+                                           class="btn-action btn-view"
+                                           title="Voir les détails">
+                                            <i class="fas fa-eye"></i>
+                                            Voir
+                                        </a>
+                                        <a href="{{ path('app_a_v_i_s_edit', {'id': a_v_i.id}) }}" 
+                                           class="btn-action btn-edit"
+                                           title="Modifier">
+                                            <i class="fas fa-edit"></i>
+                                            Éditer
+                                        </a>
+                                        
+                                        {# Boutons de modération #}
+                                        {% set s = a_v_i.statut is not empty ? a_v_i.statut|lower|trim : '' %}
+{% if s not in ['approuvé','rejete','rejeté','1','approved'] %}
+    <div class="moderation-actions">
+        <form method="post" action="{{ path('app_avis_approve', {'id': a_v_i.id}) }}" style="display: inline;">
+            <input type="hidden" name="_token" value="{{ csrf_token('approve' ~ a_v_i.id) }}">
+            <button type="submit" class="btn-action btn-approve"
+                    title="Approuver cet avis"
+                    onclick="return confirm('Êtes-vous sûr de vouloir approuver cet avis ?')">
+                <i class="fas fa-check"></i> Approuver
+            </button>
+        </form>
+        <form method="post" action="{{ path('app_avis_reject', {'id': a_v_i.id}) }}" style="display: inline;">
+            <input type="hidden" name="_token" value="{{ csrf_token('reject' ~ a_v_i.id) }}">
+            <button type="submit" class="btn-action btn-reject"
+                    title="Rejeter cet avis"
+                    onclick="return confirm('Êtes-vous sûr de vouloir rejeter cet avis ?')">
+                <i class="fas fa-times"></i> Rejeter
+            </button>
+        </form>
+    </div>
+{% endif %}
+
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="7">
+                                    <div class="empty-state text-center py-5">
+                                        <i class="fas fa-comments-slash fa-3x text-muted mb-3"></i>
+                                        <h4 class="text-muted">Aucun avis trouvé</h4>
+                                        <p class="text-muted">Aucun avis n'a été enregistré pour le moment.</p>
+                                        <a href="{{ path('app_a_v_i_s_new') }}" class="btn-new mt-3">
+                                            <i class="fas fa-plus-circle"></i>
+                                            Créer le premier avis
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

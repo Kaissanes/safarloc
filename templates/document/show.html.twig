@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Document{% endblock %}
+
+{% block body %}
+    <h1>Document</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ document.id }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ document.type }}</td>
+            </tr>
+            <tr>
+                <th>Nom_fichier</th>
+                <td>{{ document.nomFichier }}</td>
+            </tr>
+            <tr>
+                <th>Date_expiration</th>
+                <td>{{ document.dateExpiration ? document.dateExpiration|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ document.statut }}</td>
+            </tr>
+            <tr>
+                <th>Date_upload</th>
+                <td>{{ document.dateUpload ? document.dateUpload|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Url_fichier</th>
+                <td>{{ document.urlFichier }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_document_index') }}">back to list</a>
+
+    <a href="{{ path('app_document_edit', {'id': document.id}) }}">edit</a>
+
+    {{ include('document/_delete_form.html.twig') }}
+{% endblock %}

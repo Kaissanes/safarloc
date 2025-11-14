@@ -1,0 +1,389 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ vehicule.marque }} {{ vehicule.modele }} - Détails{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    {# Breadcrumb #}
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_vehicule_index') }}">
+                    <i class="fas fa-home me-1"></i>Véhicules
+                </a>
+            </li>
+            <li class="breadcrumb-item active">{{ vehicule.marque }} {{ vehicule.modele }}</li>
+        </ol>
+    </nav>
+
+    {# En-tête avec actions #}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h1 class="display-5 fw-bold mb-2">
+                        {{ vehicule.marque }} {{ vehicule.modele }}
+                    </h1>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-hashtag me-1"></i>{{ vehicule.immatriculation }}
+                        <span class="mx-2">|</span>
+                        <i class="fas fa-barcode me-1"></i>{{ vehicule.numeroChassis }}
+                    </p>
+                </div>
+                <div>
+                    {% if vehicule.statut == 'disponible' %}
+                        <span class="badge bg-success fs-5 px-4 py-2">
+                            <i class="fas fa-check-circle me-2"></i>Disponible
+                        </span>
+                    {% elseif vehicule.statut == 'loue' %}
+                        <span class="badge bg-warning text-dark fs-5 px-4 py-2">
+                            <i class="fas fa-clock me-2"></i>Loué
+                        </span>
+                    {% elseif vehicule.statut == 'maintenance' %}
+                        <span class="badge bg-info fs-5 px-4 py-2">
+                            <i class="fas fa-wrench me-2"></i>Maintenance
+                        </span>
+                    {% else %}
+                        <span class="badge bg-danger fs-5 px-4 py-2">
+                            <i class="fas fa-times-circle me-2"></i>Indisponible
+                        </span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {# Colonne principale - Image et infos #}
+        <div class="col-lg-8">
+            {# Image du véhicule #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-img-top bg-gradient-primary d-flex align-items-center justify-content-center" style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="text-center text-white">
+                        <i class="fas fa-car fa-8x opacity-75 mb-3"></i>
+                        <p class="fs-4 mb-0">{{ vehicule.marque }} {{ vehicule.modele }}</p>
+                    </div>
+                </div>
+            </div>
+
+            {# Description #}
+            {% if vehicule.description %}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-align-left text-primary me-2"></i>Description
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">{{ vehicule.description }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            {# Caractéristiques techniques #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cog text-primary me-2"></i>Caractéristiques techniques
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-3 p-3 me-3">
+                                    <i class="fas fa-calendar-alt fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Année de fabrication</small>
+                                    <strong class="fs-5">{{ vehicule.annee }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-success bg-opacity-10 text-success rounded-3 p-3 me-3">
+                                    <i class="fas fa-tachometer-alt fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Kilométrage</small>
+                                    <strong class="fs-5">{{ vehicule.kilometrage|number_format(0, ',', ' ') }} km</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-3 p-3 me-3">
+                                    <i class="fas fa-gas-pump fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Type de carburant</small>
+                                    <strong class="fs-5">{{ vehicule.typeCarburant|capitalize }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-info bg-opacity-10 text-info rounded-3 p-3 me-3">
+                                    <i class="fas fa-cogs fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Transmission</small>
+                                    <strong class="fs-5">{{ vehicule.transmission|capitalize }}</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-danger bg-opacity-10 text-danger rounded-3 p-3 me-3">
+                                    <i class="fas fa-door-open fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Nombre de portes</small>
+                                    <strong class="fs-5">{{ vehicule.nbPortes }} portes</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-secondary bg-opacity-10 text-secondary rounded-3 p-3 me-3">
+                                    <i class="fas fa-users fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Nombre de places</small>
+                                    <strong class="fs-5">{{ vehicule.nbPlaces }} places</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        {% if vehicule.cylindree %}
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-dark bg-opacity-10 text-dark rounded-3 p-3 me-3">
+                                    <i class="fas fa-engine fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Cylindrée</small>
+                                    <strong class="fs-5">{{ vehicule.cylindree }} cm³</strong>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if vehicule.puissanceFiscale %}
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-3 p-3 me-3">
+                                    <i class="fas fa-bolt fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Puissance fiscale</small>
+                                    <strong class="fs-5">{{ vehicule.puissanceFiscale }} CV</strong>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if vehicule.consommation %}
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-success bg-opacity-10 text-success rounded-3 p-3 me-3">
+                                    <i class="fas fa-leaf fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Consommation</small>
+                                    <strong class="fs-5">{{ vehicule.consommation }} L/100km</strong>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if vehicule.dateMiseCirculation %}
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="icon-box bg-info bg-opacity-10 text-info rounded-3 p-3 me-3">
+                                    <i class="fas fa-calendar-check fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted d-block">Date de mise en circulation</small>
+                                    <strong class="fs-5">{{ vehicule.dateMiseCirculation|date('d/m/Y') }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {# Commentaire interne #}
+            {% if vehicule.commentaire %}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-warning bg-opacity-10 border-bottom border-warning">
+                    <h5 class="mb-0 text-warning">
+                        <i class="fas fa-comment-dots me-2"></i>Commentaire interne
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0 fst-italic">{{ vehicule.commentaire }}</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        {# Colonne latérale - Tarification et actions #}
+        <div class="col-lg-4">
+            {# Tarification #}
+            <div class="card shadow-sm border-0 mb-4 sticky-top" style="top: 20px;">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-euro-sign me-2"></i>Tarification
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-3">
+                        <div class="pricing-item p-3 mb-3 bg-light rounded">
+                            <small class="text-muted d-block mb-1">Prix par jour</small>
+                            <h2 class="text-primary mb-0 fw-bold">{{ vehicule.prixJour }}€</h2>
+                            <small class="text-muted">/ jour</small>
+                        </div>
+
+                        <div class="pricing-item p-3 mb-3 bg-light rounded">
+                            <small class="text-muted d-block mb-1">Prix par semaine</small>
+                            <h3 class="text-success mb-0 fw-bold">{{ vehicule.prixSemaine }}€</h3>
+                            <small class="text-muted">/ semaine</small>
+                            <div class="badge bg-success mt-2">
+                                Économie: {{ ((vehicule.prixJour * 7 - vehicule.prixSemaine) / (vehicule.prixJour * 7) * 100)|round }}%
+                            </div>
+                        </div>
+
+                        <div class="pricing-item p-3 mb-3 bg-light rounded">
+                            <small class="text-muted d-block mb-1">Prix par mois</small>
+                            <h3 class="text-info mb-0 fw-bold">{{ vehicule.prixMois }}€</h3>
+                            <small class="text-muted">/ mois</small>
+                            <div class="badge bg-info mt-2">
+                                Économie: {{ ((vehicule.prixJour * 30 - vehicule.prixMois) / (vehicule.prixJour * 30) * 100)|round }}%
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-warning bg-opacity-10 rounded">
+                            <div>
+                                <i class="fas fa-shield-alt text-warning me-2"></i>
+                                <strong>Caution requise</strong>
+                            </div>
+                            <span class="badge bg-warning text-dark fs-6">{{ vehicule.caution }}€</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Boutons d'action #}
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{{ path('app_vehicule_edit', {'id': vehicule.id}) }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-edit me-2"></i>Modifier ce véhicule
+                        </a>
+
+                        <a href="{{ path('app_vehicule_index') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour à la liste
+                        </a>
+
+                        <hr class="my-2">
+
+                        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                            <i class="fas fa-trash me-2"></i>Supprimer ce véhicule
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {# Informations complémentaires #}
+            <div class="card shadow-sm border-0 mt-4">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Informations
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <small class="text-muted d-block mb-2">
+                        <strong>ID:</strong> #{{ vehicule.id }}
+                    </small>
+                    <small class="text-muted d-block">
+                        <strong>Dernière modification:</strong> 
+                        {% if vehicule.updatedAt is defined %}
+                            {{ vehicule.updatedAt|date('d/m/Y à H:i') }}
+                        {% else %}
+                            Non disponible
+                        {% endif %}
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# Modal de confirmation de suppression #}
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>
+                    <h5>Supprimer {{ vehicule.marque }} {{ vehicule.modele }} ?</h5>
+                    <p class="text-muted">Immatriculation: {{ vehicule.immatriculation }}</p>
+                </div>
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Attention:</strong> Cette action est irréversible. Toutes les données associées seront définitivement supprimées.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Annuler
+                </button>
+                {{ include('vehicule/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pricing-item {
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+{% endblock %}

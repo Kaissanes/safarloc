@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - SafarLoc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-lighter: #60a5fa;
+            --primary-dark: #1e40af;
+            --secondary-color: #64748b;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --background-light: #f8fafc;
+            --background-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --text-lighter: #94a3b8;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--background-light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-text h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin: 0;
+            font-weight: 300;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-section {
+            margin-bottom: 24px;
+        }
+
+        .menu-section-title {
+            padding: 12px 20px 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.6;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .badge {
+            margin-left: auto;
+            background: var(--accent-color);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge.success {
+            background: var(--success-color);
+        }
+
+        .badge.warning {
+            background: var(--warning-color);
+        }
+
+        .badge.danger {
+            background: var(--danger-color);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            transition: var(--transition);
+        }
+
+        /* ========== TOPBAR ========== */
+        .topbar {
+            background: var(--background-white);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .topbar-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0 0 4px 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--primary-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-blue);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 320px;
+            height: 44px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0 45px 0 16px;
+            font-size: 14px;
+            transition: var(--transition);
+            background: var(--background-light);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background: var(--background-white);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-lighter);
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--background-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .icon-btn .badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 20px;
+            height: 20px;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 2px solid var(--background-white);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px 8px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--background-light);
+        }
+
+        .user-menu:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .user-menu:hover .user-info h4,
+        .user-menu:hover .user-info p {
+            color: white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+            transition: var(--transition);
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin: 0;
+            transition: var(--transition);
+        }
+
+        /* ========== TABLE STYLES ========== */
+        .container-fluid {
+            padding: 0 2rem;
+        }
+
+        .py-4 {
+            padding-top: 2rem !important;
+            padding-bottom: 2rem !important;
+        }
+
+        .card {
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #0ea5e9 100%);
+            color: white;
+        }
+
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-secondary {
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-danger {
+            border: 2px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .btn-outline-danger:hover {
+            background: var(--danger-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-info {
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-outline-info:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.375rem 0.75rem;
+        }
+
+        .bg-success {
+            background: var(--success-color) !important;
+        }
+
+        .bg-warning {
+            background: var(--warning-color) !important;
+        }
+
+        .bg-danger {
+            background: var(--danger-color) !important;
+        }
+
+        .bg-secondary {
+            background: var(--secondary-color) !important;
+        }
+
+        .bg-light {
+            background: var(--background-white) !important;
+            color: var(--text-dark) !important;
+        }
+
+        .text-primary {
+            color: var(--primary-light) !important;
+        }
+
+        .text-info {
+            color: var(--accent-color) !important;
+        }
+
+        .text-muted {
+            color: var(--text-light) !important;
+        }
+
+        .alert {
+            border-radius: var(--border-radius);
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .alert-info {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-color);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .modal-content {
+            border-radius: var(--border-radius-lg);
+            border: none;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+        }
+
+        .btn-group .btn {
+            border-radius: 8px;
+            margin: 0 2px;
+        }
+
+        .btn-group {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* ========== TABLE STYLES ========== */
+        .table-responsive {
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-sm);
+            background: var(--background-white);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table th {
+            background: var(--background-light);
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 1rem 0.75rem;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .table td {
+            padding: 1rem 0.75rem;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(59, 130, 246, 0.04);
+            transform: translateY(-1px);
+            transition: var(--transition);
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.35em 0.65em;
+        }
+
+        .action-buttons .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .document-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+
+        .document-icon.carte-grise {
+            background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
+        }
+
+        .document-icon.assurance {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+        }
+
+        .document-icon.controle-technique {
+            background: linear-gradient(135deg, var(--danger-color) 0%, #dc2626 100%);
+        }
+
+        .document-icon.autre {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #475569 100%);
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .file-details h6 {
+            margin: 0;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .file-details small {
+            color: var(--text-light);
+        }
+
+        .expiry-date {
+            font-weight: 600;
+        }
+
+        .expiry-date.valid {
+            color: var(--success-color);
+        }
+
+        .expiry-date.warning {
+            color: var(--warning-color);
+        }
+
+        .expiry-date.expired {
+            color: var(--danger-color);
+        }
+
+        /* ========== STATS CARDS ========== */
+        .stats-card {
+            border-radius: var(--border-radius-lg);
+            border: none;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stats-card .card-body {
+            padding: 1.5rem;
+        }
+
+        .stats-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 1rem;
+        }
+
+        .stats-icon.primary {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            color: white;
+        }
+
+        .stats-icon.success {
+            background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
+            color: white;
+        }
+
+        .stats-icon.warning {
+            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
+            color: white;
+        }
+
+        .stats-icon.danger {
+            background: linear-gradient(135deg, var(--danger-color) 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stats-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .search-box input {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 16px 20px;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            
+            .topbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-box {
+                flex: 1;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .user-info {
+                display: none;
+            }
+
+            .d-flex.justify-content-between.align-items-center {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start !important;
+            }
+
+            .d-flex.justify-content-between.align-items-center > div {
+                width: 100%;
+            }
+
+            .container-fluid {
+                padding: 0 1rem;
+            }
+
+            .table-responsive {
+                font-size: 0.875rem;
+            }
+
+            .action-buttons .btn {
+                padding: 0.2rem 0.4rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn-group .btn {
+                margin: 2px 0;
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- ========== SIDEBAR ========== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h2>SAFARLOC</h2>
+                        <p>Location de Véhicules</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <!-- Dashboard -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Principal</div>
+                    <a href="{{ path('app_dashboard') }}" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Tableau de bord</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Statistiques</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Planning</span>
+                    </a>
+                </div>
+
+                <!-- Gestion Véhicules -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Gestion Véhicules</div>
+                    <a href="{{ path('app_vehicule_index')}}" class="menu-item">
+                        <i class="fas fa-car-side"></i>
+                        <span>Véhicules</span>
+                    </a>
+                    <a href="{{ path('app_document_index')}}" class="menu-item active">
+                        <i class="fas fa-file-contract"></i>
+                        <span>Documents réglementaires</span>
+                        {% if stats is defined %}
+                            <span class="badge {% if stats.expire > 0 %}danger{% else %}success{% endif %}">
+                                {{ stats.total }}
+                            </span>
+                        {% endif %}
+                    </a>
+                    <a href="{{ path('app_category_new')}}" class="menu-item">
+                        <i class="fas fa-tags"></i>
+                        <span>Catégories</span>
+                    </a>
+                    <a href="{{ path('app_equipement_new')}}" class="menu-item">
+                        <i class="fas fa-cogs"></i>
+                        <span>Equipements</span>
+                    </a>
+                    <a href="{{ path('app_maintenance_new')}}" class="menu-item">
+                        <i class="fas fa-tools"></i>
+                        <span>Maintenance</span>
+                    </a>
+                    <a href="{{ path('app_incident_new') }}" class="menu-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Incidents</span>
+                    </a>
+                    <a href="{{ path('app_agence_new')}}" class="menu-item">
+                        <i class="fas fa-building"></i>
+                        <span>Agences</span>
+                    </a>
+                </div>
+
+                <!-- Réservations -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Réservations</div>
+                    <a href="{{ path('app_reservation_index') }}" class="menu-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Toutes les réservations</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-clock"></i>
+                        <span>En attente</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Confirmées</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-ban"></i>
+                        <span>Annulées</span>
+                    </a>
+                </div>
+
+                <!-- Clients -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Clients</div>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-users"></i>
+                        <span>Tous les clients</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-user-check"></i>
+                        <span>Vérifications identité</span>
+                    </a>
+                    <a href="{{ path('app_a_v_i_s_index')}}" class="menu-item">
+                        <i class="fas fa-star"></i>
+                        <span>Avis clients</span>
+                    </a>
+                </div>
+
+                <!-- Finances -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Finances</div>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-percentage"></i>
+                        <span>Vue d'ensemble</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-euro-sign"></i>
+                        <span>Paiements</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-file-invoice"></i>
+                        <span>Factures</span>
+                    </a>
+                </div>
+
+                <!-- Paramètres -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Système</div>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Paramètres</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-phone"></i>
+                        <span>Contact</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </a>
+                    <a href="{{ path('app_logout') }}" class="menu-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Déconnexion</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <main class="main-content">
+            <!-- ========== TOPBAR ========== -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Gestion des documents</h1>
+                    <div class="breadcrumb">
+                        <a href="{{ path('app_dashboard') }}">Accueil</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Documents réglementaires</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Rechercher un document...">
+                        <i class="fas fa-search"></i>
+                    </div>
+
+                    <button class="icon-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+
+                    <button class="icon-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">2</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <h4>Admin User</h4>
+                            <p>Administrateur</p>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== DOCUMENTS CONTENT ========== -->
+            <div class="container-fluid py-4">
+                <!-- Cartes de statistiques -->
+                <div class="row mb-4">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stats-card border-0">
+                            <div class="card-body">
+                                <div class="stats-icon primary">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="stats-number text-primary">{{ stats.total ?? 0 }}</div>
+                                <div class="stats-label">Total Documents</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stats-card border-0">
+                            <div class="card-body">
+                                <div class="stats-icon success">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stats-number text-success">{{ stats.valide ?? 0 }}</div>
+                                <div class="stats-label">Documents Valides</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stats-card border-0">
+                            <div class="card-body">
+                                <div class="stats-icon warning">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stats-number text-warning">{{ stats.a_renouveler ?? 0 }}</div>
+                                <div class="stats-label">À Renouveler</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card stats-card border-0">
+                            <div class="card-body">
+                                <div class="stats-icon danger">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="stats-number text-danger">{{ stats.expire ?? 0 }}</div>
+                                <div class="stats-label">Documents Expirés</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- En-tête avec boutons -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h1 class="h2 mb-1">
+                                    <i class="fas fa-folder-open text-primary me-2"></i>
+                                    Liste des documents
+                                </h1>
+                                <p class="text-muted mb-0">{{ documents|length }} document(s) trouvé(s)</p>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a href="{{ path('app_document_new') }}" class="btn btn-primary btn-lg shadow">
+                                    <i class="fas fa-plus-circle me-2"></i>Nouveau document
+                                </a>
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                                        <i class="fas fa-download me-2"></i>Exporter
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-file-pdf me-2"></i>PDF</a></li>
+                                        <li><a class="dropdown-item" href="#"><i class="fas fa-file-excel me-2"></i>Excel</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages flash -->
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success alert-dismissible fade show">
+                        <i class="fas fa-check-circle me-2"></i>{{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+
+                {% for message in app.flashes('error') %}
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+
+                {% for message in app.flashes('warning') %}
+                    <div class="alert alert-warning alert-dismissible fade show">
+                        <i class="fas fa-exclamation-triangle me-2"></i>{{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+
+                <!-- Filtres -->
+                <div class="row mb-3">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row g-3 align-items-center">
+                                    <div class="col-md-3">
+                                        <label class="form-label">Filtrer par type</label>
+                                        <select class="form-select" id="typeFilter">
+                                            <option value="">Tous les types</option>
+                                            <option value="Carte Grise">Carte Grise</option>
+                                            <option value="Assurance">Assurance</option>
+                                            <option value="Contrôle Technique">Contrôle Technique</option>
+                                            <option value="Permis de Conduire">Permis de Conduire</option>
+                                            <option value="Autre">Autre</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Filtrer par statut</label>
+                                        <select class="form-select" id="statusFilter">
+                                            <option value="">Tous les statuts</option>
+                                            <option value="valide">Valide</option>
+                                            <option value="a_renouveler">À renouveler</option>
+                                            <option value="expire">Expiré</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Filtrer par véhicule</label>
+                                        <select class="form-select" id="vehiculeFilter">
+                                            <option value="">Tous les véhicules</option>
+                                            {% for document in documents|filter(d => d.vehicule is not null) %}
+                                                <option value="{{ document.vehicule.id }}">{{ document.vehicule.marque }} {{ document.vehicule.modele }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3 d-flex align-items-end">
+                                        <button class="btn btn-outline-secondary w-100" onclick="resetFilters()">
+                                            <i class="fas fa-refresh me-2"></i>Réinitialiser
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tableau des documents -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover table-striped mb-0" id="documentsTable">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="ps-4">Document</th>
+                                                <th>Véhicule</th>
+                                                <th>Type</th>
+                                                <th>Date d'expiration</th>
+                                                <th>Statut</th>
+                                                <th>Date d'ajout</th>
+                                                <th class="text-center">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for document in documents %}
+                                                <tr data-document-id="{{ document.id }}" 
+                                                    data-type="{{ document.type|lower }}" 
+                                                    data-status="{{ document.statut|default('') }}"
+                                                    data-vehicule="{{ document.vehicule ? document.vehicule.id : '' }}">
+                                                    <td class="ps-4">
+                                                        <div class="file-info">
+                                                            <div class="document-icon {{ document.type|lower|replace({' ': '-', 'é': 'e', 'ô': 'o'}) }}">
+                                                                <i class="fas fa-file-pdf"></i>
+                                                            </div>
+                                                            <div class="file-details">
+                                                                <h6>{{ document.nomFichier ?? 'Document sans nom' }}</h6>
+                                                                <small>
+                                                                    {% if document.urlFichier %}
+                                                                        {{ document.urlFichier|split('.')|last|upper }} • 
+                                                                        {{ document.dateUpload ? document.dateUpload|date('d/m/Y') : 'Date inconnue' }}
+                                                                    {% else %}
+                                                                        Aucun fichier
+                                                                    {% endif %}
+                                                                </small>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        {% if document.vehicule %}
+                                                            <div class="fw-semibold">{{ document.vehicule.marque }} {{ document.vehicule.modele }}</div>
+                                                            <small class="text-muted">{{ document.vehicule.immatriculation ?? 'Immatriculation inconnue' }}</small>
+                                                        {% else %}
+                                                            <span class="text-muted">Aucun véhicule</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% set typeColors = {
+                                                            'Carte Grise': 'bg-success',
+                                                            'Assurance': 'bg-warning', 
+                                                            'Contrôle Technique': 'bg-danger',
+                                                            'Permis de Conduire': 'bg-info',
+                                                            'Autre': 'bg-secondary'
+                                                        } %}
+                                                        <span class="badge {{ typeColors[document.type] ?? 'bg-secondary' }}">
+                                                            {{ document.type ?? 'Non spécifié' }}
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        {% if document.dateExpiration %}
+                                                            {% set today = date('now') %}
+                                                            {% set expirationDate = document.dateExpiration %}
+                                                            {% set diff = today.diff(expirationDate) %}
+                                                            {% set daysLeft = diff.days %}
+                                                            
+                                                            {% if daysLeft <= 0 %}
+                                                                {% set expiryClass = 'expired' %}
+                                                                {% set icon = 'fa-calendar-times' %}
+                                                            {% elseif daysLeft <= 30 %}
+                                                                {% set expiryClass = 'warning' %}
+                                                                {% set icon = 'fa-calendar-minus' %}
+                                                            {% else %}
+                                                                {% set expiryClass = 'valid' %}
+                                                                {% set icon = 'fa-calendar-check' %}
+                                                            {% endif %}
+                                                            
+                                                            <div class="expiry-date {{ expiryClass }}">
+                                                                <i class="fas {{ icon }} me-1"></i>
+                                                                {{ document.dateExpiration|date('d/m/Y') }}
+                                                                {% if daysLeft <= 30 and daysLeft > 0 %}
+                                                                    <small class="d-block">({{ daysLeft }} jour(s))</small>
+                                                                {% endif %}
+                                                            </div>
+                                                        {% else %}
+                                                            <span class="text-muted">Non spécifiée</span>
+                                                        {% endif %}
+                                                    </td>
+                                                    <td>
+                                                        {% set statusColors = {
+                                                            'valide': 'bg-success',
+                                                            'a_renouveler': 'bg-warning',
+                                                            'expire': 'bg-danger'
+                                                        } %}
+                                                        {% set statusIcons = {
+                                                            'valide': 'fa-check-circle',
+                                                            'a_renouveler': 'fa-exclamation-triangle', 
+                                                            'expire': 'fa-times-circle'
+                                                        } %}
+                                                        <span class="badge {{ statusColors[document.statut] ?? 'bg-secondary' }} status-badge">
+                                                            <i class="fas {{ statusIcons[document.statut] ?? 'fa-question' }} me-1"></i>
+                                                            {{ document.statut|default('Inconnu')|title }}
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <small class="text-muted">
+                                                            <i class="fas fa-calendar-plus me-1"></i>
+                                                            {{ document.dateUpload ? document.dateUpload|date('d/m/Y') : 'N/A' }}
+                                                        </small>
+                                                    </td>
+                                                    <td class="text-center action-buttons">
+                                                        <div class="btn-group btn-group-sm" role="group">
+                                                            {% if document.urlFichier %}
+                                                                <a href="{{ path('app_document_download', {'id': document.id}) }}" 
+                                                                   class="btn btn-outline-info" 
+                                                                   data-bs-toggle="tooltip" 
+                                                                   title="Télécharger">
+                                                                    <i class="fas fa-download"></i>
+                                                                </a>
+                                                            {% endif %}
+                                                            <a href="{{ path('app_document_show', {'id': document.id}) }}" 
+                                                               class="btn btn-outline-primary" 
+                                                               data-bs-toggle="tooltip" 
+                                                               title="Voir les détails">
+                                                                <i class="fas fa-eye"></i>
+                                                            </a>
+                                                            <a href="{{ path('app_document_edit', {'id': document.id}) }}" 
+                                                               class="btn btn-outline-secondary" 
+                                                               data-bs-toggle="tooltip" 
+                                                               title="Modifier">
+                                                                <i class="fas fa-edit"></i>
+                                                            </a>
+                                                            <button class="btn btn-outline-danger" 
+                                                                    onclick="confirmDelete({{ document.id }}, '{{ document.nomFichier|default('document')|escape('js') }}')" 
+                                                                    data-bs-toggle="tooltip" 
+                                                                    title="Supprimer">
+                                                                <i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="7" class="text-center py-5">
+                                                        <div class="text-muted">
+                                                            <i class="fas fa-folder-open fa-4x mb-3"></i>
+                                                            <h4>Aucun document trouvé</h4>
+                                                            <p class="mb-3">Commencez par ajouter votre premier document réglementaire</p>
+                                                            <a href="{{ path('app_document_new') }}" class="btn btn-primary btn-lg">
+                                                                <i class="fas fa-plus me-2"></i>Ajouter un document
+                                                            </a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                {% if documents|length > 10 %}
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <nav aria-label="Pagination des documents">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Précédent</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Suivant</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+
+   <!-- Modal de suppression -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>
+                    <h5>Êtes-vous sûr de vouloir supprimer ce document ?</h5>
+                    <p class="text-muted mb-0">
+                        Document : <strong id="documentName"></strong>
+                    </p>
+                </div>
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Attention :</strong> Cette action est irréversible. Le fichier sera définitivement supprimé du système.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Annuler
+                </button>
+                <form method="post" id="deleteForm" style="display: inline;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete') }}">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash-alt me-2"></i>Supprimer définitivement
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Fonction de confirmation de suppression
+    function confirmDelete(id, name) {
+        document.getElementById('documentName').textContent = name;
+        const form = document.getElementById('deleteForm');
+        form.action = `/document/${id}`;
+        
+        // Le token CSRF est déjà défini dans le formulaire
+        const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+        modal.show();
+    }
+
+    // Recherche en temps réel
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const rows = document.querySelectorAll('#documentsTable tbody tr');
+        let visibleCount = 0;
+        
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            if (text.includes(searchTerm)) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        
+        // Mettre à jour le compteur
+        const counter = document.querySelector('.d-flex.justify-content-between.align-items-center .text-muted');
+        if (counter) {
+            counter.textContent = `${visibleCount} document(s) trouvé(s)`;
+        }
+    });
+
+    // Filtrage par type
+    document.getElementById('typeFilter').addEventListener('change', function(e) {
+        filterDocuments();
+    });
+
+    // Filtrage par statut
+    document.getElementById('statusFilter').addEventListener('change', function(e) {
+        filterDocuments();
+    });
+
+    // Filtrage par véhicule
+    document.getElementById('vehiculeFilter').addEventListener('change', function(e) {
+        filterDocuments();
+    });
+
+    function filterDocuments() {
+        const typeFilter = document.getElementById('typeFilter').value.toLowerCase();
+        const statusFilter = document.getElementById('statusFilter').value;
+        const vehiculeFilter = document.getElementById('vehiculeFilter').value;
+        const rows = document.querySelectorAll('#documentsTable tbody tr');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const documentType = row.getAttribute('data-type');
+            const documentStatus = row.getAttribute('data-status');
+            const documentVehicule = row.getAttribute('data-vehicule');
+            
+            const typeMatch = !typeFilter || documentType.includes(typeFilter);
+            const statusMatch = !statusFilter || documentStatus === statusFilter;
+            const vehiculeMatch = !vehiculeFilter || documentVehicule === vehiculeFilter;
+            
+            if (typeMatch && statusMatch && vehiculeMatch) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        // Mettre à jour le compteur
+        const counter = document.querySelector('.d-flex.justify-content-between.align-items-center .text-muted');
+        if (counter) {
+            counter.textContent = `${visibleCount} document(s) trouvé(s)`;
+        }
+    }
+
+    function resetFilters() {
+        document.getElementById('typeFilter').value = '';
+        document.getElementById('statusFilter').value = '';
+        document.getElementById('vehiculeFilter').value = '';
+        document.getElementById('searchInput').value = '';
+        filterDocuments();
+        
+        // Réinitialiser le compteur
+        const counter = document.querySelector('.d-flex.justify-content-between.align-items-center .text-muted');
+        if (counter) {
+            counter.textContent = '{{ documents|length }} document(s) trouvé(s)';
+        }
+    }
+
+    // Initialisation des tooltips
+    document.addEventListener('DOMContentLoaded', function() {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+
+    // Animation au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        const rows = document.querySelectorAll('#documentsTable tbody tr');
+        rows.forEach((row, index) => {
+            row.style.opacity = '0';
+            row.style.transform = 'translateX(-20px)';
+            
+            setTimeout(() => {
+                row.style.transition = 'all 0.4s ease';
+                row.style.opacity = '1';
+                row.style.transform = 'translateX(0)';
+            }, index * 100);
+        });
+    });
+
+    // Gestion du menu responsive
+    function toggleSidebar() {
+        document.querySelector('.sidebar').classList.toggle('active');
+    }
+
+    // Exporter les fonctions globalement
+    window.confirmDelete = confirmDelete;
+    window.resetFilters = resetFilters;
+    window.filterDocuments = filterDocuments;
+</script>
+</body>
+</html>

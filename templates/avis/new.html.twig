@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New AVIS{% endblock %}
+
+{% block body %}
+    <h1>Create new AVIS</h1>
+
+    {{ include('avis/_form.html.twig') }}
+
+    <a href="{{ path('app_a_v_i_s_index') }}">back to list</a>
+{% endblock %}

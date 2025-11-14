@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Assurance{% endblock %}
+
+{% block body %}
+    <h1>Assurance</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ assurance.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ assurance.nom }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ assurance.description }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ assurance.type }}</td>
+            </tr>
+            <tr>
+                <th>Prix_jour</th>
+                <td>{{ assurance.prixJour }}</td>
+            </tr>
+            <tr>
+                <th>Franchise</th>
+                <td>{{ assurance.franchise }}</td>
+            </tr>
+            <tr>
+                <th>Couverture_dommages</th>
+                <td>{{ assurance.couvertureDommages }}</td>
+            </tr>
+            <tr>
+                <th>Couverture_vol</th>
+                <td>{{ assurance.couvertureVol }}</td>
+            </tr>
+            <tr>
+                <th>Assistance_24h</th>
+                <td>{{ assurance.assistance24h }}</td>
+            </tr>
+            <tr>
+                <th>Vehicule_remplacement</th>
+                <td>{{ assurance.vehiculeRemplacement }}</td>
+            </tr>
+            <tr>
+                <th>Conducteur_supplementaire</th>
+                <td>{{ assurance.conducteurSupplementaire }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_assurance_index') }}">back to list</a>
+
+    <a href="{{ path('app_assurance_edit', {'id': assurance.id}) }}">edit</a>
+
+    {{ include('assurance/_delete_form.html.twig') }}
+{% endblock %}

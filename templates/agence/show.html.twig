@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Agence{% endblock %}
+
+{% block body %}
+    <h1>Agence</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ agence.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ agence.nom }}</td>
+            </tr>
+            <tr>
+                <th>Adresse</th>
+                <td>{{ agence.adresse }}</td>
+            </tr>
+            <tr>
+                <th>Ville</th>
+                <td>{{ agence.ville }}</td>
+            </tr>
+            <tr>
+                <th>Code_postal</th>
+                <td>{{ agence.codePostal }}</td>
+            </tr>
+            <tr>
+                <th>Telephone</th>
+                <td>{{ agence.telephone }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ agence.email }}</td>
+            </tr>
+            <tr>
+                <th>Horaire_ouverture</th>
+                <td>{{ agence.horaireOuverture }}</td>
+            </tr>
+            <tr>
+                <th>Horaire_fermeture</th>
+                <td>{{ agence.horaireFermeture }}</td>
+            </tr>
+            <tr>
+                <th>Jours_ouverture</th>
+                <td>{{ agence.joursOuverture }}</td>
+            </tr>
+            <tr>
+                <th>Siret</th>
+                <td>{{ agence.siret }}</td>
+            </tr>
+            <tr>
+                <th>Responsable</th>
+                <td>{{ agence.responsable }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ agence.statut }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ agence.description }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_agence_index') }}">back to list</a>
+
+    <a href="{{ path('app_agence_edit', {'id': agence.id}) }}">edit</a>
+
+    {{ include('agence/_delete_form.html.twig') }}
+{% endblock %}

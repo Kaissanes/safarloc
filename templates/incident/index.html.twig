@@ -1,0 +1,445 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des incidents{% endblock %}
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {%  include "dashboard/css.html.twig"  %}
+        {{ parent() }}
+    <style>
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+        }
+        .card {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .badge {
+            font-weight: 500;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    {#SIDEBAR#}
+    
+    {%  include "dashboard/navigation.html.twig"  %}
+     
+   {#MAIN CONTENT #}
+   
+    <main class="main-content">
+        {#TOPBAR #}
+          {%  include "dashboard/topbar.html.twig"  %}
+
+        {#DASHBOARD CONTENT #}
+<div class="container-fluid py-4">
+    {# En-tête de page #}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-1">
+                        <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                        Gestion des incidents
+                    </h1>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-list-alt me-1"></i>
+                        {{ incidents|length }} incident(s) enregistré(s)
+                    </p>
+                </div>
+                <div>
+                    <a href="{{ path('app_incident_new') }}" class="btn btn-danger btn-lg shadow">
+                        <i class="fas fa-plus-circle me-2"></i>Déclarer un incident
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Messages flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {# Filtres et recherche #}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white">
+                                    <i class="fas fa-search text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control" id="searchInput" placeholder="Rechercher un incident...">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filterStatut">
+                                <option value="">Tous les statuts</option>
+                                <option value="declare">Déclaré</option>
+                                <option value="en_cours">En cours</option>
+                                <option value="resolu">Résolu</option>
+                                <option value="clos">Clos</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filterGravite">
+                                <option value="">Toutes gravités</option>
+                                <option value="mineure">Mineure</option>
+                                <option value="moyenne">Moyenne</option>
+                                <option value="grave">Grave</option>
+                                <option value="critique">Critique</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="sortBy">
+                                <option value="date_desc">Date (récent)</option>
+                                <option value="date_asc">Date (ancien)</option>
+                                <option value="gravite_desc">Gravité (élevée)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-secondary w-100" id="resetFilters">
+                                <i class="fas fa-redo me-1"></i>Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Liste des incidents en cartes #}
+    {% if incidents|length > 0 %}
+    <div class="row g-4" id="incidentsContainer">
+        {% for incident in incidents %}
+        <div class="col-xl-4 col-lg-6 col-md-6 incident-card" 
+             data-statut="{{ incident.statut }}" 
+             data-gravite="{{ incident.gravite }}"
+             data-search="{{ incident.numeroIncident|lower }} {{ incident.lieu|lower }} {{ incident.vehicule ? (incident.vehicule.marque ~ ' ' ~ incident.vehicule.modele)|lower : '' }}">
+            <div class="card h-100 shadow-sm border-0 hover-card">
+                {# En-tête avec statut #}
+                <div class="card-header 
+                    {% if incident.statut == 'clos' %}bg-secondary
+                    {% elseif incident.statut == 'resolu' %}bg-success
+                    {% elseif incident.statut == 'en_cours' %}bg-warning
+                    {% else %}bg-danger
+                    {% endif %} text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">
+                            <i class="fas fa-file-alt me-2"></i>
+                            {{ incident.numeroIncident ?? 'INC-' ~ incident.id }}
+                        </h6>
+                        {% if incident.gravite %}
+                        <span class="badge 
+                            {% if incident.gravite == 'critique' %}bg-dark
+                            {% elseif incident.gravite == 'grave' %}bg-danger
+                            {% elseif incident.gravite == 'moyenne' %}bg-warning text-dark
+                            {% else %}bg-info
+                            {% endif %}">
+                            <i class="fas fa-exclamation-circle me-1"></i>
+                            {{ incident.gravite|capitalize }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    {# Véhicule #}
+                    <h6 class="fw-bold mb-3">
+                        <i class="fas fa-car text-primary me-2"></i>
+                        {% if incident.vehicule %}
+                            {{ incident.vehicule.marque }} {{ incident.vehicule.modele }}
+                            <br>
+                            <small class="text-muted">{{ incident.vehicule.immatriculation }}</small>
+                        {% else %}
+                            <span class="text-muted">Aucun véhicule</span>
+                        {% endif %}
+                    </h6>
+                    
+                    {# Date #}
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-calendar me-1"></i>
+                            {{ incident.date ? incident.date|date('d/m/Y') : 'N/A' }}
+                        </small>
+                    </div>
+
+                    {# Lieu #}
+                    {% if incident.lieu %}
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-map-marker-alt me-1"></i>
+                            {{ incident.lieu }}
+                        </small>
+                    </div>
+                    {% endif %}
+
+                    {# Kilométrage #}
+                    {% if incident.kilometrage %}
+                    <div class="mb-2">
+                        <small class="text-muted">
+                            <i class="fas fa-tachometer-alt me-1"></i>
+                            {{ incident.kilometrage }} km
+                        </small>
+                    </div>
+                    {% endif %}
+
+                    {# Description #}
+                    {% if incident.detail %}
+                    <div class="mb-3 mt-3">
+                        <p class="small text-muted mb-0">
+                            {{ incident.detail|length > 100 ? incident.detail|slice(0, 100) ~ '...' : incident.detail }}
+                        </p>
+                    </div>
+                    {% endif %}
+
+                    {# Photos et réservation #}
+                    <div class="d-flex gap-2 mb-3">
+                        {% if incident.photo %}
+                        <span class="badge bg-info">
+                            <i class="fas fa-camera me-1"></i>
+                            {{ incident.photo|length }} photo(s)
+                        </span>
+                        {% endif %}
+                        
+                        {% if incident.reservation %}
+                        <span class="badge bg-primary">
+                            <i class="fas fa-calendar-check me-1"></i>
+                            Rés. #{{ incident.reservation.id }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    {# Statut #}
+                    <div class="mb-2">
+                        <span class="badge 
+                            {% if incident.statut == 'clos' %}bg-secondary
+                            {% elseif incident.statut == 'resolu' %}bg-success
+                            {% elseif incident.statut == 'en_cours' %}bg-warning text-dark
+                            {% else %}bg-danger
+                            {% endif %} fs-6 px-3 py-2">
+                            {% if incident.statut == 'declare' %}
+                                <i class="fas fa-bell me-1"></i>Déclaré
+                            {% elseif incident.statut == 'en_cours' %}
+                                <i class="fas fa-sync-alt me-1"></i>En cours
+                            {% elseif incident.statut == 'resolu' %}
+                                <i class="fas fa-check me-1"></i>Résolu
+                            {% else %}
+                                <i class="fas fa-lock me-1"></i>Clos
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    {# Date de mise à jour #}
+                    {% if incident.updatedAt %}
+                    <div class="mt-2">
+                        <small class="text-muted fst-italic">
+                            <i class="fas fa-clock me-1"></i>
+                            Mis à jour le {{ incident.updatedAt|date('d/m/Y') }}
+                        </small>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {# Pied de carte - Actions #}
+                <div class="card-footer bg-white border-top">
+                    <div class="d-grid gap-2">
+                        <a href="{{ path('app_incident_show', {'id': incident.id}) }}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-eye me-1"></i>Voir les détails
+                        </a>
+                        <div class="btn-group" role="group">
+                            <a href="{{ path('app_incident_edit', {'id': incident.id}) }}" class="btn btn-outline-secondary btn-sm">
+                                <i class="fas fa-edit me-1"></i>Modifier
+                            </a>
+                            <button type="button" class="btn btn-outline-danger btn-sm" onclick="confirmDelete({{ incident.id }}, '{{ incident.numeroIncident|escape('js') }}')">
+                                <i class="fas fa-trash me-1"></i>Supprimer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {# Message "Aucun résultat" #}
+    <div class="row d-none" id="noResults">
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-search me-2"></i>
+                Aucun incident ne correspond à vos critères de recherche.
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    {# Message si aucun incident #}
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-exclamation-triangle fa-4x text-muted mb-4"></i>
+                    <h3 class="text-muted">Aucun incident enregistré</h3>
+                    <p class="text-muted mb-4">Commencez par déclarer votre premier incident</p>
+                    <a href="{{ path('app_incident_new') }}" class="btn btn-danger btn-lg">
+                        <i class="fas fa-plus-circle me-2"></i>Déclarer un incident
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{# Modal de confirmation de suppression #}
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>
+                    <h5>Supprimer l'incident ?</h5>
+                    <p class="text-muted mb-0">
+                        Incident : <strong id="incidentName"></strong>
+                    </p>
+                </div>
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Attention :</strong> Cette action est irréversible. Toutes les données et photos associées seront définitivement supprimées.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Annuler
+                </button>
+                <form method="post" id="deleteForm" style="display: inline;">
+                    <input type="hidden" name="_token" value="">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash-alt me-2"></i>Confirmer la suppression
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+</div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Recherche et filtres en temps réel
+        document.getElementById('searchInput').addEventListener('input', filterIncidents);
+        document.getElementById('filterStatut').addEventListener('change', filterIncidents);
+        document.getElementById('filterGravite').addEventListener('change', filterIncidents);
+        document.getElementById('sortBy').addEventListener('change', sortIncidents);
+        
+        document.getElementById('resetFilters').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterStatut').value = '';
+            document.getElementById('filterGravite').value = '';
+            document.getElementById('sortBy').value = 'date_desc';
+            filterIncidents();
+        });
+
+        function filterIncidents() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statutFilter = document.getElementById('filterStatut').value;
+            const graviteFilter = document.getElementById('filterGravite').value;
+            const cards = document.querySelectorAll('.incident-card');
+            
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const searchData = card.getAttribute('data-search');
+                const statut = card.getAttribute('data-statut');
+                const gravite = card.getAttribute('data-gravite');
+                
+                const matchSearch = searchData.includes(searchTerm);
+                const matchStatut = !statutFilter || statut === statutFilter;
+                const matchGravite = !graviteFilter || gravite === graviteFilter;
+                
+                if (matchSearch && matchStatut && matchGravite) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Afficher/masquer le message "Aucun résultat"
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        }
+
+        function sortIncidents() {
+            const container = document.getElementById('incidentsContainer');
+            const cards = Array.from(container.querySelectorAll('.incident-card'));
+            const sortBy = document.getElementById('sortBy').value;
+            
+            // Fonction de tri simplifiée (dans un vrai cas, il faudrait récupérer les vraies données)
+            cards.sort((a, b) => {
+                if (sortBy === 'date_desc' || sortBy === 'date_asc') {
+                    return sortBy === 'date_desc' ? 1 : -1;
+                }
+                return 0;
+            });
+            
+            cards.forEach(card => container.appendChild(card));
+        }
+
+        // Confirmation de suppression
+        function confirmDelete(id, numero) {
+            document.getElementById('incidentName').textContent = numero || `#${id}`;
+            const form = document.getElementById('deleteForm');
+            form.action = `/incident/${id}`;
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+
+        // Animation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.incident-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        });
+    </script>
+{% endblock %}

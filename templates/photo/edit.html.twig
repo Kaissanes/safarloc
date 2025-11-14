@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier Photo{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Modifier la photo</h1>
+
+    {{ include('photo/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+
+    <a href="{{ path('app_photo_index') }}" class="btn btn-secondary mt-3">
+        <i class="fas fa-arrow-left"></i> Retour à la liste
+    </a>
+
+    {{ include('photo/_delete_form.html.twig') }}
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<form method="post" action="{{ path('app_carburant_delete', {'id': carburant.id}) }}" 
+      onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet enregistrement ?');" 
+      class="d-inline">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ carburant.id) }}">
+    <button type="submit" class="btn btn-danger">
+        <i class="bi bi-trash"></i> Supprimer
+    </button>
+</form>

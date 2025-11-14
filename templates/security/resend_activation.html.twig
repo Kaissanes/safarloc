@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renvoyer l'email d'activation - SAFARLOC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-light: #3f83f8;
+            --primary-dark: #1e3a8a;
+            --secondary: #f8fafc;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #ffffff;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --gray-dark: #475569;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .resend-container {
+            background: var(--light);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            max-width: 480px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .resend-header {
+            background: var(--light);
+            padding: 40px 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .resend-body {
+            padding: 40px;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .welcome-text h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .welcome-text p {
+            color: var(--gray);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 48px;
+            padding: 0 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--light);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--gray-light);
+            color: var(--gray-dark);
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray);
+            color: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .button-group .btn {
+            flex: 1;
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .footer-links p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #16a34a;
+        }
+
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+        }
+
+        .alert-warning {
+            background: #fffbeb;
+            border: 1px solid #fed7aa;
+            color: #ea580c;
+        }
+
+        .alert-info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+        }
+
+        /* Animation pour les messages */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .flash-messages .alert {
+            animation: slideIn 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .resend-container {
+                border-radius: 16px;
+            }
+            
+            .resend-header {
+                padding: 32px 24px 16px;
+            }
+            
+            .resend-body {
+                padding: 32px 24px;
+            }
+            
+            .logo {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .logo-text {
+                text-align: center;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .resend-container {
+            animation: fadeIn 0.6s ease;
+        }
+
+        /* Loading state */
+        .btn-loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Focus styles for accessibility */
+        .btn:focus,
+        .form-control:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .info-box {
+            background: var(--gray-light);
+            padding: 16px;
+            border-radius: var(--border-radius);
+            margin-bottom: 24px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .info-box p {
+            color: var(--gray-dark);
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="resend-container">
+        <div class="resend-header">
+            <div class="logo">
+                <img src="{{ asset('images/photos/logo.png') }}" alt="SAFARLOC" loading="lazy" width="120">
+                <div class="logo-text">
+                    <h1>SAFARLOC</h1>
+                    <p>Activation de compte</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="resend-body">
+            <div class="welcome-text">
+                <h2>Renvoyer l'email d'activation</h2>
+                <p>Entrez votre adresse email pour recevoir à nouveau le lien d'activation de votre compte.</p>
+            </div>
+
+            <!-- Messages flash -->
+            <div class="flash-messages">
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                
+                {% for message in app.flashes('error') %}
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                
+                {% for message in app.flashes('warning') %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                
+                {% for message in app.flashes('info') %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="info-box">
+                <p>
+                    <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+                    Si vous n'avez pas reçu l'email d'activation, vérifiez votre dossier de spam ou renvoyez-en un nouveau en saisissant votre adresse email ci-dessous.
+                </p>
+            </div>
+
+            <form method="post" id="resendForm">
+                <div class="form-group">
+                    <label for="email" class="form-label">Adresse email</label>
+                    <input type="email" 
+                           id="email" 
+                           name="email"
+                           class="form-control"
+                           placeholder="votre@email.com"
+                           value="{{ app.request.request.get('email') }}"
+                           autocomplete="email"
+                           required
+                           autofocus>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Renvoyer l'email
+                    </button>
+                    <a href="{{ path('app_login') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Retour
+                    </a>
+                </div>
+            </form>
+
+            <div class="footer-links">
+                <p>
+                    Vous n'avez pas de compte ? 
+                    <a href="{{ path('app_register') }}">Créer un compte</a>
+                </p>
+                <p style="margin-top: 8px;">
+                    <a href="{{ path('app_forgot_password') }}">Mot de passe oublié ?</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const resendForm = document.getElementById('resendForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const emailInput = document.getElementById('email');
+
+            // Utility functions
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function showAlert(message, type = 'error') {
+                // Créer une nouvelle alerte
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type}`;
+                alertDiv.style.display = 'flex';
+                alertDiv.style.alignItems = 'center';
+                alertDiv.style.gap = '10px';
+                alertDiv.style.animation = 'slideIn 0.3s ease';
+                
+                let iconClass = 'fa-exclamation-circle';
+                if (type === 'success') iconClass = 'fa-check-circle';
+                if (type === 'warning') iconClass = 'fa-exclamation-triangle';
+                if (type === 'info') iconClass = 'fa-info-circle';
+                
+                alertDiv.innerHTML = `
+                    <i class="fas ${iconClass}"></i>
+                    <span>${message}</span>
+                `;
+                
+                const flashMessages = document.querySelector('.flash-messages');
+                if (flashMessages) {
+                    flashMessages.insertBefore(alertDiv, flashMessages.firstChild);
+                }
+                
+                // Supprimer après un délai
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.style.opacity = '0';
+                        alertDiv.style.transform = 'translateY(-10px)';
+                        alertDiv.style.transition = 'all 0.3s ease';
+                        setTimeout(() => {
+                            if (alertDiv.parentNode) {
+                                alertDiv.parentNode.removeChild(alertDiv);
+                            }
+                        }, 300);
+                    }
+                }, 5000);
+            }
+
+            function setLoading(button, isLoading) {
+                if (isLoading) {
+                    button.classList.add('btn-loading');
+                    button.disabled = true;
+                } else {
+                    button.classList.remove('btn-loading');
+                    button.disabled = false;
+                }
+            }
+
+            // Form submission
+            resendForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = emailInput.value.trim();
+
+                // Validation
+                if (!email) {
+                    showAlert('Veuillez entrer votre adresse email');
+                    emailInput.focus();
+                    return;
+                }
+
+                if (!isValidEmail(email)) {
+                    showAlert('Veuillez entrer une adresse email valide');
+                    emailInput.focus();
+                    return;
+                }
+
+                setLoading(submitBtn, true);
+
+                try {
+                    // Envoyer la requête au serveur
+                    const formData = new FormData();
+                    formData.append('email', email);
+
+                    const response = await fetch('{{ path('app_resend_activation') }}', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        showAlert('Un nouvel email d\'activation a été envoyé à votre adresse. Vérifiez votre boîte de réception.', 'success');
+                        emailInput.value = '';
+                    } else {
+                        const result = await response.json();
+                        showAlert(result.message || 'Erreur lors de l\'envoi de l\'email', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showAlert('Erreur de connexion. Veuillez réessayer.', 'error');
+                } finally {
+                    setLoading(submitBtn, false);
+                }
+            });
+
+            // Auto-supprimer les messages flash après 5 secondes
+            setTimeout(() => {
+                document.querySelectorAll('.flash-messages .alert').forEach(alert => {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+                    alert.style.transition = 'all 0.3s ease';
+                    setTimeout(() => {
+                        if (alert.parentNode) {
+                            alert.parentNode.removeChild(alert);
+                        }
+                    }, 300);
+                });
+            }, 5000);
+
+            // Focus sur le champ email
+            emailInput.focus();
+        });
+    </script>
+</body>
+</html>

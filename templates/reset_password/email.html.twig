@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Réinitialisation de mot de passe - SAFARIX</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+        .content {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+        }
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔐 Réinitialisation de mot de passe</h1>
+    </div>
+    <div class="content">
+        <p>Bonjour {{ user.username }},</p>
+        
+        <p>Vous avez demandé à réinitialiser votre mot de passe pour votre compte SAFARIX.</p>
+        
+        <p>Pour créer un nouveau mot de passe, veuillez cliquer sur le bouton ci-dessous :</p>
+        
+        <p style="text-align: center;">
+            <a href="{{ url('app_reset_password', {token: resetToken.token}) }}" class="button">
+                Réinitialiser mon mot de passe
+            </a>
+        </p>
+        
+        <p>Ou copiez et collez ce lien dans votre navigateur :</p>
+        <p style="word-break: break-all; background: white; padding: 10px; border-radius: 5px;">
+            {{ url('app_reset_password', {token: resetToken.token}) }}
+        </p>
+        
+        <p><strong>⚠️ Important :</strong></p>
+        <ul>
+            <li>Ce lien expire dans {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}</li>
+            <li>Si vous n'avez pas demandé cette réinitialisation, ignorez simplement cet email</li>
+            <li>Votre mot de passe actuel reste valide jusqu'à ce que vous en créiez un nouveau</li>
+        </ul>
+        
+        <p>Cordialement,<br>
+        <strong>L'équipe SAFARIX</strong></p>
+    </div>
+    <div class="footer">
+        <p>Cet email a été envoyé automatiquement, merci de ne pas y répondre.</p>
+        <p>&copy; {{ 'now'|date('Y') }} SAFARIX - Tous droits réservés</p>
+    </div>
+</body>
+</html>

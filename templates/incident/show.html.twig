@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Incident{% endblock %}
+
+{% block body %}
+    <h1>Incident</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ incident.id }}</td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ incident.date ? incident.date|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Detail</th>
+                <td>{{ incident.detail }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ incident.statut }}</td>
+            </tr>
+            <tr>
+                <th>NumeroIncident</th>
+                <td>{{ incident.numeroIncident }}</td>
+            </tr>
+            <tr>
+                <th>Gravite</th>
+                <td>{{ incident.gravite }}</td>
+            </tr>
+            <tr>
+                <th>Lieu</th>
+                <td>{{ incident.lieu }}</td>
+            </tr>
+            <tr>
+                <th>Kilometrage</th>
+                <td>{{ incident.kilometrage }}</td>
+            </tr>
+            <tr>
+                <th>Photo</th>
+                <td>{{ incident.photo ? incident.photo|json_encode : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ incident.updatedAt ? incident.updatedAt|date('Y-m-d') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_incident_index') }}">back to list</a>
+
+    <a href="{{ path('app_incident_edit', {'id': incident.id}) }}">edit</a>
+
+    {{ include('incident/_delete_form.html.twig') }}
+{% endblock %}

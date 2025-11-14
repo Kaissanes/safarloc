@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Carburant{% endblock %}
+
+{% block body %}
+    <h1>Carburant</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ carburant.id }}</td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ carburant.date ? carburant.date|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ carburant.type }}</td>
+            </tr>
+            <tr>
+                <th>NiveauCarburant</th>
+                <td>{{ carburant.niveauCarburant }}</td>
+            </tr>
+            <tr>
+                <th>Quantite</th>
+                <td>{{ carburant.quantite }}</td>
+            </tr>
+            <tr>
+                <th>PrixLitre</th>
+                <td>{{ carburant.prixLitre }}</td>
+            </tr>
+            <tr>
+                <th>CoutTotal</th>
+                <td>{{ carburant.coutTotal }}</td>
+            </tr>
+            <tr>
+                <th>Kilometrage</th>
+                <td>{{ carburant.kilometrage }}</td>
+            </tr>
+            <tr>
+                <th>Commentaire</th>
+                <td>{{ carburant.commentaire }}</td>
+            </tr>
+            <tr>
+                <th>CreatedAt</th>
+                <td>{{ carburant.createdAt ? carburant.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>UpdatedAt</th>
+                <td>{{ carburant.updatedAt ? carburant.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_carburant_index') }}">back to list</a>
+
+    <a href="{{ path('app_carburant_edit', {'id': carburant.id}) }}">edit</a>
+
+    {{ include('carburant/_delete_form.html.twig') }}
+{% endblock %}

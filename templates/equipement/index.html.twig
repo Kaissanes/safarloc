@@ -1,0 +1,1413 @@
+{#{% extends 'base.html.twig' %}#}
+
+{#{% block title %}Équipements{% endblock %}#}
+
+{#{% block body %}#}
+{#<div class="container-fluid py-4">#}
+{#    <div class="row mb-4">#}
+{#        <div class="col-12">#}
+{#            <div class="d-flex justify-content-between align-items-center">#}
+{#                <div>#}
+{#                    <h1 class="h2 mb-1">#}
+{#                        <i class="fas fa-cogs text-primary me-2"></i>#}
+{#                        Équipements#}
+{#                    </h1>#}
+{#                    <p class="text-muted mb-0">{{ equipements|length }} équipement(s)</p>#}
+{#                </div>#}
+{#                <a href="{{ path('app_equipement_new') }}" class="btn btn-primary btn-lg shadow">#}
+{#                    <i class="fas fa-plus-circle me-2"></i>Ajouter un équipement#}
+{#                </a>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+
+{#    {% for message in app.flashes('success') %}#}
+{#        <div class="alert alert-success alert-dismissible fade show">#}
+{#            <i class="fas fa-check-circle me-2"></i>{{ message }}#}
+{#            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>#}
+{#        </div>#}
+{#    {% endfor %}#}
+
+    {# Recherche #}
+{#    <div class="row mb-4">#}
+{#        <div class="col-12">#}
+{#            <div class="card shadow-sm border-0">#}
+{#                <div class="card-body">#}
+{#                    <div class="row g-3">#}
+{#                        <div class="col-md-6">#}
+{#                            <div class="input-group">#}
+{#                                <span class="input-group-text bg-white">#}
+{#                                    <i class="fas fa-search text-muted"></i>#}
+{#                                </span>#}
+{#                                <input type="text" class="form-control" id="searchInput" placeholder="Rechercher un équipement...">#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="col-md-6">#}
+{#                            <button class="btn btn-outline-secondary w-100" id="resetFilters">#}
+{#                                <i class="fas fa-redo me-1"></i>Réinitialiser#}
+{#                            </button>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+
+{#    {% if equipements|length > 0 %}#}
+{#    <div class="row g-4" id="equipementsContainer">#}
+{#        {% for equipement in equipements %}#}
+{#        <div class="col-lg-3 col-md-4 col-sm-6 equipement-card" #}
+{#             data-search="{{ equipement.nom|lower }} {{ equipement.description|lower }}">#}
+{#            <div class="card h-100 shadow-sm border-0 hover-card">#}
+{#                <div class="card-body text-center">#}
+                    
+{#                    <h5 class="card-title fw-bold mb-2">{{ equipement.nom }}</h5>#}
+                    
+{#                    {% if equipement.description %}#}
+{#                    <p class="card-text small text-muted mb-3">#}
+{#                        {{ equipement.description|length > 80 ? equipement.description|slice(0, 80) ~ '...' : equipement.description }}#}
+{#                    </p>#}
+{#                    {% endif %}#}
+
+                    {#{% if equipement.vehicule %}#}
+{#                    <div class="mb-3">#}
+{#                        <span class="badge bg-info">#}
+{#                            <i class="fas fa-car me-1"></i>#}
+                            {#{{ equipement.vehicule.marque }} {{ equipement.vehicule.modele }}#}
+{#                        </span>#}
+{#                    </div>#}
+                    {#{% else %}#}
+{#                    <div class="mb-3">#}
+{#                        <span class="badge bg-secondary">#}
+{#                            <i class="fas fa-globe me-1"></i>#}
+{#                            Équipement général#}
+{#                        </span>#}
+{#                    </div>#}
+                    {#{% endif %}#}
+{#                </div>#}
+{#                <div class="card-footer bg-white border-top">#}
+{#                    <div class="d-flex gap-2">#}
+{#                        <a href="{{ path('app_equipement_show', {'id': equipement.id}) }}" class="btn btn-sm btn-outline-primary flex-fill">#}
+{#                            <i class="fas fa-eye"></i>#}
+{#                        </a>#}
+{#                        <a href="{{ path('app_equipement_edit', {'id': equipement.id}) }}" class="btn btn-sm btn-outline-secondary flex-fill">#}
+{#                            <i class="fas fa-edit"></i>#}
+{#                        </a>#}
+{#                        <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete({{ equipement.id }}, '{{ equipement.nom|escape('js') }}')">#}
+{#                            <i class="fas fa-trash"></i>#}
+{#                        </button>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#        {% endfor %}#}
+{#    </div>#}
+
+{#    <div class="row d-none" id="noResults">#}
+{#        <div class="col-12">#}
+{#            <div class="alert alert-info text-center">#}
+{#                <i class="fas fa-search me-2"></i>#}
+{#                Aucun équipement ne correspond à votre recherche.#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+
+{#    {% else %}#}
+{#    <div class="row">#}
+{#        <div class="col-12">#}
+{#            <div class="card shadow-sm border-0">#}
+{#                <div class="card-body text-center py-5">#}
+{#                    <i class="fas fa-cogs fa-4x text-muted mb-4"></i>#}
+{#                    <h3 class="text-muted">Aucun équipement</h3>#}
+{#                    <p class="text-muted mb-4">Commencez par ajouter votre premier équipement</p>#}
+{#                    <a href="{{ path('app_equipement_new') }}" class="btn btn-primary btn-lg">#}
+{#                        <i class="fas fa-plus-circle me-2"></i>Ajouter un équipement#}
+{#                    </a>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    {% endif %}#}
+{#</div>#}
+
+{# Modal de suppression #}
+{#<div class="modal fade" id="deleteModal" tabindex="-1">#}
+{#    <div class="modal-dialog modal-dialog-centered">#}
+{#        <div class="modal-content">#}
+{#            <div class="modal-header bg-danger text-white">#}
+{#                <h5 class="modal-title">#}
+{#                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression#}
+{#                </h5>#}
+{#                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>#}
+{#            </div>#}
+{#            <div class="modal-body">#}
+{#                <div class="text-center mb-3">#}
+{#                    <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>#}
+{#                    <h5>Supprimer cet équipement ?</h5>#}
+{#                    <p class="text-muted mb-0">#}
+{#                        <strong id="equipementName"></strong>#}
+{#                    </p>#}
+{#                </div>#}
+{#                <div class="alert alert-danger" role="alert">#}
+{#                    <i class="fas fa-exclamation-circle me-2"></i>#}
+{#                    Cette action est irréversible.#}
+{#                </div>#}
+{#            </div>#}
+{#            <div class="modal-footer">#}
+{#                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">#}
+{#                    <i class="fas fa-times me-2"></i>Annuler#}
+{#                </button>#}
+{#                <form method="post" id="deleteForm" style="display: inline;">#}
+{#                    <input type="hidden" name="_token" value="">#}
+{#                    <button type="submit" class="btn btn-danger">#}
+{#                        <i class="fas fa-trash-alt me-2"></i>Supprimer#}
+{#                    </button>#}
+{#                </form>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{#{% endblock %}#}
+
+{#{% block stylesheets %}#}
+{#    {{ parent() }}#}
+{#    <style>#}
+{#        .hover-card {#}
+{#            transition: all 0.3s ease;#}
+{#        }#}
+{#        .hover-card:hover {#}
+{#            transform: translateY(-10px);#}
+{#            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;#}
+{#        }#}
+{#        .card {#}
+{#            border-radius: 10px;#}
+{#        }#}
+{#    </style>#}
+{#{% endblock %}#}
+
+{#{% block javascripts %}#}
+{#    {{ parent() }}#}
+{#    <script>#}
+{#        document.getElementById('searchInput').addEventListener('input', filterCards);#}
+{#        document.getElementById('resetFilters').addEventListener('click', function() {#}
+{#            document.getElementById('searchInput').value = '';#}
+{#            filterCards();#}
+{#        });#}
+
+{#        function filterCards() {#}
+{#            const searchTerm = document.getElementById('searchInput').value.toLowerCase();#}
+{#            const cards = document.querySelectorAll('.equipement-card');#}
+{#            let visibleCount = 0;#}
+            
+{#            cards.forEach(card => {#}
+{#                const searchData = card.getAttribute('data-search');#}
+{#                if (searchData.includes(searchTerm)) {#}
+{#                    card.style.display = '';#}
+{#                    visibleCount++;#}
+{#                } else {#}
+{#                    card.style.display = 'none';#}
+{#                }#}
+{#            });#}
+            
+{#            const noResults = document.getElementById('noResults');#}
+{#            if (visibleCount === 0 && cards.length > 0) {#}
+{#                noResults.classList.remove('d-none');#}
+{#            } else {#}
+{#                noResults.classList.add('d-none');#}
+{#            }#}
+{#        }#}
+
+{#        function confirmDelete(id, name) {#}
+{#            document.getElementById('equipementName').textContent = name;#}
+{#            const form = document.getElementById('deleteForm');#}
+{#            form.action = `/equipement/${id}`;#}
+{#            new bootstrap.Modal(document.getElementById('deleteModal')).show();#}
+{#        }#}
+
+   
+{#        document.addEventListener('DOMContentLoaded', function() {#}
+{#            const cards = document.querySelectorAll('.equipement-card');#}
+{#            cards.forEach((card, index) => {#}
+{#                card.style.opacity = '0';#}
+{#                card.style.transform = 'translateY(20px)';#}
+{#                setTimeout(() => {#}
+{#                    card.style.transition = 'all 0.5s ease';#}
+{#                    card.style.opacity = '1';#}
+{#                    card.style.transform = 'translateY(0)';#}
+{#                }, index * 50);#}
+{#            });#}
+{#        });#}
+{#    </script>#}
+{#{% endblock %}#}
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Équipements - SafarLoc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-lighter: #60a5fa;
+            --primary-dark: #1e40af;
+            --secondary-color: #64748b;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --background-light: #f8fafc;
+            --background-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --text-lighter: #94a3b8;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--background-light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========== SIDEBAR ========== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition);
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-text h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin: 0;
+            font-weight: 300;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-section {
+            margin-bottom: 24px;
+        }
+
+        .menu-section-title {
+            padding: 12px 20px 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.6;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .menu-item.active i {
+            opacity: 1;
+        }
+
+        .badge {
+            margin-left: auto;
+            background: var(--accent-color);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge.success {
+            background: var(--success-color);
+        }
+
+        .badge.warning {
+            background: var(--warning-color);
+        }
+
+        .badge.danger {
+            background: var(--danger-color);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            transition: var(--transition);
+        }
+
+        /* ========== TOPBAR ========== */
+        .topbar {
+            background: var(--background-white);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .topbar-left h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0 0 4px 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .breadcrumb a {
+            color: var(--primary-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--primary-blue);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 320px;
+            height: 44px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0 45px 0 16px;
+            font-size: 14px;
+            transition: var(--transition);
+            background: var(--background-light);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background: var(--background-white);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-lighter);
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--background-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .icon-btn .badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 20px;
+            height: 20px;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 2px solid var(--background-white);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px 8px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--background-light);
+        }
+
+        .user-menu:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .user-menu:hover .user-info h4,
+        .user-menu:hover .user-info p {
+            color: white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 0;
+            transition: var(--transition);
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: var(--text-light);
+            margin: 0;
+            transition: var(--transition);
+        }
+
+        /* ========== EQUIPEMENTS STYLES ========== */
+        .container-fluid {
+            padding: 0 2rem;
+        }
+
+        .py-4 {
+            padding-top: 2rem !important;
+            padding-bottom: 2rem !important;
+        }
+
+        .card {
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-footer {
+            background: var(--background-white);
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 1.25rem;
+        }
+
+        .hover-card {
+            transition: var(--transition);
+        }
+
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl) !important;
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-color) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-secondary {
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-danger {
+            border: 2px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .btn-outline-danger:hover {
+            background: var(--danger-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-info {
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-outline-info:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.375rem 0.75rem;
+        }
+
+        .bg-success {
+            background: var(--success-color) !important;
+        }
+
+        .bg-warning {
+            background: var(--warning-color) !important;
+        }
+
+        .bg-danger {
+            background: var(--danger-color) !important;
+        }
+
+        .bg-info {
+            background: var(--accent-color) !important;
+        }
+
+        .bg-secondary {
+            background: var(--secondary-color) !important;
+        }
+
+        .bg-light {
+            background: var(--background-white) !important;
+            color: var(--text-dark) !important;
+        }
+
+        .text-primary {
+            color: var(--primary-light) !important;
+        }
+
+        .text-muted {
+            color: var(--text-light) !important;
+        }
+
+        .alert {
+            border-radius: var(--border-radius);
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+            border-left: 4px solid var(--success-color);
+        }
+
+        .alert-info {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--accent-color);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-group-text {
+            background: var(--background-white);
+            border: 2px solid var(--border-color);
+            border-right: none;
+        }
+
+        .input-group .form-control {
+            border-left: none;
+        }
+
+        .modal-content {
+            border-radius: var(--border-radius-lg);
+            border: none;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .search-box input {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .topbar {
+                padding: 16px 20px;
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+            
+            .topbar-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .search-box {
+                flex: 1;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+            
+            .user-info {
+                display: none;
+            }
+
+            .d-flex.justify-content-between.align-items-center {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start !important;
+            }
+
+            .d-flex.justify-content-between.align-items-center > div {
+                width: 100%;
+            }
+
+            .container-fluid {
+                padding: 0 1rem;
+            }
+
+            .col-lg-3, .col-md-4, .col-sm-6 {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .d-flex.gap-2 {
+                flex-direction: column;
+            }
+
+            .d-flex.gap-2 .btn {
+                margin: 2px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- ========== SIDEBAR ========== -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h2>SAFARLOC</h2>
+                        <p>Location de Véhicules</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <!-- Dashboard -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Principal</div>
+                    <a href="{{ path('app_dashboard') }}" class="menu-item">
+                        <i class="fas fa-home"></i>
+                        <span>Tableau de bord</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Statistiques</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Planning</span>
+                    </a>
+                </div>
+
+                <!-- Gestion Véhicules -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Gestion Véhicules</div>
+                    <a href="{{ path('app_vehicule_index')}}" class="menu-item">
+                        <i class="fas fa-car-side"></i>
+                        <span>Véhicules</span>
+                        <span class="badge success">45</span>
+                    </a>
+                    <a href="{{ path('app_document_index')}}" class="menu-item">
+                        <i class="fas fa-file-contract"></i>
+                        <span>Document reglementaire</span>
+                        <span class="badge success">45</span>
+                    </a>
+                    <a href="{{ path('app_category_new')}}" class="menu-item">
+                        <i class="fas fa-tags"></i>
+                        <span>Catégories</span>
+                    </a>
+                    <a href="{{ path('app_equipement_new')}}" class="menu-item active">
+                        <i class="fas fa-cogs"></i>
+                        <span>Equipement</span>
+                    </a>
+                    <a href="{{ path('app_maintenance_new')}}" class="menu-item">
+                        <i class="fas fa-tools"></i>
+                        <span>Maintenance</span>
+                        <span class="badge warning">3</span>
+                    </a>
+                    <a href="{{ path('app_incident_new') }}" class="menu-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Incident</span>
+                    </a>
+                    <a href="{{ path('app_agence_new')}}" class="menu-item">
+                        <i class="fas fa-building"></i>
+                        <span>Agences</span>
+                    </a>
+                </div>
+
+                <!-- Réservations -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Réservations</div>
+                    <a href="{{ path('app_reservation_index') }}" class="menu-item">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Toutes les réservations</span>
+                        <span class="badge">28</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-clock"></i>
+                        <span>En attente</span>
+                        <span class="badge warning">5</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Confirmées</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-ban"></i>
+                        <span>Annulées</span>
+                    </a>
+                </div>
+
+                <!-- Clients -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Clients</div>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-users"></i>
+                        <span>Tous les clients</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-user-check"></i>
+                        <span>Vérifications identité</span>
+                        <span class="badge">7</span>
+                    </a>
+                    <a href="{{ path('app_a_v_i_s_index')}}" class="menu-item">
+                        <i class="fas fa-star"></i>
+                        <span>Avis clients</span>
+                    </a>
+                </div>
+
+                <!-- États des lieux -->
+                <div class="menu-section">
+                    <div class="menu-section-title">États des Lieux</div>
+                    <a href="{{ path('app_e_t_a_t_l_i_e_u_x_index') }}" class="menu-item">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Prise en charge</span>
+                    </a>
+                    <a href="{{ path('app_e_t_a_t_l_i_e_u_x_index') }}" class="menu-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Retour véhicule</span>
+                    </a>
+                </div>
+
+                <!-- Finances -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Finances</div>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-percentage"></i>
+                        <span>Vue d'ensemble </span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-euro-sign"></i>
+                        <span>Paiements</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-file-invoice"></i>
+                        <span>Factures</span>
+                    </a>
+                </div>
+
+                <!-- Paramètres -->
+                <div class="menu-section">
+                    <div class="menu-section-title">Système</div>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>Paramètres</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-phone"></i>
+                        <span>Contact</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </a>
+                    <a href="{{ path('app_logout') }}" class="menu-item">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Déconnexion</span>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <main class="main-content">
+            <!-- ========== TOPBAR ========== -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <h1>Gestion des équipements</h1>
+                    <div class="breadcrumb">
+                        <a href="{{ path('app_dashboard') }}">Accueil</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Équipements</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <input type="text" placeholder="Rechercher...">
+                        <i class="fas fa-search"></i>
+                    </div>
+
+                    <button class="icon-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+
+                    <button class="icon-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span class="badge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-info">
+                            <h4>Admin User</h4>
+                            <p>Administrateur</p>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== EQUIPEMENTS CONTENT ========== -->
+            <div class="container-fluid py-4">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h1 class="h2 mb-1">
+                                    <i class="fas fa-cogs text-primary me-2"></i>
+                                    Équipements
+                                </h1>
+                                <p class="text-muted mb-0">12 équipement(s)</p>
+                            </div>
+                            <a href="{{ path('app_equipement_new') }}" class="btn btn-primary btn-lg shadow">
+                                <i class="fas fa-plus-circle me-2"></i>Ajouter un équipement
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages flash -->
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i>Équipement ajouté avec succès
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <!-- Recherche -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white">
+                                                <i class="fas fa-search text-muted"></i>
+                                            </span>
+                                            <input type="text" class="form-control" id="searchInput" placeholder="Rechercher un équipement...">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <button class="btn btn-outline-secondary w-100" id="resetFilters">
+                                            <i class="fas fa-redo me-1"></i>Réinitialiser
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liste des équipements -->
+                <div class="row g-4" id="equipementsContainer">
+                    <!-- Équipement 1 -->
+                    <div class="col-lg-3 col-md-4 col-sm-6 equipement-card" 
+                         data-search="climatisation automatique système de refroidissement avancé">
+                        <div class="card h-100 shadow-sm border-0 hover-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold mb-2">Climatisation automatique</h5>
+                                
+                                <p class="card-text small text-muted mb-3">
+                                    Système de climatisation automatique avec régulation de température précise
+                                </p>
+
+                                <div class="mb-3">
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-car me-1"></i>
+                                        Équipement véhicule
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top">
+                                <div class="d-flex gap-2">
+                                    <a href="#" class="btn btn-sm btn-outline-primary flex-fill">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary flex-fill">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete(1, 'Climatisation automatique')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Équipement 2 -->
+                    <div class="col-lg-3 col-md-4 col-sm-6 equipement-card" 
+                         data-search="gps navigation système">
+                        <div class="card h-100 shadow-sm border-0 hover-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold mb-2">GPS Navigation</h5>
+                                
+                                <p class="card-text small text-muted mb-3">
+                                    Système de navigation GPS avec écran tactile et mises à jour en temps réel
+                                </p>
+
+                                <div class="mb-3">
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-car me-1"></i>
+                                        Équipement véhicule
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top">
+                                <div class="d-flex gap-2">
+                                    <a href="#" class="btn btn-sm btn-outline-primary flex-fill">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary flex-fill">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete(2, 'GPS Navigation')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Équipement 3 -->
+                    <div class="col-lg-3 col-md-4 col-sm-6 equipement-card" 
+                         data-search="sièges chauffants confort">
+                        <div class="card h-100 shadow-sm border-0 hover-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold mb-2">Sièges chauffants</h5>
+                                
+                                <p class="card-text small text-muted mb-3">
+                                    Sièges avant avec fonction chauffante réglable pour un confort optimal
+                                </p>
+
+                                <div class="mb-3">
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-car me-1"></i>
+                                        Équipement véhicule
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top">
+                                <div class="d-flex gap-2">
+                                    <a href="#" class="btn btn-sm btn-outline-primary flex-fill">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary flex-fill">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete(3, 'Sièges chauffants')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Équipement 4 -->
+                    <div class="col-lg-3 col-md-4 col-sm-6 equipement-card" 
+                         data-search="système audio haut de gamme">
+                        <div class="card h-100 shadow-sm border-0 hover-card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title fw-bold mb-2">Système Audio Premium</h5>
+                                
+                                <p class="card-text small text-muted mb-3">
+                                    Système audio haut de gamme avec 12 haut-parleurs et subwoofer
+                                </p>
+
+                                <div class="mb-3">
+                                    <span class="badge bg-secondary">
+                                        <i class="fas fa-globe me-1"></i>
+                                        Équipement général
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-top">
+                                <div class="d-flex gap-2">
+                                    <a href="#" class="btn btn-sm btn-outline-primary flex-fill">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary flex-fill">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="confirmDelete(4, 'Système Audio Premium')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aucun résultat -->
+                <div class="row d-none" id="noResults">
+                    <div class="col-12">
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-search me-2"></i>
+                            Aucun équipement ne correspond à votre recherche.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de suppression -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>
+                        <h5>Supprimer cet équipement ?</h5>
+                        <p class="text-muted mb-0">
+                            <strong id="equipementName"></strong>
+                        </p>
+                    </div>
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        Cette action est irréversible.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Annuler
+                    </button>
+                    <form method="post" id="deleteForm" style="display: inline;">
+                        <input type="hidden" name="_token" value="">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash-alt me-2"></i>Supprimer
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('searchInput').addEventListener('input', filterCards);
+        document.getElementById('resetFilters').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            filterCards();
+        });
+
+        function filterCards() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.equipement-card');
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const searchData = card.getAttribute('data-search');
+                if (searchData.includes(searchTerm)) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0 && cards.length > 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        }
+
+        function confirmDelete(id, name) {
+            document.getElementById('equipementName').textContent = name;
+            const form = document.getElementById('deleteForm');
+            form.action = `/equipement/${id}`;
+            new bootstrap.Modal(document.getElementById('deleteModal')).show();
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.equipement-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+
+        // Active menu item
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

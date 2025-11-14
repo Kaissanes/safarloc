@@ -1,0 +1,274 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {% if incident.id %}Modifier{% else %}Déclarer{% endif %} un incident
+{% endblock %}
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {%  include "dashboard/css.html.twig"  %}
+     {{ parent() }}
+    <style>
+        .card {
+            border-radius: 10px;
+        }
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    {#SIDEBAR#}
+    
+    {%  include "dashboard/navigation.html.twig"  %}
+     
+   {#MAIN CONTENT #}
+   
+    <main class="main-content">
+        {#TOPBAR #}
+          {%  include "dashboard/topbar.html.twig"  %}
+
+        {#DASHBOARD CONTENT #}
+
+<div class="container py-5">
+    {# Breadcrumb #}
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_incident_index') }}">
+                    <i class="fas fa-exclamation-triangle me-1"></i>Incidents
+                </a>
+            </li>
+            <li class="breadcrumb-item active">
+                {% if incident.id %}Modifier{% else %}Nouveau{% endif %}
+            </li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            {# Alerte en-tête #}
+            <div class="alert alert-danger border-0 shadow-sm mb-4">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-exclamation-circle fa-3x me-3"></i>
+                    <div>
+                        <h4 class="alert-heading mb-1">
+                            {% if incident.id %}Modification d'un incident{% else %}Déclaration d'incident{% endif %}
+                        </h4>
+                        <p class="mb-0">Remplissez ce formulaire avec précision</p>
+                    </div>
+                </div>
+            </div>
+
+            {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+
+            {# Messages flash #}
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+
+            {# Section 1 : Identification #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-id-card me-2"></i>Identification
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.numeroIncident) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.date) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ form_row(form.gravite) }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form_row(form.statut) }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form_row(form.kilometrage) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 2 : Véhicule #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-car me-2"></i>Véhicule et réservation
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            {{ form_row(form.vehicule) }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form_row(form.reservation) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 3 : Détails #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">
+                        <i class="fas fa-file-alt me-2"></i>Détails de l'incident
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            {{ form_row(form.lieu) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            {{ form_row(form.detail) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 4 : Photos #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-camera me-2"></i>Photos
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    {{ form_row(form.photo) }}
+                    <div id="photoPreview" class="row g-2 mt-3"></div>
+                </div>
+            </div>
+
+            {# Boutons #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ path('app_incident_index') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Annuler
+                        </a>
+                        <button type="submit" class="btn btn-danger btn-lg px-5">
+                            <i class="fas fa-save me-2"></i>
+                            {% if incident.id %}Mettre à jour{% else %}Déclarer{% endif %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{ form_end(form) }}
+
+            {# Guide #}
+            <div class="card shadow-sm border-0 bg-light">
+                <div class="card-body">
+                    <h6 class="text-danger mb-3">
+                        <i class="fas fa-question-circle me-2"></i>Guide
+                    </h6>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="small fw-bold">Gravité :</h6>
+                            <ul class="small text-muted">
+                                <li><strong>Mineure :</strong> Rayure légère</li>
+                                <li><strong>Moyenne :</strong> Dommage visible</li>
+                                <li><strong>Grave :</strong> Nécessite réparation</li>
+                                <li><strong>Critique :</strong> Véhicule immobilisé</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="small fw-bold">À inclure :</h6>
+                            <ul class="small text-muted">
+                                <li>Circonstances exactes</li>
+                                <li>Témoins éventuels</li>
+                                <li>Conditions météo</li>
+                                <li>Dommages constatés</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </main>
+</div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Prévisualisation photos
+            const photoInput = document.querySelector('input[type="file"][multiple]');
+            const previewContainer = document.getElementById('photoPreview');
+            
+            if (photoInput) {
+                photoInput.addEventListener('change', function(e) {
+                    previewContainer.innerHTML = '';
+                    const files = e.target.files;
+                    
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        if (file.type.startsWith('image/')) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                const col = document.createElement('div');
+                                col.className = 'col-md-3';
+                                col.innerHTML = `
+                                    <div class="card">
+                                        <img src="${e.target.result}" class="card-img-top" alt="Aperçu">
+                                        <div class="card-body p-2">
+                                            <small class="text-muted">${file.name}</small>
+                                        </div>
+                                    </div>
+                                `;
+                                previewContainer.appendChild(col);
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    }
+                });
+            }
+
+            // Génération auto numéro
+            const numeroInput = document.querySelector('input[name*="numeroIncident"]');
+            if (numeroInput && !numeroInput.value) {
+                const now = new Date();
+                numeroInput.value = 'INC-' + now.getFullYear() + 
+                    String(now.getMonth() + 1).padStart(2, '0') + 
+                    String(now.getDate()).padStart(2, '0') + '-' +
+                    Math.floor(Math.random() * 1000);
+            }
+
+            // Couleur gravité
+            const graviteSelect = document.querySelector('select[name*="gravite"]');
+            if (graviteSelect) {
+                graviteSelect.addEventListener('change', function() {
+                    const colors = {
+                        'mineure': '#17a2b8',
+                        'moyenne': '#ffc107',
+                        'grave': '#fd7e14',
+                        'critique': '#dc3545'
+                    };
+                    this.style.borderColor = colors[this.value] || '';
+                    this.style.borderWidth = '3px';
+                });
+            }
+        });
+    </script>
+{% endblock %}

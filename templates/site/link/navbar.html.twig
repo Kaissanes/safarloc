@@ -1,0 +1,335 @@
+<style scoped>
+    
+    /* Styles pour le menu utilisateur */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-profile:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.default-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    border: 2px solid var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.dropdown-arrow {
+    font-size: 12px;
+    color: var(--gray);
+    transition: all 0.3s ease;
+}
+
+.user-profile:hover .dropdown-arrow {
+    transform: rotate(180deg);
+    color: var(--primary);
+}
+
+/* Menu déroulant - POSITIONNEMENT CORRIGÉ */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    margin-top: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 9999;
+    border: 1px solid #e2e8f0;
+    pointer-events: none;
+}
+
+.dropdown-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 15px;
+    width: 12px;
+    height: 12px;
+    background: white;
+    transform: rotate(45deg);
+    border-left: 1px solid #e2e8f0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: #334155;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.dropdown-item:hover {
+    background: #3b82f6;
+    color: white;
+    transform: translateX(5px);
+}
+
+.dropdown-item:hover i {
+    color: white;
+}
+
+.dropdown-item i {
+    color: #3b82f6;
+    width: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.dropdown-item.logout {
+    color: #ef4444;
+}
+
+.dropdown-item.logout:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.dropdown-item.logout:hover i {
+    color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .user-name {
+        display: none;
+    }
+    
+    .dropdown-arrow {
+        display: none;
+    }
+    
+    .user-profile {
+        padding: 8px;
+    }
+    
+    .dropdown-menu {
+        width: 180px;
+        right: -10px;
+    }
+}
+</style>
+
+<header id="header">
+    
+    <div class="container">
+        <nav class="navbar">
+            <a href="{{ path('app_site') }}" class="logo">
+               <img src="{{ asset('images/photos/logo.png') }}" alt="Image statique" loading="lazy" width="90">
+                Safar<span>loc</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ path('app_site') }}">Accueil</a></li>
+                <li><a href="{{ path('app_vehicule_location') }}" class="active">Louer un vehicule </a></li>
+                <li><a href="{{ path('app_site') }}#contact">Mettre en location</a></li>
+                 <li><a href="{{ path('app_site') }}#service">Nos Services</a></li>
+                <li><a href="{{ path('app_apropos') }}">Découvrir SAFARLOC</a></li>
+                
+            </ul>
+            <div class="auth-buttons">
+                {% if app.user %}
+                    <div class="user-menu">
+                        <div class="user-profile" id="userProfile">
+                            <div class="user-avatar">
+                                {% if app.user.photoProfil %}
+                                    <img src="{{ asset('uploads/profils/' ~ app.user.photoProfil) }}" 
+                                         alt="Photo de profil" 
+                                         class="avatar-img">
+                                {% else %}
+                                    <div class="default-avatar">
+                                        {{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}
+                                    </div>
+                                {% endif %}
+                                <div class="user-info">
+                                    <span class="user-name">{{ app.user.prenom }} {{ app.user.nom }}</span>
+                                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <a href="{{ path('app_profile') }}" class="dropdown-item">
+                                <i class="fas fa-user"></i>
+                                Mon Profil
+                            </a>
+                            <a href="{{ path('app_logout') }}" class="dropdown-item logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Déconnexion
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-outline">Connexion</a>
+                    <a href="{{ path('app_register') }}" class="btn btn-primary">Inscription</a>
+                {% endif %}
+            </div>
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<script>
+// Gestion du menu utilisateur - VERSION FORCÉE
+document.addEventListener('DOMContentLoaded', function() {
+    const userProfile = document.getElementById('userProfile');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    
+    console.log('Éléments trouvés:', {
+        userProfile: !!userProfile,
+        dropdownMenu: !!dropdownMenu
+    });
+    
+    if (userProfile && dropdownMenu) {
+        // Ouvrir/fermer le menu au clic
+        userProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            console.log('Clic sur le profil utilisateur');
+            
+            const isActive = dropdownMenu.classList.contains('active');
+            
+            if (isActive) {
+                // Fermer le menu
+                dropdownMenu.classList.remove('active');
+                dropdownMenu.style.display = 'none';
+                dropdownMenu.style.opacity = '0';
+                dropdownMenu.style.visibility = 'hidden';
+            } else {
+                // Ouvrir le menu - FORCER l'affichage
+                dropdownMenu.classList.add('active');
+                dropdownMenu.style.display = 'block';
+                dropdownMenu.style.opacity = '1';
+                dropdownMenu.style.visibility = 'visible';
+                dropdownMenu.style.transform = 'translateY(0)';
+                dropdownMenu.style.pointerEvents = 'auto';
+                
+                // Positionnement forcé
+                dropdownMenu.style.position = 'absolute';
+                dropdownMenu.style.top = '100%';
+                dropdownMenu.style.right = '0';
+                dropdownMenu.style.zIndex = '9999';
+            }
+            
+            // Animation de la flèche
+            const arrow = this.querySelector('.dropdown-arrow');
+            if (arrow) {
+                if (!isActive) {
+                    arrow.style.transform = 'rotate(180deg)';
+                } else {
+                    arrow.style.transform = 'rotate(0deg)';
+                }
+            }
+        });
+        
+        // Fermer le menu en cliquant ailleurs
+        document.addEventListener('click', function(e) {
+            if (!userProfile.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+                dropdownMenu.style.display = 'none';
+                dropdownMenu.style.opacity = '0';
+                dropdownMenu.style.visibility = 'hidden';
+                
+                const arrow = document.querySelector('.dropdown-arrow');
+                if (arrow) {
+                    arrow.style.transform = 'rotate(0deg)';
+                }
+            }
+        });
+        
+        // Empêcher la fermeture quand on clique dans le menu
+        dropdownMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Fermer le menu avec la touche Échap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && dropdownMenu.classList.contains('active')) {
+                dropdownMenu.classList.remove('active');
+                dropdownMenu.style.display = 'none';
+                dropdownMenu.style.opacity = '0';
+                dropdownMenu.style.visibility = 'hidden';
+                
+                const arrow = document.querySelector('.dropdown-arrow');
+                if (arrow) {
+                    arrow.style.transform = 'rotate(0deg)';
+                }
+            }
+        });
+        
+        console.log('Menu utilisateur initialisé avec succès');
+    } else {
+        console.error('Éléments du menu utilisateur non trouvés');
+    }
+});
+</script>

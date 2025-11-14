@@ -1,0 +1,295 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {% if assurance.id %}Modifier{% else %}Ajouter{% endif %} une assurance
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {# Breadcrumb #}
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="{{ path('app_assurance_index') }}">
+                    <i class="fas fa-shield-alt me-1"></i>Assurances
+                </a>
+            </li>
+            <li class="breadcrumb-item active">
+                {% if assurance.id %}Modifier{% else %}Nouvelle{% endif %}
+            </li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            {# En-tête #}
+            <div class="card shadow border-0 mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-{% if assurance.id %}edit{% else %}plus-circle{% endif %} me-2"></i>
+                        {% if assurance.id %}
+                            Modifier l'assurance
+                        {% else %}
+                            Ajouter une nouvelle assurance
+                        {% endif %}
+                    </h3>
+                </div>
+            </div>
+
+            {{ form_start(form) }}
+
+            {# Messages flash #}
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+
+            {# Section 1 : Informations générales #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle text-primary me-2"></i>
+                        Informations générales
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            {{ form_row(form.nom) }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form_row(form.type) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            {{ form_row(form.description) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 2 : Tarification #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-euro-sign text-success me-2"></i>
+                        Tarification
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.prix_jour) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.franchise) }}
+                        </div>
+                    </div>
+                    <div class="alert alert-info" role="alert">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Info :</strong> La franchise est le montant qui reste à la charge du client en cas de sinistre.
+                    </div>
+                </div>
+            </div>
+
+            {# Section 3 : Garanties et options #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-light border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-check-circle text-info me-2"></i>
+                        Garanties et options incluses
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <div class="form-check form-switch mb-3">
+                                        {{ form_widget(form.couverture_dommages, {'attr': {'class': 'form-check-input', 'role': 'switch'}}) }}
+                                        <label class="form-check-label fw-bold" for="{{ form.couverture_dommages.vars.id }}">
+                                            <i class="fas fa-car-crash text-danger me-2"></i>
+                                            {{ form.couverture_dommages.vars.label }}
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">{{ form.couverture_dommages.vars.help }}</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <div class="form-check form-switch mb-3">
+                                        {{ form_widget(form.couverture_vol, {'attr': {'class': 'form-check-input', 'role': 'switch'}}) }}
+                                        <label class="form-check-label fw-bold" for="{{ form.couverture_vol.vars.id }}">
+                                            <i class="fas fa-user-secret text-dark me-2"></i>
+                                            {{ form.couverture_vol.vars.label }}
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">{{ form.couverture_vol.vars.help }}</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <div class="form-check form-switch mb-3">
+                                        {{ form_widget(form.assistance_24h, {'attr': {'class': 'form-check-input', 'role': 'switch'}}) }}
+                                        <label class="form-check-label fw-bold" for="{{ form.assistance_24h.vars.id }}">
+                                            <i class="fas fa-headset text-info me-2"></i>
+                                            {{ form.assistance_24h.vars.label }}
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">{{ form.assistance_24h.vars.help }}</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <div class="form-check form-switch mb-3">
+                                        {{ form_widget(form.vehicule_remplacement, {'attr': {'class': 'form-check-input', 'role': 'switch'}}) }}
+                                        <label class="form-check-label fw-bold" for="{{ form.vehicule_remplacement.vars.id }}">
+                                            <i class="fas fa-car text-primary me-2"></i>
+                                            {{ form.vehicule_remplacement.vars.label }}
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">{{ form.vehicule_remplacement.vars.help }}</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 mb-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <div class="form-check form-switch mb-3">
+                                        {{ form_widget(form.conducteur_supplementaire, {'attr': {'class': 'form-check-input', 'role': 'switch'}}) }}
+                                        <label class="form-check-label fw-bold" for="{{ form.conducteur_supplementaire.vars.id }}">
+                                            <i class="fas fa-users text-success me-2"></i>
+                                            {{ form.conducteur_supplementaire.vars.label }}
+                                        </label>
+                                    </div>
+                                    <small class="text-muted">{{ form.conducteur_supplementaire.vars.help }}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Boutons d'action #}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="{{ path('app_assurance_index') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-save me-2"></i>
+                            {% if assurance.id %}Mettre à jour{% else %}Enregistrer{% endif %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{ form_end(form) }}
+
+            {# Carte d'aide #}
+            <div class="card shadow-sm border-0 bg-light">
+                <div class="card-body">
+                    <h6 class="text-primary mb-3">
+                        <i class="fas fa-lightbulb me-2"></i>Conseils
+                    </h6>
+                    <ul class="mb-0 small text-muted">
+                        <li class="mb-2">Plus le type d'assurance est élevé, plus les garanties doivent être complètes</li>
+                        <li class="mb-2">La franchise "tous risques" devrait avoir une franchise plus basse</li>
+                        <li class="mb-2">L'assistance 24h/24 est très appréciée des clients</li>
+                        <li>N'oubliez pas de décrire clairement les conditions d'application de chaque garantie</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .card {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        
+        .form-check-input[type="checkbox"] {
+            cursor: pointer;
+        }
+        
+        .form-check-label {
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .form-switch .form-check-input {
+            width: 3em;
+            height: 1.5em;
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+    </style>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Calcul du prix total estimé
+        document.addEventListener('DOMContentLoaded', function() {
+            const prixJourInput = document.querySelector('input[name*="prix_jour"]');
+            const franchiseInput = document.querySelector('input[name*="franchise"]');
+            
+            // Animation des switches
+            const switches = document.querySelectorAll('.form-switch .form-check-input');
+            switches.forEach(sw => {
+                sw.addEventListener('change', function() {
+                    const card = this.closest('.card');
+                    if (this.checked) {
+                        card.classList.add('border-primary');
+                        card.style.borderWidth = '2px';
+                    } else {
+                        card.classList.remove('border-primary');
+                        card.style.borderWidth = '1px';
+                    }
+                });
+                
+                // État initial
+                if (sw.checked) {
+                    const card = sw.closest('.card');
+                    card.classList.add('border-primary');
+                    card.style.borderWidth = '2px';
+                }
+            });
+        });
+    </script>
+{% endblock %}

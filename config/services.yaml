@@ -1,0 +1,32 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+    
+    # Session timeout subscriber
+    App\EventListener\SessionExpirationSubscriber:
+        arguments:
+            $tokenStorage: '@security.token_storage'
+            $urlGenerator: '@router'
+            $sessionTimeout: '%env(int:SESSION_TIMEOUT)%'
+        tags:
+            - { name: kernel.event_subscriber }
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # Configuration specifique pour les controleurs
+    App\Controller\:
+        resource: '../src/Controller/'
+        tags: ['controller.service_arguments']
+        public: true
+
+    # Service EmailService
+    App\Service\EmailService:
+        autowire: true
+        public: true

@@ -1,0 +1,520 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}États des lieux{% endblock %}
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {%  include "dashboard/css.html.twig"  %}
+     {{ parent() }}
+    <style>
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+        }
+        .card {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .badge {
+            font-weight: 500;
+        }
+        .progress {
+            background-color: #e9ecef;
+        }
+    </style>
+{% endblock %}
+{% block body %}
+<div class="dashboard-wrapper">
+    {#SIDEBAR#}
+    
+    {%  include "dashboard/navigation.html.twig"  %}
+     
+   {#MAIN CONTENT #}
+   
+    <main class="main-content">
+        {#TOPBAR #}
+          {%  include "dashboard/topbar.html.twig"  %}
+
+        {#DASHBOARD CONTENT #}
+<div class="container-fluid py-4">
+    {# En-tête de page #}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="h2 mb-1">
+                        <i class="fas fa-clipboard-check text-primary me-2"></i>
+                        États des lieux
+                    </h1>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-list-alt me-1"></i>
+                        {{ e_t_a_t_l_i_e_u_xes|length }} état(s) des lieux enregistré(s)
+                    </p>
+                </div>
+                <div>
+                    <a href="{{ path('app_e_t_a_t_l_i_e_u_x_new') }}" class="btn btn-primary btn-lg shadow">
+                        <i class="fas fa-plus-circle me-2"></i>Nouvel état des lieux
+                    </a>
+                    <a href="{{ path('app_dashboard') }}" class="btn btn-primary btn-lg shadow">
+                        <i class="fas fa-home me-2"></i> Dashboard 
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Messages flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {# Filtres #}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white">
+                                    <i class="fas fa-search text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control" id="searchInput" placeholder="Rechercher...">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filterType">
+                                <option value="">Tous les types</option>
+                                <option value="entree">Entrée</option>
+                                <option value="sortie">Sortie</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filterStatus">
+                                <option value="">Tous les statuts</option>
+                                <option value="en_cours">En cours</option>
+                                <option value="complete">Complété</option>
+                                <option value="valide">Validé</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filterEtat">
+                                <option value="">Tous les états</option>
+                                <option value="excellent">Excellent</option>
+                                <option value="bon">Bon</option>
+                                <option value="moyen">Moyen</option>
+                                <option value="mauvais">Mauvais</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button class="btn btn-outline-secondary w-100" id="resetFilters">
+                                <i class="fas fa-redo me-1"></i>Réinitialiser
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Liste des états des lieux #}
+    {% if e_t_a_t_l_i_e_u_xes|length > 0 %}
+    <div class="row g-4" id="etatLieuxContainer">
+        {% for etatLieux in e_t_a_t_l_i_e_u_xes %}
+        <div class="col-xl-6 col-lg-12 etatlieux-card" 
+             data-type="{{ etatLieux.type }}" 
+             data-status="{{ etatLieux.status }}"
+             data-etat="{{ etatLieux.etatCarrosserie }}"
+             data-search="{{ etatLieux.kilometrage|lower }} {{ etatLieux.signatureClient|lower }} {{ etatLieux.reservation ? etatLieux.reservation.id : '' }}">
+            <div class="card h-100 shadow-sm border-0 hover-card">
+                {# En-tête avec type et statut #}
+                <div class="card-header 
+                    {% if etatLieux.type == 'entree' %}bg-success
+                    {% else %}bg-danger
+                    {% endif %} text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-{% if etatLieux.type == 'entree' %}sign-in-alt{% else %}sign-out-alt{% endif %} me-2"></i>
+                            État des lieux {{ etatLieux.type == 'entree' ? 'd\'entrée' : 'de sortie' }}
+                        </h5>
+                        <div>
+                            <span class="badge 
+                                {% if etatLieux.status == 'valide' %}bg-dark
+                                {% elseif etatLieux.status == 'complete' %}bg-info
+                                {% else %}bg-warning text-dark
+                                {% endif %} fs-6 px-3 py-2">
+                                {% if etatLieux.status == 'valide' %}
+                                    <i class="fas fa-check-double me-1"></i>Validé
+                                {% elseif etatLieux.status == 'complete' %}
+                                    <i class="fas fa-check me-1"></i>Complété
+                                {% else %}
+                                    <i class="fas fa-clock me-1"></i>En cours
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        {# Colonne gauche - Informations principales #}
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-3">
+                                <i class="fas fa-info-circle me-2"></i>Informations générales
+                            </h6>
+
+                            {# Réservation #}
+                            {% if etatLieux.reservation %}
+                            <div class="mb-2">
+                                <span class="badge bg-primary">
+                                    <i class="fas fa-calendar-check me-1"></i>
+                                    Réservation #{{ etatLieux.reservation.id }}
+                                </span>
+                            </div>
+                            {% endif %}
+
+                            {# Date #}
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    <strong>Date :</strong> {{ etatLieux.dateEtat ? etatLieux.dateEtat|date('d/m/Y H:i') : 'N/A' }}
+                                </small>
+                            </div>
+
+                            {# Kilométrage #}
+                            <div class="mb-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-tachometer-alt me-1"></i>
+                                    <strong>Kilométrage :</strong> {{ etatLieux.kilometrage }} km
+                                </small>
+                            </div>
+
+                            {# Carburant #}
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-gas-pump me-1"></i>
+                                    <strong>Carburant :</strong>
+                                </small>
+                                <div class="progress mt-1" style="height: 20px;">
+                                    <div class="progress-bar 
+                                        {% if etatLieux.niveauCarburant >= 75 %}bg-success
+                                        {% elseif etatLieux.niveauCarburant >= 50 %}bg-warning
+                                        {% else %}bg-danger
+                                        {% endif %}"
+                                        role="progressbar" 
+                                        style="width: {{ etatLieux.niveauCarburant }}%">
+                                        {{ etatLieux.niveauCarburant }}%
+                                    </div>
+                                </div>
+                            </div>
+
+                            {# États généraux #}
+                            <h6 class="text-muted mb-2 mt-3">
+                                <i class="fas fa-car me-2"></i>État général
+                            </h6>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <div class="text-center p-2 rounded {% if etatLieux.etatCarrosserie == 'excellent' %}bg-success{% elseif etatLieux.etatCarrosserie == 'bon' %}bg-info{% elseif etatLieux.etatCarrosserie == 'moyen' %}bg-warning{% else %}bg-danger{% endif %} bg-opacity-10">
+                                        <small class="d-block fw-bold">Carrosserie</small>
+                                        <span class="badge 
+                                            {% if etatLieux.etatCarrosserie == 'excellent' %}bg-success
+                                            {% elseif etatLieux.etatCarrosserie == 'bon' %}bg-info
+                                            {% elseif etatLieux.etatCarrosserie == 'moyen' %}bg-warning
+                                            {% else %}bg-danger
+                                            {% endif %}">
+                                            {{ etatLieux.etatCarrosserie|capitalize }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-2 rounded {% if etatLieux.etatInterieur == 'excellent' %}bg-success{% elseif etatLieux.etatInterieur == 'bon' %}bg-info{% elseif etatLieux.etatInterieur == 'moyen' %}bg-warning{% else %}bg-danger{% endif %} bg-opacity-10">
+                                        <small class="d-block fw-bold">Intérieur</small>
+                                        <span class="badge 
+                                            {% if etatLieux.etatInterieur == 'excellent' %}bg-success
+                                            {% elseif etatLieux.etatInterieur == 'bon' %}bg-info
+                                            {% elseif etatLieux.etatInterieur == 'moyen' %}bg-warning
+                                            {% else %}bg-danger
+                                            {% endif %}">
+                                            {{ etatLieux.etatInterieur|capitalize }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-2 rounded {% if etatLieux.etatSiege == 'excellent' %}bg-success{% elseif etatLieux.etatSiege == 'bon' %}bg-info{% elseif etatLieux.etatSiege == 'moyen' %}bg-warning{% else %}bg-danger{% endif %} bg-opacity-10">
+                                        <small class="d-block fw-bold">Sièges</small>
+                                        <span class="badge 
+                                            {% if etatLieux.etatSiege == 'excellent' %}bg-success
+                                            {% elseif etatLieux.etatSiege == 'bon' %}bg-info
+                                            {% elseif etatLieux.etatSiege == 'moyen' %}bg-warning
+                                            {% else %}bg-danger
+                                            {% endif %}">
+                                            {{ etatLieux.etatSiege|capitalize }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-2 rounded {% if etatLieux.etatPneumatiques == 'excellent' %}bg-success{% elseif etatLieux.etatPneumatiques == 'bon' %}bg-info{% elseif etatLieux.etatPneumatiques == 'moyen' %}bg-warning{% else %}bg-danger{% endif %} bg-opacity-10">
+                                        <small class="d-block fw-bold">Pneus</small>
+                                        <span class="badge 
+                                            {% if etatLieux.etatPneumatiques == 'excellent' %}bg-success
+                                            {% elseif etatLieux.etatPneumatiques == 'bon' %}bg-info
+                                            {% elseif etatLieux.etatPneumatiques == 'moyen' %}bg-warning
+                                            {% else %}bg-danger
+                                            {% endif %}">
+                                            {{ etatLieux.etatPneumatiques|capitalize }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# Colonne droite - Niveaux des liquides #}
+                        <div class="col-md-6">
+                            <h6 class="text-muted mb-3">
+                                <i class="fas fa-flask me-2"></i>Niveaux des liquides
+                            </h6>
+
+                            {% set liquides = [
+                                {label: 'Huile', value: etatLieux.niveauHuile, icon: 'oil-can'},
+                                {label: 'Eau', value: etatLieux.niveauEau, icon: 'tint'},
+                                {label: 'Refroidissement', value: etatLieux.niveauLiquideRefroidissemen, icon: 'snowflake'},
+                                {label: 'Frein', value: etatLieux.niveauLiquideFrein, icon: 'hand-paper'},
+                                {label: 'Lave-pare-brise', value: etatLieux.niveauLavePareBrise, icon: 'spray-can'},
+                                {label: 'Direction assistée', value: etatLieux.niveauLiquideDirectionAssistee, icon: 'steering-wheel'}
+                            ] %}
+
+                            {% for liquide in liquides %}
+                            <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-light rounded">
+                                <small>
+                                    <i class="fas fa-{{ liquide.icon }} me-1 text-primary"></i>
+                                    {{ liquide.label }}
+                                </small>
+                                {% if liquide.value %}
+                                <span class="badge 
+                                    {% if liquide.value == 'correct' or liquide.value == 'plein' %}bg-success
+                                    {% elseif liquide.value == 'moyen' %}bg-warning
+                                    {% else %}bg-danger
+                                    {% endif %}">
+                                    {{ liquide.value|capitalize }}
+                                </span>
+                                {% else %}
+                                <span class="badge bg-secondary">N/A</span>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+
+                            {# Photos #}
+                            {% if etatLieux.photos %}
+                            <div class="mt-3">
+                                <span class="badge bg-info">
+                                    <i class="fas fa-camera me-1"></i>
+                                    {{ etatLieux.photos|length }} photo(s)
+                                </span>
+                            </div>
+                            {% endif %}
+
+                            {# Signatures #}
+                            <div class="mt-3">
+                                <h6 class="text-muted mb-2">
+                                    <i class="fas fa-signature me-2"></i>Signatures
+                                </h6>
+                                {% if etatLieux.signatureClient %}
+                                <div class="mb-1">
+                                    <small>
+                                        <i class="fas fa-user me-1 text-success"></i>
+                                        <strong>Client :</strong> {{ etatLieux.signatureClient }}
+                                    </small>
+                                </div>
+                                {% endif %}
+                                {% if etatLieux.signatureAgent %}
+                                <div>
+                                    <small>
+                                        <i class="fas fa-user-tie me-1 text-primary"></i>
+                                        <strong>Agent :</strong> {{ etatLieux.signatureAgent }}
+                                    </small>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Commentaires #}
+                    {% if etatLieux.commentaire %}
+                    <div class="mt-3 p-3 bg-light rounded">
+                        <h6 class="text-muted mb-2">
+                            <i class="fas fa-comment-alt me-2"></i>Commentaires
+                        </h6>
+                        <p class="small mb-0">{{ etatLieux.commentaire }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {# Pied de carte - Actions #}
+                <div class="card-footer bg-white border-top">
+                    <div class="d-flex gap-2">
+                        <a href="{{ path('app_e_t_a_t_l_i_e_u_x_show', {'id': etatLieux.id}) }}" class="btn btn-outline-primary btn-sm flex-fill">
+                            <i class="fas fa-eye me-1"></i>Détails
+                        </a>
+                        <a href="{{ path('app_e_t_a_t_l_i_e_u_x_edit', {'id': etatLieux.id}) }}" class="btn btn-outline-secondary btn-sm flex-fill">
+                            <i class="fas fa-edit me-1"></i>Modifier
+                        </a>
+                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="confirmDelete({{ etatLieux.id }})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {# Message "Aucun résultat" #}
+    <div class="row d-none" id="noResults">
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-search me-2"></i>
+                Aucun état des lieux ne correspond à vos critères.
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    {# Message si aucun état des lieux #}
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-clipboard-check fa-4x text-muted mb-4"></i>
+                    <h3 class="text-muted">Aucun état des lieux</h3>
+                    <p class="text-muted mb-4">Commencez par créer votre premier état des lieux</p>
+                    <a href="{{ path('app_e_t_a_t_l_i_e_u_x_new') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-plus-circle me-2"></i>Créer un état des lieux
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{# Modal de suppression #}
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>
+                    <h5>Supprimer cet état des lieux ?</h5>
+                </div>
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Attention :</strong> Cette action est irréversible.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Annuler
+                </button>
+                <form method="post" id="deleteForm" style="display: inline;">
+                    <input type="hidden" name="_token" value="">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash-alt me-2"></i>Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Filtres
+        document.getElementById('searchInput').addEventListener('input', filterCards);
+        document.getElementById('filterType').addEventListener('change', filterCards);
+        document.getElementById('filterStatus').addEventListener('change', filterCards);
+        document.getElementById('filterEtat').addEventListener('change', filterCards);
+        
+        document.getElementById('resetFilters').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterEtat').value = '';
+            filterCards();
+        });
+
+        function filterCards() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const typeFilter = document.getElementById('filterType').value;
+            const statusFilter = document.getElementById('filterStatus').value;
+            const etatFilter = document.getElementById('filterEtat').value;
+            const cards = document.querySelectorAll('.etatlieux-card');
+            
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const searchData = card.getAttribute('data-search');
+                const type = card.getAttribute('data-type');
+                const status = card.getAttribute('data-status');
+                const etat = card.getAttribute('data-etat');
+                
+                const matchSearch = searchData.includes(searchTerm);
+                const matchType = !typeFilter || type === typeFilter;
+                const matchStatus = !statusFilter || status === statusFilter;
+                const matchEtat = !etatFilter || etat === etatFilter;
+                
+                if (matchSearch && matchType && matchStatus && matchEtat) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Afficher/masquer le message "Aucun résultat"
+            const noResults = document.getElementById('noResults');
+            if (visibleCount === 0 && cards.length > 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        }
+
+        function confirmDelete(id) {
+            const form = document.getElementById('deleteForm');
+            form.action = `/etatlieux/${id}`;
+            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            modal.show();
+        }
+
+        // Animation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.etatlieux-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        });
+    </script>
+{% endblock %}

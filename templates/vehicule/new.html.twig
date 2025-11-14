@@ -1,0 +1,199 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un véhicule{% endblock %}
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {%  include "dashboard/css.html.twig"  %}
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    {#SIDEBAR#}
+    
+    {%  include "dashboard/navigation.html.twig"  %}
+     
+   {#MAIN CONTENT #}
+   
+    <main class="main-content">
+        {#TOPBAR #}
+          {%  include "dashboard/topbar.html.twig"  %}
+
+        {#DASHBOARD CONTENT #}
+
+<div class="container my-5">
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-car me-2"></i>
+                        {% if vehicule.id %}Modifier{% else %}Ajouter{% endif %} un véhicule
+                    </h3>
+                    <a href="{{ path('app_dashboard') }}" class="btn btn-primary btn-lg shadow">
+                        <i class="fas fa-home me-2"></i> Dashboard 
+                    </a>
+                </div>
+                <div class="card-body p-4">
+                    {{ form_start(form) }}
+                    
+                    {# Messages flash #}
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                    
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+
+                    {# Section Informations générales #}
+                    <fieldset class="mb-4">
+                        <legend class="h5 border-bottom pb-2 mb-3">
+                            <i class="fas fa-info-circle me-2"></i>Informations générales
+                        </legend>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.immatriculation) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.numero_chassis) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.category) }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                {{ form_row(form.marque) }}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {{ form_row(form.modele) }}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {{ form_row(form.annee) }}
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    {# Section Caractéristiques techniques #}
+                    <fieldset class="mb-4">
+                        <legend class="h5 border-bottom pb-2 mb-3">
+                            <i class="fas fa-cog me-2"></i>Caractéristiques techniques
+                        </legend>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                {{ form_row(form.type_carburant) }}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {{ form_row(form.transmission) }}
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                {{ form_row(form.kilometrage) }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                {{ form_row(form.nb_portes) }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form_row(form.nb_places) }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form_row(form.cylindree) }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form_row(form.puissance_fiscale) }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.consommation) }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form_row(form.date_mise_circulation) }}
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    {# Section Tarification #}
+                    <fieldset class="mb-4">
+                        <legend class="h5 border-bottom pb-2 mb-3">
+                            <i class="fas fa-euro-sign me-2"></i>Tarification
+                        </legend>
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                {{ form_row(form.prix_jour) }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form_row(form.prix_semaine) }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form_row(form.prix_mois) }}
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                {{ form_row(form.caution) }}
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    {# Section Statut et Description #}
+                    <fieldset class="mb-4">
+                        <legend class="h5 border-bottom pb-2 mb-3">
+                            <i class="fas fa-edit me-2"></i>Statut et Description
+                        </legend>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                {{ form_row(form.statut) }}
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                {{ form_row(form.equipements) }}
+                                    {# ou #}
+                                    {% for equipement in vehicule.equipements %}
+                                        {{ equipement.nom }}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                {{ form_row(form.description) }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                {{ form_row(form.Condtion_generales) }}
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                {{ form_row(form.commentaire) }}
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    {# Boutons d'action #}
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <a href="{{ path('app_vehicule_index') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Retour
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save me-2"></i>
+                            {% if vehicule.id %}Modifier{% else %}Enregistrer{% endif %}
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+</div>
+{% endblock %}

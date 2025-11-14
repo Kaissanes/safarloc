@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Disponibilite{% endblock %}
+
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {%  include "dashboard/css.html.twig"  %}
+    
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    {#SIDEBAR#}
+    
+    {%  include "dashboard/navigation.html.twig"  %}
+     
+   {#MAIN CONTENT #}
+   
+    <main class="main-content">
+        {#TOPBAR #}
+          {%  include "dashboard/topbar.html.twig"  %}
+
+        {#DASHBOARD CONTENT #}
+    <h1>Create new Disponibilite</h1>
+<div style="margin: 30px;">
+    {{ include('disponibilite/_form.html.twig') }}
+
+    <a href="{{ path('app_disponibilite_index') }}" style="background: blue; padding: 5px; color: #ffff; border-radius: 10px; margin-top: 70px;  text-decoration: none; position: absolute;" >back to list</a>
+</div>
+    </main>
+    </div>
+{% endblock %}

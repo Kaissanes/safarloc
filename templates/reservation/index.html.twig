@@ -1,0 +1,1031 @@
+{#{% extends 'base.html.twig' %}#}
+
+{#{% block title %}Réservations{% endblock %}#}
+
+{#{% block stylesheets %}#}
+{#    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">#}
+{#    {%  include "dashboard/css.html.twig"  %}#}
+{#     {{ parent() }}#}
+{#    <style>#}
+{#        .hover-card {#}
+{#            transition: all 0.3s ease;#}
+{#        }#}
+{#        .hover-card:hover {#}
+{#            transform: translateY(-5px);#}
+{#            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;#}
+{#        }#}
+{#        .card {#}
+{#            border-radius: 10px;#}
+{#            overflow: hidden;#}
+{#        }#}
+{#        .badge {#}
+{#            font-weight: 500;#}
+{#        }#}
+{#    </style>#}
+{#{% endblock %}#}
+
+{#{% block body %}#}
+{#<div class="dashboard-wrapper">#}
+    {#SIDEBAR#}
+    
+{#    {%  include "dashboard/navigation.html.twig"  %}#}
+     
+   {#MAIN CONTENT #}
+   
+{#    <main class="main-content">#}
+        {#TOPBAR #}
+{#          {%  include "dashboard/topbar.html.twig"  %}#}
+
+        {#DASHBOARD CONTENT #}
+    {# En-tête de page #}
+{#    <div class="row mb-4">#}
+{#        <div class="col-12">#}
+{#            <div class="d-flex justify-content-between align-items-center">#}
+{#                <div>#}
+{#                    <h1 class="h2 mb-1">#}
+{#                        <i class="fas fa-calendar-check text-primary me-2"></i>#}
+{#                        Gestion des réservations#}
+{#                    </h1>#}
+{#                    <p class="text-muted mb-0">#}
+{#                        <i class="fas fa-list-alt me-1"></i>#}
+{#                        {{ reservations|length }} réservation(s)#}
+{#                    </p>#}
+{#                </div>#}
+{#                <div>#}
+{#                    <a href="{{ path('app_reservation_new') }}" class="btn btn-primary btn-lg shadow">#}
+{#                        <i class="fas fa-plus-circle me-2"></i>Nouvelle réservation#}
+{#                    </a>#}
+{#                    <a href="{{ path('app_dashboard') }}" class="btn btn-primary btn-lg shadow">#}
+{#                        <i class="fas fa-home me-2"></i> Dashboard #}
+{#                    </a>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+
+    {# Messages flash #}
+{#    {% for message in app.flashes('success') %}#}
+{#        <div class="alert alert-success alert-dismissible fade show" role="alert">#}
+{#            <i class="fas fa-check-circle me-2"></i>{{ message }}#}
+{#            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>#}
+{#        </div>#}
+{#    {% endfor %}#}
+
+   {# Statistiques rapides #}
+{#<div class="row mb-4">#}
+{#    {% set stats = {#}
+{#        'en_attente': 0,#}
+{#        'confirmee': 0,#}
+{#        'en_cours': 0,#}
+{#        'terminee': 0,#}
+{#        'annulee': 0#}
+{#    } %}#}
+{#    {% for reservation in reservations %}#}
+        {# Normaliser le statut pour gérer les accents #}
+{#        {% set statut_normalized = reservation.statut|lower|replace({'é': 'e', 'ée': 'ee'}) %}#}
+{#        {% if stats[statut_normalized] is defined %}#}
+{#            {% set stats = stats|merge({(statut_normalized): stats[statut_normalized] + 1}) %}#}
+{#        {% endif %}#}
+{#    {% endfor %}#}
+
+    {# Filtres #}
+{#    <div class="row mb-4">#}
+{#        <div class="col-12">#}
+{#            <div class="card shadow-sm border-0">#}
+{#                <div class="card-body">#}
+{#                    <div class="row g-3">#}
+{#                        <div class="col-md-3">#}
+{#                            <div class="input-group">#}
+{#                                <span class="input-group-text bg-white">#}
+{#                                    <i class="fas fa-search text-muted"></i>#}
+{#                                </span>#}
+{#                                <input type="text" class="form-control" id="searchInput" placeholder="Rechercher...">#}
+{#                            </div>#}
+{#                        </div>#}
+{#                        <div class="col-md-2">#}
+{#                            <select class="form-select" id="filterStatut">#}
+{#                                <option value="">Tous les statuts</option>#}
+{#                                <option value="en_attente">En attente</option>#}
+{#                                <option value="confirmee">Confirmée</option>#}
+{#                                <option value="en_cours">En cours</option>#}
+{#                                <option value="terminee">Terminée</option>#}
+{#                                <option value="annulee">Annulée</option>#}
+{#                            </select>#}
+{#                        </div>#}
+{#                        <div class="col-md-2">#}
+{#                            <select class="form-select" id="sortBy">#}
+{#                                <option value="date_desc">Date (récente)</option>#}
+{#                                <option value="date_asc">Date (ancienne)</option>#}
+{#                                <option value="prix_desc">Prix (élevé)</option>#}
+{#                                <option value="prix_asc">Prix (bas)</option>#}
+{#                            </select>#}
+{#                        </div>#}
+{#                        <div class="col-md-2">#}
+{#                            <button class="btn btn-outline-secondary w-100" id="resetFilters">#}
+{#                                <i class="fas fa-redo me-1"></i>Réinitialiser#}
+{#                            </button>#}
+{#                        </div>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+
+    {# Liste des réservations #}
+{#    {% if reservations|length > 0 %}#}
+{#    <div class="row g-4" id="reservationsContainer">#}
+{#        {% for reservation in reservations %}#}
+{#        <div class="col-xl-6 col-lg-12 reservation-card" #}
+{#             data-statut="{{ reservation.statut }}"#}
+{#             data-prix="{{ reservation.prixTotal }}"#}
+{#             data-date="{{ reservation.dateDebut ? reservation.dateDebut|date('Y-m-d') : '' }}"#}
+{#             data-search="{{ reservation.numeroReservation|lower }} {{ reservation.vehicule ? (reservation.vehicule.marque ~ ' ' ~ reservation.vehicule.modele)|lower : '' }} {{ reservation.user ? (reservation.user.nom ~ ' ' ~ reservation.user.prenom)|lower : '' }}">#}
+{#            <div class="card h-100 shadow-sm border-0 hover-card">#}
+                {# En-tête avec statut #}
+{#                <div class="card-header #}
+{#                    {% if reservation.statut == 'en_attente' %}bg-warning#}
+{#                    {% elseif reservation.statut == 'confirmee' %}bg-info#}
+{#                    {% elseif reservation.statut == 'en_cours' %}bg-primary#}
+{#                    {% elseif reservation.statut == 'terminee' %}bg-success#}
+{#                    {% else %}bg-danger#}
+{#                    {% endif %} text-white">#}
+{#                    <div class="d-flex justify-content-between align-items-center">#}
+{#                        <h5 class="mb-0">#}
+{#                            <i class="fas fa-file-contract me-2"></i>#}
+{#                            {{ reservation.numeroReservation }}#}
+{#                        </h5>#}
+{#                        <span class="badge bg-light text-dark fs-6 px-3 py-2">#}
+{#                            {% if reservation.statut == 'en_attente' %}#}
+{#                                <i class="fas fa-clock me-1"></i>En attente#}
+{#                            {% elseif reservation.statut == 'confirmee' %}#}
+{#                                <i class="fas fa-check-circle me-1"></i>Confirmée#}
+{#                            {% elseif reservation.statut == 'en_cours' %}#}
+{#                                <i class="fas fa-car me-1"></i>En cours#}
+{#                            {% elseif reservation.statut == 'terminee' %}#}
+{#                                <i class="fas fa-flag-checkered me-1"></i>Terminée#}
+{#                            {% else %}#}
+{#                                <i class="fas fa-times-circle me-1"></i>Annulée#}
+{#                            {% endif %}#}
+{#                        </span>#}
+{#                    </div>#}
+{#                </div>#}
+
+{#                <div class="card-body">#}
+{#                    <div class="row">#}
+                        {# Colonne gauche - Informations principales #}
+{#                        <div class="col-md-6">#}
+                            {# Véhicule #}
+{#                            {% if reservation.vehicule %}#}
+{#                            <h6 class="fw-bold mb-3">#}
+{#                                <i class="fas fa-car text-primary me-2"></i>#}
+{#                                {{ reservation.vehicule.marque }} {{ reservation.vehicule.modele }}#}
+{#                                <br>#}
+{#                                <small class="text-muted">{{ reservation.vehicule.immatriculation }}</small>#}
+{#                            </h6>#}
+{#                            {% endif %}#}
+
+                            {# Client #}
+{#                            {% if reservation.user %}#}
+{#                            <div class="mb-3">#}
+{#                                <small class="text-muted">#}
+{#                                    <i class="fas fa-user me-1"></i>#}
+{#                                    <strong>Client :</strong> {{ reservation.user.nom }} {{ reservation.user.prenom }}#}
+{#                                </small>#}
+{#                            </div>#}
+{#                            {% endif %}#}
+
+                            {# Agence #}
+{#                            {% if reservation.agence %}#}
+{#                            <div class="mb-3">#}
+{#                                <small class="text-muted">#}
+{#                                    <i class="fas fa-building me-1"></i>#}
+{#                                    <strong>Agence :</strong> {{ reservation.agence.nom }}#}
+{#                                </small>#}
+{#                            </div>#}
+{#                            {% endif %}#}
+
+                            {# Période #}
+{#                            <div class="mb-2">#}
+{#                                <div class="p-3 bg-light rounded">#}
+{#                                    <div class="d-flex justify-content-between align-items-center mb-2">#}
+{#                                        <small class="text-muted">#}
+{#                                            <i class="fas fa-calendar-plus text-success me-1"></i>#}
+{#                                            <strong>Début</strong>#}
+{#                                        </small>#}
+{#                                        <span class="badge bg-success">#}
+{#                                            {{ reservation.dateDebut ? reservation.dateDebut|date('d/m/Y') : 'N/A' }}#}
+{#                                            {{ reservation.heureDebut ? reservation.heureDebut|date('H:i') : '' }}#}
+{#                                        </span>#}
+{#                                    </div>#}
+{#                                    <div class="d-flex justify-content-between align-items-center">#}
+{#                                        <small class="text-muted">#}
+{#                                            <i class="fas fa-calendar-minus text-danger me-1"></i>#}
+{#                                            <strong>Fin</strong>#}
+{#                                        </small>#}
+{#                                        <span class="badge bg-danger">#}
+{#                                            {{ reservation.dateFin ? reservation.dateFin|date('d/m/Y') : 'N/A' }}#}
+{#                                            {{ reservation.heureFin ? reservation.heureFin|date('H:i') : '' }}#}
+{#                                        </span>#}
+{#                                    </div>#}
+{#                                    {% if reservation.dateDebut and reservation.dateFin %}#}
+{#                                    <div class="text-center mt-2">#}
+{#                                        <small class="text-muted">#}
+{#                                            <i class="fas fa-hourglass-half me-1"></i>#}
+{#                                            {% set diff = date(reservation.dateFin).diff(date(reservation.dateDebut)) %}#}
+{#                                            <strong>{{ diff.days }} jour(s)</strong>#}
+{#                                        </small>#}
+{#                                    </div>#}
+{#                                    {% endif %}#}
+{#                                </div>#}
+{#                            </div>#}
+{#                        </div>#}
+
+                        {# Colonne droite - Détails financiers et lieux #}
+{#                        <div class="col-md-6">#}
+                            {# Lieux #}
+{#                            <div class="mb-3">#}
+{#                                <div class="p-2 bg-info bg-opacity-10 rounded mb-2">#}
+{#                                    <small>#}
+{#                                        <i class="fas fa-map-marker-alt text-success me-1"></i>#}
+{#                                        <strong>Départ :</strong> {{ reservation.lieuDepart }}#}
+{#                                    </small>#}
+{#                                </div>#}
+{#                                <div class="p-2 bg-warning bg-opacity-10 rounded">#}
+{#                                    <small>#}
+{#                                        <i class="fas fa-map-marker-alt text-danger me-1"></i>#}
+{#                                        <strong>Retour :</strong> {{ reservation.lieuRetour }}#}
+{#                                    </small>#}
+{#                                </div>#}
+{#                            </div>#}
+
+                            {# Prix #}
+{#                            <div class="mb-3">#}
+{#                                <h6 class="text-muted mb-2">#}
+{#                                    <i class="fas fa-euro-sign me-2"></i>Tarification#}
+{#                                </h6>#}
+{#                                <div class="table-responsive">#}
+{#                                    <table class="table table-sm table-borderless mb-0">#}
+{#                                        <tr>#}
+{#                                            <td class="text-muted small">Location</td>#}
+{#                                            <td class="text-end fw-bold">{{ reservation.prixLocation ? reservation.prixLocation|number_format(2, ',', ' ') : '0,00' }} €</td>#}
+{#                                        </tr>#}
+{#                                        {% if reservation.prixAssurance %}#}
+{#                                        <tr>#}
+{#                                            <td class="text-muted small">Assurance</td>#}
+{#                                            <td class="text-end">{{ reservation.prixAssurance|number_format(2, ',', ' ') }} €</td>#}
+{#                                        </tr>#}
+{#                                        {% endif %}#}
+{#                                        {% if reservation.prixOptions %}#}
+{#                                        <tr>#}
+{#                                            <td class="text-muted small">Options</td>#}
+{#                                            <td class="text-end">{{ reservation.prixOptions|number_format(2, ',', ' ') }} €</td>#}
+{#                                        </tr>#}
+{#                                        {% endif %}#}
+{#                                        <tr class="border-top">#}
+{#                                            <td class="text-muted small fw-bold">Total</td>#}
+{#                                            <td class="text-end fw-bold text-primary fs-5">{{ reservation.prixTotal ? reservation.prixTotal|number_format(2, ',', ' ') : '0,00' }} €</td>#}
+{#                                        </tr>#}
+{#                                    </table>#}
+{#                                </div>#}
+{#                            </div>#}
+
+                            {# Caution et kilométrage #}
+{#                            <div class="row g-2">#}
+{#                                {% if reservation.cautionVersee %}#}
+{#                                <div class="col-6">#}
+{#                                    <div class="text-center p-2 bg-warning bg-opacity-10 rounded">#}
+{#                                        <small class="d-block text-muted">Caution</small>#}
+{#                                        <strong class="text-warning">{{ reservation.cautionVersee|number_format(2, ',', ' ') }} €</strong>#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                                {% endif %}#}
+{#                                {% if reservation.kilometragePrevu %}#}
+{#                                <div class="col-6">#}
+{#                                    <div class="text-center p-2 bg-info bg-opacity-10 rounded">#}
+{#                                        <small class="d-block text-muted">Km prévu</small>#}
+{#                                        <strong class="text-info">{{ reservation.kilometragePrevu }} km</strong>#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                                {% endif %}#}
+{#                            </div>#}
+{#                        </div>#}
+{#                    </div>#}
+
+                    {# Commentaires #}
+{#                    {% if reservation.commentaire %}#}
+{#                    <div class="mt-3 p-3 bg-light rounded">#}
+{#                        <h6 class="text-muted mb-2">#}
+{#                            <i class="fas fa-comment-alt me-2"></i>Commentaires#}
+{#                        </h6>#}
+{#                        <p class="small mb-0">{{ reservation.commentaire }}</p>#}
+{#                    </div>#}
+{#                    {% endif %}#}
+
+                    {# Date de réservation #}
+{#                    {% if reservation.dateReservation %}#}
+{#                    <div class="mt-3">#}
+{#                        <small class="text-muted fst-italic">#}
+{#                            <i class="fas fa-clock me-1"></i>#}
+{#                            Réservé le {{ reservation.dateReservation|date('d/m/Y') }}#}
+{#                        </small>#}
+{#                    </div>#}
+{#                    {% endif %}#}
+{#                </div>#}
+
+                {# Pied de carte - Actions #}
+{#                <div class="card-footer bg-white border-top">#}
+{#                    <div class="d-flex gap-2">#}
+{#                        <a href="{{ path('app_reservation_show', {'id': reservation.id}) }}" class="btn btn-outline-primary btn-sm flex-fill">#}
+{#                            <i class="fas fa-eye me-1"></i>Détails#}
+{#                        </a>#}
+{#                        <a href="{{ path('app_reservation_edit', {'id': reservation.id}) }}" class="btn btn-outline-secondary btn-sm flex-fill">#}
+{#                            <i class="fas fa-edit me-1"></i>Modifier#}
+{#                        </a>#}
+{#                        <button type="button" class="btn btn-outline-danger btn-sm" onclick="confirmDelete({{ reservation.id }}, '{{ reservation.numeroReservation|escape('js') }}')">#}
+{#                            <i class="fas fa-trash"></i>#}
+{#                        </button>#}
+{#                    </div>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#        {% endfor %}#}
+{#    </div>#}
+
+    {# Message "Aucun résultat" #}
+{#    <div class="row d-none" id="noResults">#}
+{#        <div class="col-12">#}
+{#            <div class="alert alert-info text-center">#}
+{#                <i class="fas fa-search me-2"></i>#}
+{#                Aucune réservation ne correspond à vos critères.#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+
+{#    {% else %}#}
+    {# Message si aucune réservation #}
+{#    <div class="row">#}
+{#        <div class="col-12">#}
+{#            <div class="card shadow-sm border-0">#}
+{#                <div class="card-body text-center py-5">#}
+{#                    <i class="fas fa-calendar-check fa-4x text-muted mb-4"></i>#}
+{#                    <h3 class="text-muted">Aucune réservation</h3>#}
+{#                    <p class="text-muted mb-4">Commencez par créer votre première réservation</p>#}
+{#                    <a href="{{ path('app_reservation_new') }}" class="btn btn-primary btn-lg">#}
+{#                        <i class="fas fa-plus-circle me-2"></i>Nouvelle réservation#}
+{#                    </a>#}
+{#                </div>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    {% endif %}#}
+{#</div>#}
+
+{# Modal de suppression #}
+{#<div class="modal fade" id="deleteModal" tabindex="-1">#}
+{#    <div class="modal-dialog modal-dialog-centered">#}
+{#        <div class="modal-content">#}
+{#            <div class="modal-header bg-danger text-white">#}
+{#                <h5 class="modal-title">#}
+{#                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression#}
+{#                </h5>#}
+{#                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>#}
+{#            </div>#}
+{#            <div class="modal-body">#}
+{#                <div class="text-center mb-3">#}
+{#                    <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>#}
+{#                    <h5>Supprimer cette réservation ?</h5>#}
+{#                    <p class="text-muted mb-0">#}
+{#                        Réservation : <strong id="reservationName"></strong>#}
+{#                    </p>#}
+{#                </div>#}
+{#                <div class="alert alert-danger" role="alert">#}
+{#                    <i class="fas fa-exclamation-circle me-2"></i>#}
+{#                    <strong>Attention :</strong> Cette action est irréversible.#}
+{#                </div>#}
+{#            </div>#}
+{#            <div class="modal-footer">#}
+{#                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">#}
+{#                    <i class="fas fa-times me-2"></i>Annuler#}
+{#                </button>#}
+{#                <form method="post" id="deleteForm" style="display: inline;">#}
+{#                    <input type="hidden" name="_token" value="">#}
+{#                    <button type="submit" class="btn btn-danger">#}
+{#                        <i class="fas fa-trash-alt me-2"></i>Supprimer#}
+{#                    </button>#}
+{#                </form>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{#</main>#}
+{#</div>#}
+{#{% endblock %}#}
+
+
+
+{#{% block javascripts %}#}
+{#    {{ parent() }}#}
+{#    <script>#}
+
+{#        document.getElementById('searchInput').addEventListener('input', filterCards);#}
+{#        document.getElementById('filterStatut').addEventListener('change', filterCards);#}
+{#        document.getElementById('sortBy').addEventListener('change', sortCards);#}
+        
+{#        document.getElementById('resetFilters').addEventListener('click', function() {#}
+{#            document.getElementById('searchInput').value = '';#}
+{#            document.getElementById('filterStatut').value = '';#}
+{#            document.getElementById('sortBy').value = 'date_desc';#}
+{#            filterCards();#}
+{#        });#}
+
+{#        function filterCards() {#}
+{#            const searchTerm = document.getElementById('searchInput').value.toLowerCase();#}
+{#            const statutFilter = document.getElementById('filterStatut').value;#}
+{#            const cards = document.querySelectorAll('.reservation-card');#}
+            
+{#            let visibleCount = 0;#}
+            
+{#            cards.forEach(card => {#}
+{#                const searchData = card.getAttribute('data-search');#}
+{#                const statut = card.getAttribute('data-statut');#}
+                
+{#                const matchSearch = searchData.includes(searchTerm);#}
+{#                const matchStatut = !statutFilter || statut === statutFilter;#}
+                
+{#                if (matchSearch && matchStatut) {#}
+{#                    card.style.display = '';#}
+{#                    visibleCount++;#}
+{#                } else {#}
+{#                    card.style.display = 'none';#}
+{#                }#}
+{#            });#}
+            
+{#            const noResults = document.getElementById('noResults');#}
+{#            if (visibleCount === 0 && cards.length > 0) {#}
+{#                noResults.classList.remove('d-none');#}
+{#            } else {#}
+{#                noResults.classList.add('d-none');#}
+{#            }#}
+{#        }#}
+
+{#        function sortCards() {#}
+{#            const container = document.getElementById('reservationsContainer');#}
+{#            const cards = Array.from(container.querySelectorAll('.reservation-card'));#}
+{#            const sortBy = document.getElementById('sortBy').value;#}
+            
+{#            cards.sort((a, b) => {#}
+{#                if (sortBy.startsWith('date')) {#}
+{#                    const dateA = a.getAttribute('data-date');#}
+{#                    const dateB = b.getAttribute('data-date');#}
+{#                    return sortBy === 'date_desc' ? dateB.localeCompare(dateA) : dateA.localeCompare(dateB);#}
+{#                } else if (sortBy.startsWith('prix')) {#}
+{#                    const prixA = parseFloat(a.getAttribute('data-prix')) || 0;#}
+{#                    const prixB = parseFloat(b.getAttribute('data-prix')) || 0;#}
+{#                    return sortBy === 'prix_desc' ? prixB - prixA : prixA - prixB;#}
+{#                }#}
+{#                return 0;#}
+{#            });#}
+            
+{#            cards.forEach(card => container.appendChild(card));#}
+{#        }#}
+
+{#        function confirmDelete(id, numero) {#}
+{#            document.getElementById('reservationName').textContent = numero;#}
+{#            const form = document.getElementById('deleteForm');#}
+{#            form.action = `/reservation/${id}`;#}
+{#            const modal = new bootstrap.Modal(document.getElementById('deleteModal'));#}
+{#            modal.show();#}
+{#        }#}
+
+        
+{#        document.addEventListener('DOMContentLoaded', function() {#}
+{#            const cards = document.querySelectorAll('.reservation-card');#}
+{#            cards.forEach((card, index) => {#}
+{#                card.style.opacity = '0';#}
+{#                card.style.transform = 'translateY(20px)';#}
+                
+{#                setTimeout(() => {#}
+{#                    card.style.transition = 'all 0.5s ease';#}
+{#                    card.style.opacity = '1';#}
+{#                    card.style.transform = 'translateY(0)';#}
+{#                }, index * 50);#}
+{#            });#}
+{#        });#}
+{#    </script>#}
+{#{% endblock %}#}
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservations{% endblock %}
+
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {%  include "dashboard/css.html.twig"  %}
+     {{ parent() }}
+    <style>
+        .table-hover tbody tr:hover {
+            background-color: rgba(0, 123, 255, 0.05);
+            transform: translateY(-1px);
+            transition: all 0.2s ease;
+        }
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.35em 0.65em;
+        }
+        .action-buttons .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+        .table th {
+            border-top: none;
+            font-weight: 600;
+            color: #495057;
+            background-color: #f8f9fa;
+        }
+        .price-cell {
+            font-weight: 600;
+            color: #198754;
+        }
+        .vehicle-info {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .client-info {
+            color: #6c757d;
+            font-size: 0.875rem;
+        }
+        .date-cell {
+            min-width: 120px;
+        }
+        .table-responsive {
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .truncate-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;
+            display: inline-block;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    {# SIDEBAR #}
+    {%  include "dashboard/navigation.html.twig"  %}
+     
+    {# MAIN CONTENT #}
+    <main class="main-content">
+        {# TOPBAR #}
+        {%  include "dashboard/topbar.html.twig"  %}
+
+        {# DASHBOARD CONTENT #}
+        <div class="container-fluid py-4">
+            {# En-tête de page #}
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h2 mb-1">
+                                <i class="fas fa-calendar-check text-primary me-2"></i>
+                                Gestion des réservations
+                            </h1>
+                            <p class="text-muted mb-0">
+                                <i class="fas fa-list-alt me-1"></i>
+                                {{ reservations|length }} réservation(s) au total
+                            </p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="{{ path('app_reservation_new') }}" class="btn btn-primary btn-lg shadow">
+                                <i class="fas fa-plus-circle me-2"></i>Nouvelle réservation
+                            </a>
+                            <a href="{{ path('app_dashboard') }}" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-home me-2"></i> Dashboard 
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Messages flash #}
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+
+            {# Filtres et recherche #}
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body py-3">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-md-4">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0">
+                                            <i class="fas fa-search text-muted"></i>
+                                        </span>
+                                        <input type="text" class="form-control border-start-0" id="searchInput" placeholder="Rechercher une réservation, un client, un véhicule...">
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="filterStatut">
+                                        <option value="">Tous les statuts</option>
+                                        <option value="en_attente">En attente</option>
+                                        <option value="confirmee">Confirmée</option>
+                                        <option value="en_cours">En cours</option>
+                                        <option value="terminee">Terminée</option>
+                                        <option value="annulee">Annulée</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="sortBy">
+                                        <option value="date_desc">Date récente</option>
+                                        <option value="date_asc">Date ancienne</option>
+                                        <option value="prix_desc">Prix élevé</option>
+                                        <option value="prix_asc">Prix bas</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-outline-secondary w-100" id="resetFilters">
+                                        <i class="fas fa-redo me-1"></i>Réinitialiser
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Tableau des réservations #}
+            {% if reservations|length > 0 %}
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover table-striped mb-0" id="reservationsTable">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">N° Réservation</th>
+                                            <th>Véhicule</th>
+                                            <th>Client</th>
+                                            <th>Période</th>
+                                            <th>Lieux</th>
+                                            <th>Prix Total</th>
+                                            <th>Statut</th>
+                                            <th class="text-center">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for reservation in reservations %}
+                                        <tr class="reservation-row" 
+                                            data-statut="{{ reservation.statut|lower|replace({'é': 'e', 'ée': 'ee'}) }}"
+                                            data-prix="{{ reservation.prixTotal }}"
+                                            data-date="{{ reservation.dateDebut ? reservation.dateDebut|date('Y-m-d') : '' }}"
+                                            data-search="{{ reservation.numeroReservation|lower }} {{ reservation.vehicule ? (reservation.vehicule.marque ~ ' ' ~ reservation.vehicule.modele)|lower : '' }} {{ reservation.user ? (reservation.user.nom ~ ' ' ~ reservation.user.prenom)|lower : '' }} {{ reservation.vehicule ? reservation.vehicule.immatriculation|lower : '' }}">
+                                            
+                                            {# N° Réservation #}
+                                            <td class="ps-4">
+                                                <div class="fw-bold text-primary">{{ reservation.numeroReservation }}</div>
+                                                <small class="text-muted">
+                                                    <i class="far fa-calendar me-1"></i>
+                                                    {{ reservation.dateReservation ? reservation.dateReservation|date('d/m/Y') : 'N/A' }}
+                                                </small>
+                                            </td>
+                                            
+                                            {# Véhicule #}
+                                            <td>
+                                                {% if reservation.vehicule %}
+                                                <div class="vehicle-info">
+                                                    <i class="fas fa-car text-muted me-1"></i>
+                                                    {{ reservation.vehicule.marque }} {{ reservation.vehicule.modele }}
+                                                </div>
+                                                <small class="text-muted">
+                                                    {{ reservation.vehicule.immatriculation }}
+                                                </small>
+                                                {% else %}
+                                                <span class="text-muted">-</span>
+                                                {% endif %}
+                                            </td>
+                                            
+                                            {# Client #}
+                                            <td>
+                                                {% if reservation.user %}
+                                                <div class="fw-semibold">
+                                                    {{ reservation.user.prenom }} {{ reservation.user.nom }}
+                                                </div>
+                                                <small class="client-info">
+                                                    <i class="fas fa-phone me-1"></i>
+                                                    {{ reservation.user.telephone ?? 'N/A' }}
+                                                </small>
+                                                {% else %}
+                                                <span class="text-muted">-</span>
+                                                {% endif %}
+                                            </td>
+                                            
+                                            {# Période #}
+                                            <td class="date-cell">
+                                                <div class="d-flex flex-column">
+                                                    <small class="text-success fw-semibold">
+                                                        <i class="fas fa-play-circle me-1"></i>
+                                                        {{ reservation.dateDebut ? reservation.dateDebut|date('d/m/Y') : 'N/A' }}
+                                                        {% if reservation.heureDebut %}
+                                                        <br><span class="text-muted">{{ reservation.heureDebut|date('H:i') }}</span>
+                                                        {% endif %}
+                                                    </small>
+                                                    <small class="text-danger fw-semibold mt-1">
+                                                        <i class="fas fa-stop-circle me-1"></i>
+                                                        {{ reservation.dateFin ? reservation.dateFin|date('d/m/Y') : 'N/A' }}
+                                                        {% if reservation.heureFin %}
+                                                        <br><span class="text-muted">{{ reservation.heureFin|date('H:i') }}</span>
+                                                        {% endif %}
+                                                    </small>
+                                                    {% if reservation.dateDebut and reservation.dateFin %}
+                                                    <small class="text-muted mt-1">
+                                                        {% set diff = date(reservation.dateFin).diff(date(reservation.dateDebut)) %}
+                                                        <i class="fas fa-hourglass-half me-1"></i>{{ diff.days }}j
+                                                    </small>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                            
+                                            {# Lieux #}
+                                            <td>
+                                                <div class="small">
+                                                    <div class="text-success mb-1" title="{{ reservation.lieuDepart }}">
+                                                        <i class="fas fa-map-marker-alt me-1"></i>
+                                                        <span class="truncate-text">{{ reservation.lieuDepart }}</span>
+                                                    </div>
+                                                    <div class="text-danger" title="{{ reservation.lieuRetour }}">
+                                                        <i class="fas fa-map-marker-alt me-1"></i>
+                                                        <span class="truncate-text">{{ reservation.lieuRetour }}</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            
+                                            {# Prix Total #}
+                                            <td class="price-cell">
+                                                {{ reservation.prixTotal ? reservation.prixTotal|number_format(2, ',', ' ') : '0,00' }} €
+                                                {% if reservation.cautionVersee %}
+                                                <br>
+                                                <small class="text-warning">
+                                                    Caution: {{ reservation.cautionVersee|number_format(2, ',', ' ') }} €
+                                                </small>
+                                                {% endif %}
+                                            </td>
+                                            
+                                            {# Statut #}
+                                            <td>
+                                                {% if reservation.statut == 'en_attente' %}
+                                                <span class="badge bg-warning status-badge">
+                                                    <i class="fas fa-clock me-1"></i>En attente
+                                                </span>
+                                                {% elseif reservation.statut == 'confirmee' %}
+                                                <span class="badge bg-info status-badge">
+                                                    <i class="fas fa-check-circle me-1"></i>Confirmée
+                                                </span>
+                                                {% elseif reservation.statut == 'en_cours' %}
+                                                <span class="badge bg-primary status-badge">
+                                                    <i class="fas fa-car me-1"></i>En cours
+                                                </span>
+                                                {% elseif reservation.statut == 'terminee' %}
+                                                <span class="badge bg-success status-badge">
+                                                    <i class="fas fa-flag-checkered me-1"></i>Terminée
+                                                </span>
+                                                {% else %}
+                                                <span class="badge bg-danger status-badge">
+                                                    <i class="fas fa-times-circle me-1"></i>Annulée
+                                                </span>
+                                                {% endif %}
+                                            </td>
+                                            
+                                            {# Actions #}
+                                            <td class="text-center action-buttons">
+                                                <div class="btn-group btn-group-sm" role="group">
+                                                    <a href="{{ path('app_reservation_show', {'id': reservation.id}) }}" 
+                                                       class="btn btn-outline-primary" 
+                                                       data-bs-toggle="tooltip" 
+                                                       title="Voir les détails">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a href="{{ path('app_reservation_edit', {'id': reservation.id}) }}" 
+                                                       class="btn btn-outline-secondary" 
+                                                       data-bs-toggle="tooltip" 
+                                                       title="Modifier">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                   <button type="button" 
+        class="btn btn-outline-danger" 
+        data-bs-toggle="tooltip" 
+        title="Supprimer"
+        data-action="{{ path('app_reservation_delete', {'id': reservation.id}) }}"
+        data-token="{{ csrf_token('delete' ~ reservation.id) }}"
+        data-numero="{{ reservation.numeroReservation|escape('html_attr') }}"
+        onclick="confirmDelete(this)">
+    <i class="fas fa-trash"></i>
+</button>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Message "Aucun résultat" #}
+            <div class="row d-none" id="noResults">
+                <div class="col-12">
+                    <div class="alert alert-info text-center mt-4">
+                        <i class="fas fa-search me-2"></i>
+                        Aucune réservation ne correspond à vos critères de recherche.
+                    </div>
+                </div>
+            </div>
+
+            {% else %}
+            {# Message si aucune réservation #}
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body text-center py-5">
+                            <i class="fas fa-calendar-check fa-4x text-muted mb-4"></i>
+                            <h3 class="text-muted">Aucune réservation</h3>
+                            <p class="text-muted mb-4">Commencez par créer votre première réservation</p>
+                            <a href="{{ path('app_reservation_new') }}" class="btn btn-primary btn-lg">
+                                <i class="fas fa-plus-circle me-2"></i>Nouvelle réservation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+{# Modal de suppression #}
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-3">
+                    <i class="fas fa-trash-alt fa-4x text-danger mb-3"></i>
+                    <h5>Supprimer cette réservation ?</h5>
+                    <p class="text-muted mb-0">
+                        Réservation : <strong id="reservationName"></strong>
+                    </p>
+                </div>
+                <div class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>Attention :</strong> Cette action est irréversible.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>Annuler
+                </button>
+               <form method="post" id="deleteForm" style="display: inline;">
+    <input type="hidden" name="_token" value="">
+    <button type="submit" class="btn btn-danger">
+        <i class="fas fa-trash-alt me-2"></i>Supprimer
+    </button>
+</form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Initialisation des tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+
+        // Filtres et recherche
+        document.getElementById('searchInput').addEventListener('input', filterRows);
+        document.getElementById('filterStatut').addEventListener('change', filterRows);
+        document.getElementById('sortBy').addEventListener('change', sortRows);
+        
+        document.getElementById('resetFilters').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterStatut').value = '';
+            document.getElementById('sortBy').value = 'date_desc';
+            filterRows();
+        });
+
+        function filterRows() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statutFilter = document.getElementById('filterStatut').value;
+            const rows = document.querySelectorAll('.reservation-row');
+            
+            let visibleCount = 0;
+            
+            rows.forEach(row => {
+                const searchData = row.getAttribute('data-search');
+                const statut = row.getAttribute('data-statut');
+                
+                const matchSearch = searchData.includes(searchTerm);
+                const matchStatut = !statutFilter || statut === statutFilter;
+                
+                if (matchSearch && matchStatut) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            const noResults = document.getElementById('noResults');
+            const table = document.getElementById('reservationsTable');
+            
+            if (visibleCount === 0 && rows.length > 0) {
+                noResults.classList.remove('d-none');
+                table.style.display = 'none';
+            } else {
+                noResults.classList.add('d-none');
+                table.style.display = '';
+            }
+        }
+
+        function sortRows() {
+            const tbody = document.querySelector('#reservationsTable tbody');
+            const rows = Array.from(tbody.querySelectorAll('.reservation-row'));
+            const sortBy = document.getElementById('sortBy').value;
+            
+            rows.sort((a, b) => {
+                if (sortBy.startsWith('date')) {
+                    const dateA = a.getAttribute('data-date');
+                    const dateB = b.getAttribute('data-date');
+                    return sortBy === 'date_desc' ? dateB.localeCompare(dateA) : dateA.localeCompare(dateB);
+                } else if (sortBy.startsWith('prix')) {
+                    const prixA = parseFloat(a.getAttribute('data-prix')) || 0;
+                    const prixB = parseFloat(b.getAttribute('data-prix')) || 0;
+                    return sortBy === 'prix_desc' ? prixB - prixA : prixA - prixB;
+                }
+                return 0;
+            });
+            
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+    
+function confirmDelete(btnEl) {
+    // Récupérer les data-* posés par Twig
+    const action = btnEl.dataset.action;  // ex: /admin/reservation/62
+    const token  = btnEl.dataset.token;
+    const numero = btnEl.dataset.numero;
+
+    // Mettre à jour le contenu du modal
+    document.getElementById('reservationName').textContent = numero;
+
+    // Câbler le formulaire du modal
+    const form = document.getElementById('deleteForm');
+    form.setAttribute('action', action); // surtout pas concaténer un objet ici
+    const tokenInput = form.querySelector('input[name="_token"]');
+    if (tokenInput) tokenInput.value = token;
+
+    // Ouvrir le modal
+    const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    modal.show();
+}
+
+
+        // Animation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const rows = document.querySelectorAll('.reservation-row');
+            rows.forEach((row, index) => {
+                row.style.opacity = '0';
+                row.style.transform = 'translateX(-20px)';
+                
+                setTimeout(() => {
+                    row.style.transition = 'all 0.4s ease';
+                    row.style.opacity = '1';
+                    row.style.transform = 'translateX(0)';
+                }, index * 50);
+            });
+        });
+    </script>
+{% endblock %}

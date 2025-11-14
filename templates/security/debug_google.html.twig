@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Google OAuth</title>
+</head>
+<body>
+    <h1>Google OAuth Configuration Debug</h1>
+    
+    <table border="1">
+        {% for key, value in debugInfo %}
+        <tr>
+            <td><strong>{{ key }}</strong></td>
+            <td>{{ value }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <h2>Test Links:</h2>
+    <ul>
+        <li><a href="{{ path('google_auth') }}">Google Auth Route</a></li>
+        <li><a href="{{ authUrl }}">Direct Google Auth URL</a></li>
+        <li><a href="{{ path('app_login') }}">Login Page</a></li>
+    </ul>
+</body>
+</html>

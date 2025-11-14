@@ -1,0 +1,357 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - SAFARLOC{% endblock %}
+
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {%  include "dashboard/css.html.twig"  %}
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    {#SIDEBAR#}
+    
+    {%  include "dashboard/navigation.html.twig"  %}
+     
+   {#MAIN CONTENT #}
+   
+    <main class="main-content">
+        {#TOPBAR #}
+          {%  include "dashboard/topbar.html.twig"  %}
+
+        {#DASHBOARD CONTENT #}
+        <div class="dashboard-content">
+            {#TATS CARDS #}
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 12%
+                        </div>
+                    </div>
+                  <div class="stat-value">{{ stats.activeReservations }}</div>
+<div class="stat-label">Réservations actives</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon success">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 8%
+                        </div>
+                    </div>
+                 <div class="stat-value">{{ stats.availableVehicles }}</div>
+<div class="stat-label">Véhicules disponibles</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-euro-sign"></i>
+                        </div>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 23%
+                        </div>
+                    </div>
+                    <div class="stat-value">{{ stats.revenueThisMonth|number_format(0, ',', ' ') }}€</div>
+<div class="stat-label">Revenus du mois</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon danger">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i> 4%
+                        </div>
+                    </div>
+           <div class="stat-value">{{ stats.vehiclesInMaintenance }}</div>
+<div class="stat-label">En maintenance</div>
+                </div>
+            </div>
+
+            {#CONTENT GRID #}
+            <div class="content-grid">
+                 {#RECENT RESERVATIONS TABLE #}
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-calendar-alt me-2"></i> Réservations récentes</h3>
+                        <div class="card-actions">
+                            <button class="btn-sm btn-outline">
+                                <i class="fas fa-filter"></i> Filtrer
+                            </button>
+                            <button class="btn-sm btn-primary">
+                                <i class="fas fa-plus"></i> Nouvelle
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>N° Réservation</th>
+                                    <th>Client</th>
+                                    <th>Véhicule</th>
+                                    <th>Période</th>
+                                    <th>Montant</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+{% for r in recentReservations %}
+    {% set jours = (r.dateDebut and r.dateFin) ? r.dateDebut.diff(r.dateFin).days : null %}
+    {% set badge = {
+        'Confirmée':'success',
+        'En cours':'info',
+        'En attente':'warning',
+        'Annulée':'danger'
+    }[r.statut|default('')] ?? 'info' %}
+    <tr>
+        <td><strong>{{ r.numeroReservation ?? ('#RES' ~ r.id) }}</strong></td>
+        <td>
+            <div>
+                <strong>{{ r.user ? (r.user.prenom ~ ' ' ~ r.user.nom) : '—' }}</strong><br>
+                <small style="color:#718096;">{{ r.user ? r.user.email : '' }}</small>
+            </div>
+        </td>
+        <td>
+            <div>
+                <strong>{{ r.vehicule ? (r.vehicule.marque ~ ' ' ~ r.vehicule.modele) : '—' }}</strong><br>
+                <small style="color:#718096;">{{ r.vehicule ? r.vehicule.immatriculation : '' }}</small>
+            </div>
+        </td>
+        <td>
+            <div>
+                <strong>
+                    {{ r.dateDebut ? r.dateDebut|date('d/m') : '?' }} - {{ r.dateFin ? r.dateFin|date('d/m') : '?' }}
+                </strong><br>
+                <small style="color:#718096;">{{ jours is not null ? (jours ~ ' jours') : '' }}</small>
+            </div>
+        </td>
+        <td><strong{% set total = (r.prixTotal is not empty ? r.prixTotal : '0')|replace({',':'.'}) %}
+<strong>{{ (total + 0)|number_format(0, ',', ' ') }}€</strong></strong></td>
+        <td><span class="status-badge {{ badge }}">{{ r.statut ?? '—' }}</span></td>
+        <td>
+            <div class="action-buttons">
+                <a class="action-btn view"  href="{{ path('app_reservation_show', {id: r.id}) }}"><i class="fas fa-eye"></i></a>
+                <a class="action-btn edit"  href="{{ path('app_reservation_edit', {id: r.id}) }}"><i class="fas fa-edit"></i></a>
+                <a class="action-btn delete" href="{{ path('app_reservation_delete', {id: r.id}) }}" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></a>
+            </div>
+        </td>
+    </tr>
+{% else %}
+    <tr><td colspan="7" style="text-align:center;color:#718096;">Aucune réservation récente</td></tr>
+{% endfor %}
+</tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ========== SIDEBAR CARDS ========== -->
+                <div style="display: flex; flex-direction: column; gap: 24px;">
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-bolt me-2"></i> Actions rapides</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <a href="{{ path('app_disponibilite_index') }}" class="quick-action-btn">
+                                <div class="quick-action-icon">
+                                    <i class="fas fa-plus"></i>
+                                </div>
+                                <div class="quick-action-text">
+                                    <h4>Disponibilité du vehicule </h4>
+                                    <p>Créer une réservation</p>
+                                </div>
+                            </a>
+                            <a href="{{ path('app_vehicule_index') }}" class="quick-action-btn">
+                                <div class="quick-action-icon">
+                                    <i class="fas fa-car-side"></i>
+                                </div>
+                                <div class="quick-action-text">
+                                    <h4>Ajouter véhicule</h4>
+                                    <p>Nouveau véhicule</p>
+                                </div>
+                            </a>
+                            <a href="{{ path('app_e_t_a_t_l_i_e_u_x_index') }}" class="quick-action-btn">
+                                <div class="quick-action-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div class="quick-action-text">
+                                    <h4>État des lieux</h4>
+                                    <p>Prise/Retour</p>
+                                </div>
+                            </a>
+                            <a href="{{ path('app_planning') }}" class="quick-action-btn">
+                                <div class="quick-action-icon">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                                <div class="quick-action-text">
+                                    <h4>Planning </h4>
+                                    <p>Plannifer vehicule - reservation </p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history me-2"></i> Activité récente</h3>
+                        </div>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Réservation confirmée</h4>
+                                    <p>Marie Dubois - Peugeot 308</p>
+                                </div>
+                                <div class="activity-time">Il y a 5 min</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon warning">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Véhicule ajouté</h4>
+                                    <p>Renault Clio - AB-123-CD</p>
+                                </div>
+                                <div class="activity-time">Il y a 15 min</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <i class="fas fa-clipboard"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>État des lieux complété</h4>
+                                    <p>Retour BMW Série 5</p>
+                                </div>
+                                <div class="activity-time">Il y a 32 min</div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <i class="fas fa-euro-sign"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Paiement reçu</h4>
+                                    <p>420€ - Pierre Martin</p>
+                                </div>
+                                <div class="activity-time">Il y a 1h</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {#VEHICLES STATUS#}
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-car me-2"></i> État du parc automobile</h3>
+                    <div class="card-actions">
+                        <button class="btn-sm btn-outline">
+                            <i class="fas fa-download"></i> Exporter
+                        </button>
+                        <button class="btn-sm btn-primary">
+                            <i class="fas fa-plus"></i> Ajouter
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Véhicule</th>
+                                <th>Catégorie</th>
+                                <th>Immatriculation</th>
+                                <th>Kilométrage</th>
+                                <th>Agence</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                       <tbody>
+{% for v in fleet %}
+    {% set badge = {
+        'Disponible':'success',
+        'Loué':'info',
+        'Maintenance':'warning'
+    }[v.statut|default('')] ?? 'info' %}
+    <tr>
+        <td>
+            <div>
+                <strong>{{ v.marque }} {{ v.modele }}</strong><br>
+                <small style="color:#718096;">{{ v.annee }} - {{ v.typeCarburant ?? '—' }}</small>
+            </div>
+        </td>
+        <td>{{ v.category ? v.category.nom : '—' }}</td>
+        <td><strong>{{ v.immatriculation }}</strong></td>
+        <td>{{ v.kilometrage ? (v.kilometrage|number_format(0, ' ', ' ') ~ ' km') : '—' }}</td>
+        <td>{{ v.agence ? v.agence.nom : '—' }}</td>
+        <td><span class="status-badge {{ badge }}">{{ v.statut ?? '—' }}</span></td>
+        <td>
+            <div class="action-buttons">
+                <a class="action-btn view"  href="{{ path('app_vehicule_show', {id: v.id}) }}"><i class="fas fa-eye"></i></a>
+                <a class="action-btn edit"  href="{{ path('app_vehicule_edit', {id: v.id}) }}"><i class="fas fa-edit"></i></a>
+                <a class="action-btn delete" href="{{ path('app_vehicule_delete', {id: v.id}) }}" onclick="return confirm('Supprimer ?');"><i class="fas fa-trash"></i></a>
+            </div>
+        </td>
+    </tr>
+{% else %}
+    <tr><td colspan="7" style="text-align:center;color:#718096;">Aucun véhicule</td></tr>
+{% endfor %}
+</tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Mobile menu toggle
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+
+        // Active menu item
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Simple animation on load
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.stat-card').forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+        });
+    </script>
+{% endblock %}

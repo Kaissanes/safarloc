@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #e74c3c; color: white; padding: 20px; text-align: center; }
+        .content { padding: 20px; background: #f9f9f9; }
+        .info-box { background: white; padding: 15px; border-left: 4px solid #3498db; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nouveau Message de Contact</h1>
+        </div>
+        <div class="content">
+            <div class="info-box">
+                <h3>Informations du client</h3>
+                <p><strong>Nom :</strong> {{ contact.nom }}</p>
+                <p><strong>Email :</strong> {{ contact.email }}</p>
+                <p><strong>Téléphone :</strong> {{ contact.telephone ?? 'Non renseigné' }}</p>
+                <p><strong>WhatsApp :</strong> {{ contact.whatsapp ?? 'Non renseigné' }}</p>
+                <p><strong>Sujet :</strong> {{ contact.sujet }}</p>
+            </div>
+            
+            <div class="info-box">
+                <h3>Message</h3>
+                <p>{{ contact.message }}</p>
+            </div>
+            
+            <p><strong>Date d'envoi :</strong> {{ contact.dateEnvoi ? contact.dateEnvoi|date("d/m/Y à H:i") : "now"|date("d/m/Y à H:i") }}</p>
+            
+            <div class="info-box">
+                <p><strong>ID du contact :</strong> {{ contact.id }}</p>
+                <p><strong>Statut :</strong> {{ contact.statut }}</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# public_html/safarloc/public/.htaccess
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Si la requête n’est pas un fichier existant
+    RewriteCond %{REQUEST_FILENAME} !-f
+    # Et si la requête n’est pas un dossier existant
+    RewriteCond %{REQUEST_FILENAME} !-d
+    # Rediriger tout vers index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_env.c>
+    # Force HTTPS
+    SetEnvIf X-Forwarded-Proto https HTTPS=on
+</IfModule>

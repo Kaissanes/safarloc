@@ -1,0 +1,269 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {% if maintenance.id %}Modifier{% else %}Ajouter{% endif %} une maintenance
+{% endblock %}
+
+{% block stylesheets %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {% include "dashboard/css.html.twig" %}
+    
+    <style>
+        .card {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #ffc107;
+            box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+        }
+        
+        .btn-warning:hover {
+            background-color: #ffca2c;
+            border-color: #ffc720;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-wrapper">
+    {# SIDEBAR #}
+    {% include "dashboard/navigation.html.twig" %}
+     
+    {# MAIN CONTENT #}
+    <main class="main-content">
+        {# TOPBAR #}
+        {% include "dashboard/topbar.html.twig" %}
+
+        {# DASHBOARD CONTENT #}
+        <div class="container py-5">
+            {# Breadcrumb #}
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{{ path('app_maintenance_index') }}">
+                            <i class="fas fa-wrench me-1"></i>Maintenances
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active">
+                        {% if maintenance.id %}Modifier{% else %}Nouvelle{% endif %}
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    {# En-tête #}
+                    <div class="card shadow border-0 mb-4">
+                        <div class="card-header bg-warning text-dark">
+                            <h3 class="mb-0">
+                                <i class="fas fa-{% if maintenance.id %}edit{% else %}plus-circle{% endif %} me-2"></i>
+                                {% if maintenance.id %}
+                                    Modifier la maintenance
+                                {% else %}
+                                    Enregistrer une nouvelle maintenance
+                                {% endif %}
+                            </h3>
+                        </div>
+                    </div>
+
+                    {{ form_start(form) }}
+
+                    {# Messages flash #}
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>{{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+
+                    {# Section 1 : Véhicule et Statut #}
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-light border-bottom">
+                            <h5 class="mb-0">
+                                <i class="fas fa-car text-primary me-2"></i>
+                                Véhicule concerné
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row">
+                                <div class="col-md-8 mb-3">
+                                    {{ form_row(form.vehicule) }}
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    {{ form_row(form.statut) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Section 2 : Période d'intervention #}
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-light border-bottom">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calendar-alt text-info me-2"></i>
+                                Période d'intervention
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.date_debut) }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.date_fin) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Section 3 : Détails de l'intervention #}
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-light border-bottom">
+                            <h5 class="mb-0">
+                                <i class="fas fa-tools text-warning me-2"></i>
+                                Détails de l'intervention
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row">
+                                <div class="col-md-8 mb-3">
+                                    {{ form_row(form.garage) }}
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    {{ form_row(form.cout) }}
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    {{ form_row(form.description) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Section 4 : Prochain entretien #}
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-light border-bottom">
+                            <h5 class="mb-0">
+                                <i class="fas fa-calendar-check text-success me-2"></i>
+                                Planification du prochain entretien
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="alert alert-info" role="alert">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Conseil :</strong> Planifiez le prochain entretien en fonction du kilométrage ou de la date, selon ce qui arrive en premier.
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.prochain_entretien_km) }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.prochain_entretien_date) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {# Boutons d'action #}
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a href="{{ path('app_maintenance_index') }}" class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-arrow-left me-2"></i>Annuler
+                                </a>
+                                <button type="submit" class="btn btn-warning btn-lg px-5 text-dark">
+                                    <i class="fas fa-save me-2"></i>
+                                    {% if maintenance.id %}Mettre à jour{% else %}Enregistrer{% endif %}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{ form_end(form) }}
+
+                    {# Carte d'aide #}
+                    <div class="card shadow-sm border-0 bg-light">
+                        <div class="card-body">
+                            <h6 class="text-warning mb-3">
+                                <i class="fas fa-lightbulb me-2"></i>Conseils pour la maintenance
+                            </h6>
+                            <ul class="mb-0 small text-muted">
+                                <li class="mb-2"><strong>Maintenance préventive :</strong> Changement d'huile, filtres, plaquettes de frein</li>
+                                <li class="mb-2"><strong>Maintenance corrective :</strong> Réparation suite à une panne ou un défaut</li>
+                                <li class="mb-2"><strong>Contrôle technique :</strong> Inspection réglementaire obligatoire</li>
+                                <li class="mb-2">Pensez à définir le statut "Planifiée" pour les interventions futures</li>
+                                <li>Notez tous les détails de l'intervention pour un meilleur suivi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateDebut = document.querySelector('input[name*="date_debut"]');
+            const dateFin = document.querySelector('input[name*="date_fin"]');
+            const statutSelect = document.querySelector('select[name*="statut"]');
+            
+            // Validation des dates
+            if (dateDebut && dateFin) {
+                dateFin.addEventListener('change', function() {
+                    if (dateDebut.value && dateFin.value) {
+                        if (new Date(dateFin.value) < new Date(dateDebut.value)) {
+                            alert('La date de fin ne peut pas être antérieure à la date de début.');
+                            dateFin.value = '';
+                        }
+                    }
+                });
+            }
+            
+            // Mise à jour automatique du statut selon la date de fin
+            if (dateFin && statutSelect) {
+                dateFin.addEventListener('change', function() {
+                    if (this.value && statutSelect.value === 'en_cours') {
+                        if (confirm('Voulez-vous changer le statut en "Terminée" ?')) {
+                            statutSelect.value = 'terminee';
+                        }
+                    }
+                });
+            }
+
+            // Suggestion de coût selon le type d'intervention
+            const description = document.querySelector('textarea[name*="description"]');
+            if (description) {
+                description.addEventListener('blur', function() {
+                    const text = this.value.toLowerCase();
+                    const coutInput = document.querySelector('input[name*="cout"]');
+                    
+                    if (coutInput && !coutInput.value) {
+                        if (text.includes('vidange')) {
+                            console.log('Suggestion: Coût moyen d\'une vidange: 50-100€');
+                        } else if (text.includes('pneu')) {
+                            console.log('Suggestion: Coût moyen des pneus: 200-600€');
+                        } else if (text.includes('contrôle technique')) {
+                            console.log('Suggestion: Coût moyen contrôle technique: 60-80€');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

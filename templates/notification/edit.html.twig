@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit NOTIFICATION{% endblock %}
+
+{% block body %}
+    <h1>Edit NOTIFICATION</h1>
+
+    {{ include('notification/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_n_o_t_i_f_i_c_a_t_i_o_n_index') }}">back to list</a>
+
+    {{ include('notification/_delete_form.html.twig') }}
+{% endblock %}

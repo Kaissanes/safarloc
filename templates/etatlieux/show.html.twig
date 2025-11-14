@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ETATLIEUX{% endblock %}
+
+{% block body %}
+    <h1>ETATLIEUX</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.id }}</td>
+            </tr>
+            <tr>
+                <th>Type</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.type }}</td>
+            </tr>
+            <tr>
+                <th>Date_etat</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.dateEtat ? e_t_a_t_l_i_e_u_x.dateEtat|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Kilometrage</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.kilometrage }}</td>
+            </tr>
+            <tr>
+                <th>Niveau_carburant</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.niveauCarburant }}</td>
+            </tr>
+            <tr>
+                <th>Etat_carrosserie</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.etatCarrosserie }}</td>
+            </tr>
+            <tr>
+                <th>Etat_interieur</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.etatInterieur }}</td>
+            </tr>
+            <tr>
+                <th>Etat_pneumatiques</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.etatPneumatiques }}</td>
+            </tr>
+            <tr>
+                <th>Commentaire</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.commentaire }}</td>
+            </tr>
+            <tr>
+                <th>Photos</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.photos ? e_t_a_t_l_i_e_u_x.photos|json_encode : '' }}</td>
+            </tr>
+            <tr>
+                <th>Signature_client</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.signatureClient }}</td>
+            </tr>
+            <tr>
+                <th>Signature_agent</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.signatureAgent }}</td>
+            </tr>
+            <tr>
+                <th>Niveau_eau</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.niveauEau }}</td>
+            </tr>
+            <tr>
+                <th>Niveau_huile</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.niveauHuile }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.status }}</td>
+            </tr>
+            <tr>
+                <th>Etat_siege</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.etatSiege }}</td>
+            </tr>
+            <tr>
+                <th>Niveau_liquide_refroidissemen</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.niveauLiquideRefroidissemen }}</td>
+            </tr>
+            <tr>
+                <th>Niveau_liquide_frein</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.niveauLiquideFrein }}</td>
+            </tr>
+            <tr>
+                <th>Niveau_lave_pare_brise</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.niveauLavePareBrise }}</td>
+            </tr>
+            <tr>
+                <th>Niveau_liquide_direction_assistee</th>
+                <td>{{ e_t_a_t_l_i_e_u_x.niveauLiquideDirectionAssistee }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_e_t_a_t_l_i_e_u_x_index') }}">back to list</a>
+
+    <a href="{{ path('app_e_t_a_t_l_i_e_u_x_edit', {'id': e_t_a_t_l_i_e_u_x.id}) }}">edit</a>
+
+    {{ include('etatlieux/_delete_form.html.twig') }}
+{% endblock %}

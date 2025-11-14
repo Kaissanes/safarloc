@@ -1,0 +1,1399 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À Propos - Safarloc | Location de Voitures Premium{% endblock %}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #1a56db;
+            --primary-light: #3f83f8;
+            --primary-dark: #1e3a8a;
+            --secondary: #f8fafc;
+            --accent: #1a56db;
+            --dark: #1e293b;
+            --light: #ffffff;
+            --gray: #64748b;
+            --gray-light: #f1f5f9;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-light));
+            --gradient-light: linear-gradient(135deg, var(--primary-light), #60a5fa);
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Header et Navigation */
+        header {
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 10px rgba(26, 86, 219, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(26, 86, 219, 0.4);
+            background: var(--gradient-light);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: var(--dark);
+        }
+
+        /* Hero Section À Propos */
+        .about-hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(30, 41, 59, 0.9)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Section Notre Histoire */
+        .our-story {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .story-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .story-text {
+            flex: 1;
+        }
+
+        .story-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .story-text p {
+            margin-bottom: 25px;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .story-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--gray-light);
+            border-radius: 15px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stat-item.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .story-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .story-image.animate {
+            animation: slideInRight 0.8s ease forwards;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Section Mission et Vision */
+        .mission-vision {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .mission-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .mission-card.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .mission-card:nth-child(1) { animation-delay: 0.1s; }
+        .mission-card:nth-child(2) { animation-delay: 0.3s; }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 32px;
+        }
+
+        .mission-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .mission-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .mission-card ul {
+            text-align: left;
+            color: var(--gray);
+            margin-top: 15px;
+        }
+
+        .mission-card li {
+            margin-bottom: 8px;
+        }
+
+        /* Section Fonctionnement */
+        .how-it-works {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .steps-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: var(--gradient);
+            z-index: 0;
+        }
+
+        .step-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .step-item.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .step-item:nth-child(1) { animation-delay: 0.2s; }
+        .step-item:nth-child(2) { animation-delay: 0.4s; }
+        .step-item:nth-child(3) { animation-delay: 0.6s; }
+
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 800;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .step-item:hover .step-number {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .step-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .step-item p {
+            color: var(--gray);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Section Sécurité */
+        .security-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .security-item {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .security-item.animate {
+            animation: scaleIn 0.6s ease forwards;
+        }
+
+        .security-item:nth-child(1) { animation-delay: 0.1s; }
+        .security-item:nth-child(2) { animation-delay: 0.2s; }
+        .security-item:nth-child(3) { animation-delay: 0.3s; }
+        .security-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .security-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-6px);
+        }
+
+        .security-item i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .security-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        /* Section Valeurs */
+        .values-section {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .values-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .values-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .values-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .value-card {
+            flex: 1;
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 15px;
+            background: var(--gray-light);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .value-card.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .value-card:nth-child(1) { animation-delay: 0.1s; }
+        .value-card:nth-child(2) { animation-delay: 0.2s; }
+        .value-card:nth-child(3) { animation-delay: 0.3s; }
+        .value-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .value-card:hover {
+            background: white;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-8px);
+        }
+
+        .value-icon {
+            width: 90px;
+            height: 90px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 38px;
+        }
+
+        .value-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .value-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .value-card .btn {
+            margin-top: 15px;
+        }
+
+        /* Section Équipe */
+        .team {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+
+        .team-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            flex: 1;
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .team-member.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .team-member:nth-child(1) { animation-delay: 0.1s; }
+        .team-member:nth-child(2) { animation-delay: 0.2s; }
+        .team-member:nth-child(3) { animation-delay: 0.3s; }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 4px solid var(--primary-light);
+        }
+
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .member-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .member-bio {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--gray-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Section CTA */
+        .about-cta {
+            padding: 80px 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn-light {
+            background: white;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+
+        .btn-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Section Titre */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .security-section .section-title h2,
+        .security-section .section-title p {
+            color: white;
+        }
+
+        .security-section .section-title::after {
+            background: white;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+            color: #b0b3b8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #b0b3b8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b0b3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .about-hero h1 {
+                font-size: 3rem;
+            }
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .story-content,
+            .values-grid,
+            .team-grid {
+                flex-direction: column;
+            }
+            
+            .values-grid {
+                gap: 25px;
+            }
+            
+            .value-card {
+                padding: 30px 20px;
+            }
+            
+            .steps-grid {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .steps-grid::before {
+                display: none;
+            }
+            
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .team-member {
+                padding: 30px 25px;
+            }
+            
+            .member-avatar {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .about-hero {
+                padding: 100px 0 60px;
+            }
+            
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .story-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+            
+            .cta-content h2 {
+                font-size: 2.3rem;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .btn-light {
+                margin-right: 0;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .value-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+                margin-bottom: 20px;
+            }
+            
+            .value-card h3 {
+                font-size: 1.4rem;
+            }
+
+            .team-member {
+                padding: 25px 20px;
+            }
+            
+            .member-avatar {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .member-info h3 {
+                font-size: 1.3rem;
+            }
+            
+            .member-bio {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .about-hero {
+                padding: 80px 0 50px;
+            }
+            
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .value-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+            
+            .value-card h3 {
+                font-size: 1.3rem;
+            }
+            
+            .value-card p {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <!-- Header -->
+    {% include "site/link/navbar.html.twig" %}
+
+    <!-- Menu Mobile -->
+    {% include "site/link/navbarmobil.html.twig" %}
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1>Découvrir SAFAR LOC</h1>
+                <p>La mobilité simple, humaine et connectée</p>
+                <a href="#story" class="btn btn-light">
+                    <i class="fas fa-play-circle"></i> Découvrir Notre Histoire
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Notre Histoire -->
+    <section class="our-story" id="story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Une plateforme née à La Réunion, pensée pour tous</h2>
+                    <p>SAFARLOC est bien plus qu'un simple site de location de voitures. C'est une plateforme innovante qui connecte les particuliers, les agences locales et les voyageurs autour d'un objectif commun : rendre la location automobile plus simple, plus transparente et plus accessible à tous.</p>
+                    
+                    <p>Créée à La Réunion par SAFAR ENGINEERING, SAFAR LOC est née d'un constat : trop souvent, la location de voiture est compliquée, coûteuse ou peu flexible. Nous avons voulu changer les règles du jeu, en proposant une expérience fluide, sécurisée et adaptée aux besoins de chacun.</p>
+
+                    <div class="story-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">12+</div>
+                            <div class="stat-text">Agences</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5,000+</div>
+                            <div class="stat-text">Clients satisfaits</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-text">Véhicules disponibles</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1565689221356-006dca6d7853?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Histoire SAFAR LOC">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Mission et Vision -->
+    <section class="mission-vision">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Mission & Vision</h2>
+                <p>Faciliter la mobilité et créer des opportunités pour tous</p>
+            </div>
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Notre Mission</h3>
+                    <p>Faciliter la mobilité et créer des opportunités. Avec SAFAR LOC, chaque utilisateur devient acteur :</p>
+                    <ul>
+                        <li>Les locataires trouvent facilement un véhicule fiable et adapté à leur budget</li>
+                        <li>Les particuliers peuvent rentabiliser leur voiture en la mettant à disposition</li>
+                        <li>Les agences locales gagnent en visibilité et simplifient la gestion de leurs réservations</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic;">Notre mission : offrir à tous une solution de mobilité flexible, humaine et équitable.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Notre Vision</h3>
+                    <p>"Faire de La Réunion un modèle de mobilité connectée et responsable, avant de l'étendre au monde entier."</p>
+                    <p style="margin-top: 15px;">Nous croyons qu'il est possible d'allier technologie, proximité et confiance. SAFAR LOC se positionne comme un pont entre le digital et l'humain, entre la simplicité des plateformes modernes et la chaleur du service local.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Sécurité -->
+    <section class="security-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Un service fiable et sécurisé</h2>
+                <p>La confiance est au cœur de tout ce que nous faisons</p>
+            </div>
+            <div class="security-grid">
+                <div class="security-item">
+                    <i class="fas fa-id-card"></i>
+                    <h4>Vérification des profils et documents</h4>
+                </div>
+                <div class="security-item">
+                    <i class="fas fa-credit-card"></i>
+                    <h4>Paiement en ligne 100% sécurisé</h4>
+                </div>
+                <div class="security-item">
+                    <i class="fas fa-file-signature"></i>
+                    <h4>Contrats de location automatiques</h4>
+                </div>
+                <div class="security-item">
+                    <i class="fas fa-headset"></i>
+                    <h4>Support client disponible 7j/7</h4>
+                </div>
+            </div>
+            <p style="margin-top: 40px; font-size: 1.1rem; font-weight: 600;">
+                Chez SAFAR LOC, votre tranquillité est notre priorité.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section Valeurs -->
+    <section class="values-section">
+        <div class="container">
+            <div class="values-container">
+                <div class="values-header">
+                    <div class="section-title">
+                        <h2>Nos 4 valeurs – L'esprit SAFAR LOC</h2>
+                    </div>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Confiance</h3>
+                        <p>Louez ou proposez votre voiture en toute sécurité. Chaque profil, chaque véhicule, chaque paiement est vérifié. Faites confiance à une plateforme qui protège vos trajets.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-mouse-pointer"></i>
+                        </div>
+                        <h3>Simplicité</h3>
+                        <p>Plus de paperasse, plus de stress. Avec SAFAR LOC, tout se fait en quelques clics : réserver, publier, gérer. Une expérience fluide, rapide et accessible à tous.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>Proximité</h3>
+                        <p>Un service local, humain et à l'écoute. Né à La Réunion, SAFAR LOC place la relation client au cœur de tout. Vous n'êtes pas un numéro, vous êtes notre priorité.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Innovation</h3>
+                        <p>Une plateforme moderne pour une mobilité nouvelle. Technologie, durabilité et partage se rencontrent pour repenser la location auto. Avec SAFAR LOC, vous faites partie du changement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Équipe -->
+    <section class="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Rencontrez Notre Équipe</h2>
+                <p>Les passionnés qui travaillent chaque jour pour rendre votre expérience exceptionnelle</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Thomas Martin">
+                    </div>
+                    <div class="member-info">
+                        <h3>Thomas Martin</h3>
+                        <div class="member-role">Fondateur & PDG</div>
+                        <p class="member-bio">Visionnaire passionné d'automobile, Thomas a fondé SAFAR LOC avec la conviction qu'une location de voiture pouvait être une expérience premium accessible à tous.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Sophie Dubois">
+                    </div>
+                    <div class="member-info">
+                        <h3>Sophie Dubois</h3>
+                        <div class="member-role">Directrice des Opérations</div>
+                        <p class="member-bio">Avec 15 ans d'expérience dans l'industrie automobile, Sophie supervise l'ensemble de nos opérations et garantit l'excellence de notre service.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Marc Leroy">
+                    </div>
+                    <div class="member-info">
+                        <h3>Marc Leroy</h3>
+                        <div class="member-role">Directeur Commercial</div>
+                        <p class="member-bio">Expert en relations clients, Marc développe nos partenariats stratégiques et veille à ce que chaque client bénéficie de l'offre la plus adaptée.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section CTA -->
+    <section class="about-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Rejoignez la communauté SAFAR LOC</h2>
+                <p>Que vous soyez voyageur, résident, particulier ou professionnel, SAFAR LOC vous ouvre les routes de La Réunion et bientôt du monde entier</p>
+                <a href="{{ path('app_register') }}" class="btn btn-light">
+                    <i class="fas fa-user-plus"></i> Inscrivez-vous gratuitement
+                </a>
+                <a href="{{ path('app_vehicule_location') }}" class="btn btn-outline-light">
+                    <i class="fas fa-car"></i> Découvrir nos véhicules
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    {% include "site/link/footer.html.twig" %}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation au scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+
+            // Observer les éléments à animer
+            const animatedElements = document.querySelectorAll(
+                '.stat-item, .story-image, .mission-card, .step-item, ' +
+                '.security-item, .value-card, .team-member'
+            );
+            
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // Animation du header au scroll
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (header && window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else if (header) {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Menu mobile
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    mobileMenu.style.display = 'flex';
+                    setTimeout(() => mobileMenu.classList.add('active'), 10);
+                });
+            }
+
+            if (closeMenu) {
+                closeMenu.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    setTimeout(() => mobileMenu.style.display = 'none', 300);
+                });
+            }
+
+            if (mobileNavLinks) {
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.remove('active');
+                        setTimeout(() => mobileMenu.style.display = 'none', 300);
+                    });
+                });
+            }
+        });
+    </script>
+    <script>
+        // Gestion du menu déroulant du profil utilisateur mobile
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileUserProfile = document.getElementById('mobileUserProfile');
+            const mobileUserDropdown = document.getElementById('mobileUserDropdown');
+            
+            if (mobileUserProfile && mobileUserDropdown) {
+                // Toggle du menu déroulant au clic sur le profil
+                mobileUserProfile.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    mobileUserProfile.classList.toggle('active');
+                    mobileUserDropdown.classList.toggle('active');
+                });
+
+                // Fermer le menu déroulant en cliquant ailleurs
+                document.addEventListener('click', function(e) {
+                    if (!mobileUserProfile.contains(e.target) && !mobileUserDropdown.contains(e.target)) {
+                        mobileUserProfile.classList.remove('active');
+                        mobileUserDropdown.classList.remove('active');
+                    }
+                });
+
+                // Empêcher la fermeture quand on clique dans le menu déroulant
+                mobileUserDropdown.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            }
+
+            // Gestion du menu mobile principal
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            // Menu principal mobile
+            if (hamburger && mobileMenu) {
+                hamburger.addEventListener('click', function() {
+                    mobileMenu.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                    setTimeout(() => {
+                        mobileMenu.classList.add('active');
+                    }, 10);
+                });
+            }
+
+            if (closeMenu && mobileMenu) {
+                closeMenu.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    setTimeout(() => {
+                        mobileMenu.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                        // Fermer aussi le menu déroulant du profil
+                        if (mobileUserProfile && mobileUserDropdown) {
+                            mobileUserProfile.classList.remove('active');
+                            mobileUserDropdown.classList.remove('active');
+                        }
+                    }, 300);
+                });
+            }
+
+            if (mobileNavLinks) {
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.remove('active');
+                        setTimeout(() => {
+                            mobileMenu.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                        }, 300);
+                    });
+                });
+            }
+
+            // Fermer le menu avec la touche Échap
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) {
+                    closeMenu.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

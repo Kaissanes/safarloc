@@ -1,0 +1,246 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle réservation{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_reservation_index') }}">Réservations</a></li>
+            <li class="breadcrumb-item active">Nouvelle</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="alert alert-primary border-0 shadow-sm mb-4">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-calendar-plus fa-3x me-3"></i>
+                    <div>
+                        <h4 class="alert-heading mb-1">Nouvelle réservation</h4>
+                        <p class="mb-0">Créer une nouvelle réservation de véhicule</p>
+                    </div>
+                </div>
+            </div>
+
+            {{ form_start(form) }}
+
+            {# Section 1 : Informations générales #}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Informations générales</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.numero_reservation) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.date_reservation) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            {{ form_row(form.statut) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 2 : Véhicule et Client #}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-users me-2"></i>Véhicule et Client</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.vehicule) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.user) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            {{ form_row(form.agence) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 3 : Période de location #}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Période de location</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.date_debut) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.heure_debut) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.date_fin) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.heure_fin) }}
+                        </div>
+                    </div>
+                    <div id="durationDisplay" class="alert alert-info d-none">
+                        <i class="fas fa-clock me-2"></i>
+                        <strong>Durée de location :</strong> <span id="durationText"></span>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 4 : Lieux #}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Lieux</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.lieu_depart) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.lieu_retour) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 5 : Tarification #}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-euro-sign me-2"></i>Tarification</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.prix_location) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.prix_assurance) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.prix_options) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.prix_total) }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.caution_versee) }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form_row(form.kilometrage_prevu) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Section 6 : Options #}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Options additionnelles</h5>
+                </div>
+                <div class="card-body p-4">
+                    {{ form_row(form.rESERVATIONOPTIONs) }}
+                </div>
+            </div>
+
+            {# Section 7 : Commentaires #}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fas fa-comment-alt me-2"></i>Commentaires</h5>
+                </div>
+                <div class="card-body p-4">
+                    {{ form_row(form.commentaire) }}
+                </div>
+            </div>
+
+            {# Boutons #}
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ path('app_reservation_index') }}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-save me-2"></i>Enregistrer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Calcul automatique du prix total
+            const prixLocation = document.querySelector('input[name*="prix_location"]');
+            const prixAssurance = document.querySelector('input[name*="prix_assurance"]');
+            const prixOptions = document.querySelector('input[name*="prix_options"]');
+            const prixTotal = document.querySelector('input[name*="prix_total"]');
+
+            function calculerTotal() {
+                const location = parseFloat(prixLocation.value) || 0;
+                const assurance = parseFloat(prixAssurance.value) || 0;
+                const options = parseFloat(prixOptions.value) || 0;
+                prixTotal.value = (location + assurance + options).toFixed(2);
+            }
+
+            if (prixLocation) prixLocation.addEventListener('input', calculerTotal);
+            if (prixAssurance) prixAssurance.addEventListener('input', calculerTotal);
+            if (prixOptions) prixOptions.addEventListener('input', calculerTotal);
+
+            // Calcul de la durée
+            const dateDebut = document.querySelector('input[name*="date_debut"]');
+            const dateFin = document.querySelector('input[name*="date_fin"]');
+            const durationDisplay = document.getElementById('durationDisplay');
+            const durationText = document.getElementById('durationText');
+
+            function calculerDuree() {
+                if (dateDebut.value && dateFin.value) {
+                    const debut = new Date(dateDebut.value);
+                    const fin = new Date(dateFin.value);
+                    const diffTime = Math.abs(fin - debut);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    
+                    if (diffDays > 0) {
+                        durationText.textContent = diffDays + ' jour(s)';
+                        durationDisplay.classList.remove('d-none');
+                    }
+                }
+            }
+
+            if (dateDebut) dateDebut.addEventListener('change', calculerDuree);
+            if (dateFin) dateFin.addEventListener('change', calculerDuree);
+
+            // Génération auto numéro
+            const numeroInput = document.querySelector('input[name*="numero_reservation"]');
+            if (numeroInput && !numeroInput.value) {
+                const now = new Date();
+                numeroInput.value = 'RES-' + now.getFullYear() + 
+                    String(now.getMonth() + 1).padStart(2, '0') + 
+                    String(now.getDate()).padStart(2, '0') + '-' +
+                    Math.floor(Math.random() * 10000);
+            }
+        });
+    </script>
+{% endblock %}

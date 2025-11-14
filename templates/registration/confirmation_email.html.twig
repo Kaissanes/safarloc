@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Activation de votre compte SAFARLOC</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #1a56db; color: white; padding: 20px; text-align: center; border-radius: 10px 10px 0 0; }
+        .content { background: #f8fafc; padding: 30px; border-radius: 0 0 10px 10px; }
+        .button { background: #1a56db; color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; display: inline-block; }
+        .footer { text-align: center; margin-top: 20px; font-size: 12px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SAFARLOC</h1>
+            <h2>Activez votre compte</h2>
+        </div>
+        <div class="content">
+            <p>Bonjour {{ prenom }} {{ nom }},</p>
+            
+            <p>Merci de vous être inscrit sur SAFARLOC !</p>
+            
+            <p>Pour activer votre compte et commencer à utiliser nos services, veuillez cliquer sur le bouton ci-dessous :</p>
+            
+            <p style="text-align: center;">
+                <a href="{{ signedUrl }}" class="button">Activer mon compte</a>
+            </p>
+            
+            <p>Ce lien expirera dans {{ expiresAtMessageKey|trans(expiresAtMessageData, 'VerifyEmailBundle') }}.</p>
+            
+            <p>Si le bouton ne fonctionne pas, vous pouvez copier-coller le lien suivant dans votre navigateur :</p>
+            <p style="word-break: break-all; font-size: 12px; background: #eee; padding: 10px; border-radius: 4px;">
+                {{ signedUrl }}
+            </p>
+            
+            <p>Si vous n'êtes pas à l'origine de cette inscription, vous pouvez ignorer cet email.</p>
+            
+            <p>Cordialement,<br>L'équipe SAFARLOC</p>
+        </div>
+        <div class="footer">
+            <p>SAFARLOC &copy; {{ 'now'|date('Y') }} - Tous droits réservés</p>
+        </div>
+    </div>
+</body>
+</html>
