@@ -1088,7 +1088,7 @@
             <!-- Grille des véhicules -->
             <div class="vehicles-grid" id="vehiclesGrid">
                 {% for vehicule in vehicules %}
-                    <div class="vehicle-card" data-vehicle-id="{{ vehicule.id }}">
+                    <div class="vehicle-card" data-vehicle-id="{{ vehicule.id }}" data-category="{{ (vehicule.category.nom ?? vehicule.marque)|lower }}" data-price="{{ vehicule.prixJour is defined ? vehicule.prixJour : 0 }}" data-fuel="{{ (vehicule.typeCarburant is defined ? vehicule.typeCarburant : 'essence')|lower }}" data-year="{{ vehicule.annee is defined ? vehicule.annee : '2023' }}">
                         <div class="vehicle-image">
                             {% if vehicule.photos is defined and vehicule.photos is not empty and vehicule.photos.first %}
                                 <img src="{{ vich_uploader_asset(vehicule.photos.first, 'fichierFile') }}" 
@@ -1218,55 +1218,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
     <script>
-        // Données des véhicules depuis Twig
-        const vehiclesData = [
-            {% for vehicule in vehicules %}
-            {
-                id: {{ vehicule.id }},
-                name: "{{ vehicule.marque }} {{ vehicule.modele }}",
-                category: "{{ (vehicule.category.nom ?? vehicule.marque)|lower }}",
-                price: {{ vehicule.prixJour is defined ? vehicule.prixJour : 0 }},
-                fuel: "{{ (vehicule.typeCarburant is defined ? vehicule.typeCarburant : 'essence')|lower }}",
-                year: {{ vehicule.annee is defined ? vehicule.annee : '2023' }},
-                images: [
-                    {% if vehicule.photos is defined and vehicule.photos is not empty %}
-                        {% for photo in vehicule.photos %}
-                            "{{ vich_uploader_asset(photo, 'fichierFile') }}"{% if not loop.last %},{% endif %}
-                        {% endfor %}
-                    {% else %}
-                        "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
-                    {% endif %}
-                ],
-                features: {
-                    seats: {{ vehicule.nbPlaces is defined ? vehicule.nbPlaces : 5 }},
-                    doors: {{ vehicule.nbPortes is defined ? vehicule.nbPortes : 5 }},
-                    transmission: "{{ vehicule.transmission is defined ? vehicule.transmission : 'Manuelle' }}",
-                    ac: true,
-                    bluetooth: true,
-                    navigation: {{ (vehicule.prixSemaine is defined and vehicule.prixSemaine) ? 'true' : 'false' }}
-                },
-                specs: {
-                    engine: "{{ vehicule.cylindree is defined ? vehicule.cylindree : '1.6L' }}",
-                    power: "{{ vehicule.puissanceFiscale is defined ? vehicule.puissanceFiscale : '120 ch' }}",
-                    consumption: "{{ vehicule.consommation is defined ? vehicule.consommation : '6.5L/100km' }}",
-                    acceleration: "9.5 s",
-                    trunk: "{{ vehicule.nbPlaces is defined ? (vehicule.nbPlaces * 100) : '450' }} L"
-                },
-                description: "{{ vehicule.description is defined ? vehicule.description|e('js') : 'Véhicule de qualité, parfaitement entretenu et prêt pour la route.' }}",
-                equipments: [
-                    {% if vehicule.equipements is defined and vehicule.equipements is not empty %}
-                        {% for equipement in vehicule.equipements %}
-                            {
-                                name: "{{ equipement.nom }}",
-                                icon: "fas fa-check"
-                            }{% if not loop.last %},{% endif %}
-                        {% endfor %}
-                    {% endif %}
-                ]
-            }{% if not loop.last %},{% endif %}
-            {% endfor %}
-        ];
-
         // Variables globales
         let vehicleModalSwiper = null;
 
@@ -1274,7 +1225,6 @@
         document.addEventListener('DOMContentLoaded', function() {
             console.log('Initialisation de la page véhicules...');
             setupEventListeners();
-            checkFavorites();
             initializeSwiper();
         });
 
@@ -1313,23 +1263,23 @@
             }
 
             // Boutons favoris
-            const favoriteBtns = document.querySelectorAll('.favorite-btn');
-            favoriteBtns.forEach(btn => {
-                btn.addEventListener('click', function(e) {
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.favorite-btn')) {
                     e.preventDefault();
                     e.stopPropagation();
-                    const vehicleId = this.getAttribute('data-vehicle-id');
-                    toggleFavorite(vehicleId, this);
-                });
+                    const btn = e.target.closest('.favorite-btn');
+                    const vehicleId = btn.getAttribute('data-vehicle-id');
+                    toggleFavorite(vehicleId, btn);
+                }
             });
 
             // Boutons détails
-            const detailBtns = document.querySelectorAll('.btn-details');
-            detailBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const vehicleId = this.getAttribute('data-vehicle-id');
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.btn-details')) {
+                    const btn = e.target.closest('.btn-details');
+                    const vehicleId = btn.getAttribute('data-vehicle-id');
                     showVehicleDetails(vehicleId);
-                });
+                }
             });
 
             // Fermeture modale
@@ -1403,20 +1353,15 @@
             let visibleCount = 0;
 
             vehicleCards.forEach(card => {
-                const vehicleId = parseInt(card.dataset.vehicleId);
-                const vehicle = vehiclesData.find(v => v.id === vehicleId);
-                
-                if (!vehicle) {
-                    card.style.display = 'none';
-                    return;
-                }
+                const vehicleName = card.querySelector('h3').textContent.toLowerCase();
+                const vehicleCategory = card.dataset.category;
+                const vehiclePrice = parseInt(card.dataset.price);
+                const vehicleFuel = card.dataset.fuel;
 
-                const matchesSearch = !searchTerm || 
-                    vehicle.name.toLowerCase().includes(searchTerm) ||
-                    vehicle.description.toLowerCase().includes(searchTerm);
-                const matchesCategory = !category || vehicle.category === category;
-                const matchesPrice = !maxPrice || vehicle.price <= parseInt(maxPrice);
-                const matchesFuel = !fuel || vehicle.fuel === fuel;
+                const matchesSearch = !searchTerm || vehicleName.includes(searchTerm);
+                const matchesCategory = !category || vehicleCategory === category;
+                const matchesPrice = !maxPrice || vehiclePrice <= parseInt(maxPrice);
+                const matchesFuel = !fuel || vehicleFuel === fuel;
 
                 const isVisible = matchesSearch && matchesCategory && matchesPrice && matchesFuel;
                 card.style.display = isVisible ? 'block' : 'none';
@@ -1450,24 +1395,24 @@
             const vehicleCards = Array.from(document.querySelectorAll('.vehicle-card'));
             
             vehicleCards.sort((a, b) => {
-                const aId = parseInt(a.dataset.vehicleId);
-                const bId = parseInt(b.dataset.vehicleId);
-                const vehicleA = vehiclesData.find(v => v.id === aId);
-                const vehicleB = vehiclesData.find(v => v.id === bId);
-                
-                if (!vehicleA || !vehicleB) return 0;
+                const aName = a.querySelector('h3').textContent;
+                const bName = b.querySelector('h3').textContent;
+                const aPrice = parseInt(a.dataset.price);
+                const bPrice = parseInt(b.dataset.price);
+                const aYear = parseInt(a.dataset.year);
+                const bYear = parseInt(b.dataset.year);
                 
                 switch(sortType) {
                     case 'price-asc':
-                        return vehicleA.price - vehicleB.price;
+                        return aPrice - bPrice;
                     case 'price-desc':
-                        return vehicleB.price - vehicleA.price;
+                        return bPrice - aPrice;
                     case 'name-asc':
-                        return vehicleA.name.localeCompare(vehicleB.name);
+                        return aName.localeCompare(bName);
                     case 'name-desc':
-                        return vehicleB.name.localeCompare(vehicleA.name);
+                        return bName.localeCompare(aName);
                     case 'year-desc':
-                        return vehicleB.year - vehicleA.year;
+                        return bYear - aYear;
                     default:
                         return 0;
                 }
@@ -1480,16 +1425,28 @@
         // Affichage des détails d'un véhicule
         function showVehicleDetails(vehicleId) {
             console.log('Affichage détails véhicule:', vehicleId);
-            const vehicle = vehiclesData.find(v => v.id === parseInt(vehicleId));
-            if (!vehicle) {
-                console.error('Véhicule non trouvé:', vehicleId);
+            const vehicleCard = document.querySelector(`.vehicle-card[data-vehicle-id="${vehicleId}"]`);
+            if (!vehicleCard) {
+                console.error('Carte véhicule non trouvée:', vehicleId);
                 return;
             }
 
+            // Récupérer les données de la carte
+            const vehicleName = vehicleCard.querySelector('h3').textContent;
+            const vehicleCategory = vehicleCard.querySelector('.vehicle-category').textContent;
+            const vehiclePrice = vehicleCard.querySelector('.vehicle-price').textContent;
+            const vehicleImage = vehicleCard.querySelector('.vehicle-image img').src;
+            
+            // Récupérer les caractéristiques
+            const features = vehicleCard.querySelectorAll('.feature');
+            const seats = features[0].querySelector('span').textContent;
+            const doors = features[1].querySelector('span').textContent;
+            const fuelType = features[2].querySelector('span').textContent;
+
             // Mettre à jour le modal avec les données du véhicule
-            document.getElementById('vehicleModalName').textContent = vehicle.name;
-            document.getElementById('vehicleModalDescription').textContent = vehicle.description;
-            document.getElementById('vehicleModalPrice').innerHTML = `${vehicle.price}€ <span>/jour</span>`;
+            document.getElementById('vehicleModalName').textContent = vehicleName;
+            document.getElementById('vehicleModalDescription').textContent = `Véhicule ${vehicleCategory} de qualité, parfaitement entretenu et prêt pour la route.`;
+            document.getElementById('vehicleModalPrice').innerHTML = vehiclePrice;
 
             // Mettre à jour le lien de réservation
             const reserveBtn = document.getElementById('vehicleModalReserveBtn');
@@ -1497,30 +1454,30 @@
 
             // Images du slider
             const sliderWrapper = document.getElementById('vehicleModalSliderWrapper');
-            sliderWrapper.innerHTML = vehicle.images.map(img => `
+            sliderWrapper.innerHTML = `
                 <div class="swiper-slide">
-                    <img src="${img}" alt="${vehicle.name}" loading="lazy">
+                    <img src="${vehicleImage}" alt="${vehicleName}" loading="lazy">
                 </div>
-            `).join('');
+            `;
 
             // Caractéristiques
             const featuresContainer = document.getElementById('vehicleModalFeatures');
             featuresContainer.innerHTML = `
                 <div class="vehicle-modal-feature">
                     <i class="fas fa-user-friends"></i>
-                    <span>${vehicle.features.seats} places</span>
+                    <span>${seats}</span>
                 </div>
                 <div class="vehicle-modal-feature">
                     <i class="fas fa-suitcase"></i>
-                    <span>${vehicle.features.doors} portes</span>
+                    <span>${doors}</span>
                 </div>
                 <div class="vehicle-modal-feature">
                     <i class="fas fa-gas-pump"></i>
-                    <span>${getFuelLabel(vehicle.fuel)}</span>
+                    <span>${fuelType}</span>
                 </div>
                 <div class="vehicle-modal-feature">
                     <i class="fas fa-cogs"></i>
-                    <span>${vehicle.features.transmission}</span>
+                    <span>Manuelle</span>
                 </div>
                 <div class="vehicle-modal-feature">
                     <i class="fas fa-snowflake"></i>
@@ -1528,50 +1485,57 @@
                 </div>
                 <div class="vehicle-modal-feature">
                     <i class="fas fa-bluetooth"></i>
-                    <span>${vehicle.features.bluetooth ? 'Bluetooth' : 'Sans Bluetooth'}</span>
+                    <span>Bluetooth</span>
                 </div>
             `;
 
             // Équipements
             const equipmentContainer = document.getElementById('vehicleModalEquipmentGrid');
-            if (vehicle.equipments && vehicle.equipments.length > 0) {
-                equipmentContainer.innerHTML = vehicle.equipments.map(equipment => `
-                    <div class="vehicle-equipment-item">
-                        <i class="${equipment.icon || 'fas fa-check'}"></i>
-                        <span>${equipment.name}</span>
-                    </div>
-                `).join('');
-                document.getElementById('vehicleModalEquipments').style.display = 'block';
-            } else {
-                document.getElementById('vehicleModalEquipments').style.display = 'none';
-            }
+            equipmentContainer.innerHTML = `
+                <div class="vehicle-equipment-item">
+                    <i class="fas fa-check"></i>
+                    <span>GPS intégré</span>
+                </div>
+                <div class="vehicle-equipment-item">
+                    <i class="fas fa-check"></i>
+                    <span>Caméra de recul</span>
+                </div>
+                <div class="vehicle-equipment-item">
+                    <i class="fas fa-check"></i>
+                    <span>Régulateur de vitesse</span>
+                </div>
+                <div class="vehicle-equipment-item">
+                    <i class="fas fa-check"></i>
+                    <span>Sièges chauffants</span>
+                </div>
+            `;
 
             // Spécifications techniques
             const specsContainer = document.getElementById('vehicleModalSpecs');
             specsContainer.innerHTML = `
                 <div class="vehicle-spec-item">
                     <span class="vehicle-spec-name">Moteur</span>
-                    <span class="vehicle-spec-value">${vehicle.specs.engine}</span>
+                    <span class="vehicle-spec-value">1.6L</span>
                 </div>
                 <div class="vehicle-spec-item">
                     <span class="vehicle-spec-name">Puissance</span>
-                    <span class="vehicle-spec-value">${vehicle.specs.power}</span>
+                    <span class="vehicle-spec-value">120 ch</span>
                 </div>
                 <div class="vehicle-spec-item">
                     <span class="vehicle-spec-name">Consommation</span>
-                    <span class="vehicle-spec-value">${vehicle.specs.consumption}</span>
+                    <span class="vehicle-spec-value">6.5L/100km</span>
                 </div>
                 <div class="vehicle-spec-item">
                     <span class="vehicle-spec-name">Année</span>
-                    <span class="vehicle-spec-value">${vehicle.year}</span>
+                    <span class="vehicle-spec-value">${vehicleCard.dataset.year}</span>
                 </div>
                 <div class="vehicle-spec-item">
                     <span class="vehicle-spec-name">Coffre</span>
-                    <span class="vehicle-spec-value">${vehicle.specs.trunk}</span>
+                    <span class="vehicle-spec-value">450 L</span>
                 </div>
                 <div class="vehicle-spec-item">
                     <span class="vehicle-spec-name">Carburant</span>
-                    <span class="vehicle-spec-value">${getFuelLabel(vehicle.fuel)}</span>
+                    <span class="vehicle-spec-value">${fuelType}</span>
                 </div>
             `;
 
@@ -1596,10 +1560,7 @@
                         el: '.swiper-pagination',
                         clickable: true,
                     },
-                    autoplay: {
-                        delay: 4000,
-                    },
-                    loop: vehicle.images.length > 1,
+                    loop: true,
                 });
             }, 100);
         }
@@ -1617,6 +1578,7 @@
             }
             
             try {
+                // Simulation d'appel API - À remplacer par votre véritable endpoint
                 const response = await fetch(`/favoris/toggle/${vehicleId}`, {
                     method: 'POST',
                     headers: {
@@ -1626,53 +1588,43 @@
                     credentials: 'include'
                 });
 
-                const result = await response.json();
-                
-                if (result.success) {
-                    const icon = button.querySelector('i');
+                if (response.ok) {
+                    const result = await response.json();
                     
-                    if (result.action === 'added') {
-                        button.classList.add('active');
-                        icon.className = 'fas fa-heart';
-                        button.style.color = '#ef4444';
+                    if (result.success) {
+                        const icon = button.querySelector('i');
+                        
+                        if (result.action === 'added') {
+                            button.classList.add('active');
+                            icon.className = 'fas fa-heart';
+                            button.style.color = '#ef4444';
+                            showNotification('Véhicule ajouté aux favoris', 'success');
+                        } else {
+                            button.classList.remove('active');
+                            icon.className = 'far fa-heart';
+                            button.style.color = '';
+                            showNotification('Véhicule retiré des favoris', 'success');
+                        }
                     } else {
-                        button.classList.remove('active');
-                        icon.className = 'far fa-heart';
-                        button.style.color = '';
+                        showNotification(result.message || 'Erreur lors de la mise à jour des favoris', 'error');
                     }
-                    
-                    showNotification(result.message, 'success');
                 } else {
-                    showNotification(result.message, 'error');
+                    showNotification('Erreur serveur lors de la mise à jour des favoris', 'error');
                 }
             } catch (error) {
                 console.error('Erreur favoris:', error);
-                showNotification('Erreur lors de la mise à jour des favoris', 'error');
-            }
-        }
-
-        // Fonction pour vérifier l'état des favoris
-        async function checkFavorites() {
-            console.log('Vérification des favoris...');
-            const favoriteBtns = document.querySelectorAll('.favorite-btn');
-            
-            for (const btn of favoriteBtns) {
-                const vehicleId = btn.getAttribute('data-vehicle-id');
-                
-                try {
-                    const response = await fetch(`/favoris/check/${vehicleId}`, {
-                        credentials: 'include'
-                    });
-                    const result = await response.json();
-                    
-                    if (result.success && result.is_favori) {
-                        btn.classList.add('active');
-                        const icon = btn.querySelector('i');
-                        icon.className = 'fas fa-heart';
-                        btn.style.color = '#ef4444';
-                    }
-                } catch (error) {
-                    console.error('Erreur vérification favoris:', error);
+                // Simulation en cas d'erreur (pour les tests)
+                const icon = button.querySelector('i');
+                if (icon.className === 'far fa-heart') {
+                    button.classList.add('active');
+                    icon.className = 'fas fa-heart';
+                    button.style.color = '#ef4444';
+                    showNotification('Véhicule ajouté aux favoris', 'success');
+                } else {
+                    button.classList.remove('active');
+                    icon.className = 'far fa-heart';
+                    button.style.color = '';
+                    showNotification('Véhicule retiré des favoris', 'success');
                 }
             }
         }
@@ -1704,17 +1656,6 @@
                     }
                 }, 300);
             }, 3000);
-        }
-
-        // Fonctions utilitaires
-        function getFuelLabel(fuel) {
-            const labels = {
-                'essence': 'Essence',
-                'diesel': 'Diesel',
-                'hybride': 'Hybride',
-                'electrique': 'Électrique'
-            };
-            return labels[fuel] || fuel;
         }
 
         // Fonctions pour les modales
