@@ -1706,8 +1706,20 @@ private function getNiveauCarburantActuel(array $carburantData): int
                     $reservation->setPrixTotal((string)$prixTotal);
                     $reservation->setPrixLocation((string)$prixTotal);
 
-                    $numeroReservation = 'RES-' . date('Ymd') . '-' . uniqid();
-                    $reservation->setNumeroReservation($numeroReservation);
+                    $date = date('dmy');
+
+// Génère un identifiant unique (par exemple, un numéro incrémental ou un identifiant unique basé sur uniqid)
+ static $compteur = 0;
+
+    // Incrémenter l'ID
+    $compteur++;
+
+    // Formater le numéro de réservation avec l'ID incrémenté
+    $numeroReservation = 'RES-' . $date . '-' . str_pad($compteur, 3, '0', STR_PAD_LEFT);
+
+
+// Assigne à ton objet reservation
+$reservation->setNumeroReservation($numeroReservation);
 
                     // Sauvegarder la réservation en attente de paiement
                     $reservation->setStatut('en_attente_paiement');

@@ -1,5 +1,5 @@
 <style>
-/* Styles pour le menu mobile clair et professionnel */
+
 .mobile-menu-overlay {
     display: none;
     position: fixed;
@@ -37,7 +37,7 @@
     right: 0;
 }
 
-/* Header du menu mobile */
+
 .mobile-menu-header {
     padding: 20px;
     background: white;
@@ -52,13 +52,13 @@
     align-items: center;
     gap: 12px;
     color: #1a56db;
-    font-size: 20px;
+    font-size: 25px;
     font-weight: 700;
     text-decoration: none;
 }
 
 .mobile-menu-logo img {
-    width: 40px;
+    width: 70px;
     height: auto;
 }
 
@@ -82,7 +82,7 @@
     transform: rotate(90deg);
 }
 
-/* Section utilisateur */
+
 .mobile-user-section {
     padding: 20px;
     border-bottom: 1px solid #e2e8f0;
@@ -181,7 +181,7 @@
     color: white;
 }
 
-/* Menu déroulant utilisateur */
+
 .mobile-user-dropdown {
     display: none;
     margin-top: 10px;
@@ -254,7 +254,7 @@
     color: white;
 }
 
-/* Navigation principale */
+
 .mobile-nav-section {
     padding: 20px 0;
     flex: 1;
@@ -377,12 +377,12 @@
     box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
 }
 
-/* Indicateur de page active */
+
 .mobile-nav-link.active {
     background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
 }
 
-/* Animation d'entrée */
+
 @keyframes slideInRight {
     from {
         opacity: 0;
@@ -406,7 +406,7 @@
 .mobile-nav-link:nth-child(4) { animation-delay: 0.25s; }
 .mobile-nav-link:nth-child(5) { animation-delay: 0.3s; }
 
-/* Scrollbar personnalisée */
+
 .mobile-menu-sidebar::-webkit-scrollbar {
     width: 4px;
 }
@@ -424,7 +424,7 @@
     background: #94a3b8;
 }
 
-/* Responsive */
+
 @media (max-width: 480px) {
     .mobile-menu-sidebar {
         width: 280px;
@@ -445,7 +445,7 @@
     }
 }
 
-/* Styles pour le hamburger */
+
 .hamburger {
     display: none;
     background: none;
@@ -477,8 +477,8 @@
 <div class="mobile-menu-sidebar" id="mobileMenuSidebar">
     <!-- Header -->
     <div class="mobile-menu-header">
-        <a href="{{ path('app_site') }}" class="mobile-menu-logo">
-            <img src="{{ asset('images/photos/logo.png') }}" alt="SafarLoc" loading="lazy">
+        <a href="{{ path('app_site') }}" class="mobile-menu-logo" >
+            <img src="{{ asset('images/photos/logo.png') }}" alt="SafarLoc" loading="lazy" style="height: 90px;" >
             <span>Safar<span style="color: #1e293b;">loc</span></span>
         </a>
         <button class="mobile-close-btn" id="mobileCloseBtn">
@@ -588,7 +588,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const mobileUserProfile = document.getElementById('mobileUserProfile');
     const mobileUserDropdown = document.getElementById('mobileUserDropdown');
 
-    // Ouvrir le menu
+   
     if (hamburger) {
         hamburger.addEventListener('click', function() {
             mobileMenuOverlay.style.display = 'block';
@@ -603,7 +603,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Fermer le menu
+  
     function closeMobileMenu() {
         mobileMenuOverlay.classList.remove('active');
         mobileMenuSidebar.classList.remove('active');
@@ -613,7 +613,7 @@ document.addEventListener('DOMContentLoaded', function() {
             mobileMenuSidebar.style.display = 'none';
             document.body.style.overflow = 'auto';
             
-            // Fermer le menu déroulant utilisateur
+            
             if (mobileUserProfile && mobileUserDropdown) {
                 mobileUserProfile.classList.remove('active');
                 mobileUserDropdown.classList.remove('active');
@@ -629,7 +629,7 @@ document.addEventListener('DOMContentLoaded', function() {
         mobileMenuOverlay.addEventListener('click', closeMobileMenu);
     }
 
-    // Menu déroulant utilisateur
+   
     if (mobileUserProfile && mobileUserDropdown) {
         mobileUserProfile.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -637,20 +637,20 @@ document.addEventListener('DOMContentLoaded', function() {
             mobileUserDropdown.classList.toggle('active');
         });
 
-        // Empêcher la fermeture quand on clique dans le menu déroulant
+      
         mobileUserDropdown.addEventListener('click', function(e) {
             e.stopPropagation();
         });
     }
 
-    // Fermer avec la touche Échap
+
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape' && mobileMenuSidebar.classList.contains('active')) {
             closeMobileMenu();
         }
     });
 
-    // Animation des liens au chargement
+
     const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
     mobileNavLinks.forEach(link => {
         link.style.animation = 'slideInRight 0.3s ease forwards';

@@ -1225,6 +1225,21 @@
                         </div>
                     </div>
                 </div>
+                 <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Marc Leroy">
+                    </div>
+                    <div class="member-info">
+                        <h3>Marc Leroy</h3>
+                        <div class="member-role">Directeur Commercial</div>
+                        <p class="member-bio">Expert en relations clients, Marc développe nos partenariats stratégiques et veille à ce que chaque client bénéficie de l'offre la plus adaptée.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1394,6 +1409,212 @@
             });
         });
     </script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const userProfile = document.getElementById('userProfile');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    
+    if (userProfile && dropdownMenu) {
+        userProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('active');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!userProfile.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && dropdownMenu.classList.contains('active')) {
+                dropdownMenu.classList.remove('active');
+            }
+        });
+    }
+
+    // Header au scroll
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('header');
+        if (header && window.scrollY > 50) {
+            header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            header.style.background = 'rgba(255, 255, 255, 0.95)';
+        } else if (header) {
+            header.style.boxShadow = 'var(--shadow)';
+            header.style.background = 'var(--light)';
+        }
+    });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const hamburger = document.querySelector('.hamburger');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileMenuSidebar = document.getElementById('mobileMenuSidebar');
+    const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+    const mobileUserProfile = document.getElementById('mobileUserProfile');
+    const mobileUserDropdown = document.getElementById('mobileUserDropdown');
+
+    // Ouvrir le menu
+    if (hamburger) {
+        hamburger.addEventListener('click', function() {
+            mobileMenuOverlay.style.display = 'block';
+            mobileMenuSidebar.style.display = 'flex';
+            
+            setTimeout(() => {
+                mobileMenuOverlay.classList.add('active');
+                mobileMenuSidebar.classList.add('active');
+            }, 10);
+            
+            document.body.style.overflow = 'hidden';
+        });
+    }
+
+    // Fermer le menu
+    function closeMobileMenu() {
+        mobileMenuOverlay.classList.remove('active');
+        mobileMenuSidebar.classList.remove('active');
+        
+        setTimeout(() => {
+            mobileMenuOverlay.style.display = 'none';
+            mobileMenuSidebar.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Fermer le menu déroulant utilisateur
+            if (mobileUserProfile && mobileUserDropdown) {
+                mobileUserProfile.classList.remove('active');
+                mobileUserDropdown.classList.remove('active');
+            }
+        }, 300);
+    }
+
+    if (mobileCloseBtn) {
+        mobileCloseBtn.addEventListener('click', closeMobileMenu);
+    }
+
+    if (mobileMenuOverlay) {
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+    }
+
+    // Menu déroulant utilisateur
+    if (mobileUserProfile && mobileUserDropdown) {
+        mobileUserProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            mobileUserProfile.classList.toggle('active');
+            mobileUserDropdown.classList.toggle('active');
+        });
+
+        // Empêcher la fermeture quand on clique dans le menu déroulant
+        mobileUserDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    // Fermer avec la touche Échap
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileMenuSidebar.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+
+    // Animation des liens au chargement
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+    mobileNavLinks.forEach(link => {
+        link.style.animation = 'slideInRight 0.3s ease forwards';
+    });
+});
+</script>
+
+<!-- UN SEUL SCRIPT JAVASCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initialisation du header SAFARLOC');
+    
+    // ========== MENU UTILISATEUR DROPDOWN ==========
+    const userProfile = document.getElementById('userProfile');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+   
+    if (userProfile && dropdownMenu) {
+        console.log('✅ Éléments du menu utilisateur trouvés');
+        
+        // Toggle dropdown au clic sur le profil
+        userProfile.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const isActive = dropdownMenu.classList.contains('active');
+            
+            if (isActive) {
+                dropdownMenu.classList.remove('active');
+                console.log('❌ Menu fermé');
+            } else {
+                dropdownMenu.classList.add('active');
+                console.log('✅ Menu ouvert');
+            }
+        });
+        
+        // Fermer dropdown en cliquant ailleurs dans le document
+        document.addEventListener('click', function(e) {
+            // Vérifier si le clic est en dehors du menu utilisateur
+            if (!userProfile.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                if (dropdownMenu.classList.contains('active')) {
+                    dropdownMenu.classList.remove('active');
+                    console.log('❌ Menu fermé (clic extérieur)');
+                }
+            }
+        });
+        
+        // Fermer dropdown avec la touche Échap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && dropdownMenu.classList.contains('active')) {
+                dropdownMenu.classList.remove('active');
+                console.log('❌ Menu fermé (touche Échap)');
+            }
+        });
+        
+        // Empêcher la propagation des clics à l'intérieur du dropdown
+        dropdownMenu.addEventListener('click', function(e) {
+            // On laisse les liens se comporter normalement
+            // mais on arrête la propagation pour ne pas déclencher la fermeture
+            e.stopPropagation();
+        });
+        
+    } else {
+        console.error('❌ Éléments du menu utilisateur non trouvés:', {
+            userProfile: userProfile ? 'Trouvé' : 'Non trouvé',
+            dropdownMenu: dropdownMenu ? 'Trouvé' : 'Non trouvé'
+        });
+    }
+    
+    // ========== HEADER AU SCROLL ==========
+    const header = document.getElementById('header');
+    if (header) {
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', function() {
+            const currentScroll = window.scrollY;
+            
+            if (currentScroll > 50) {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.boxShadow = 'var(--shadow)';
+                header.style.background = 'var(--light)';
+                header.style.backdropFilter = 'none';
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        console.log('✅ Effet de scroll du header activé');
+    }
+    
+    console.log('🎉 Header SAFARLOC initialisé avec succès');
+});
+</script>
 </body>
 </html>
 {% endblock %}

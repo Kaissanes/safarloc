@@ -1,335 +1,1119 @@
-<style scoped>
-    
-    /* Styles pour le menu utilisateur */
-.user-menu {
+<style>
+/* ===== VARIABLES CSS ===== */
+:root {
+    --sfl-primary: #1a56db;
+    --sfl-primary-light: #3b82f6;
+    --sfl-dark: #1e293b;
+    --sfl-light: #f8fafc;
+    --sfl-gray: #64748b;
+    --sfl-gray-light: #f1f5f9;
+    --sfl-white: #ffffff;
+    --sfl-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --sfl-transition: all 0.3s ease;
+    --sfl-gradient: linear-gradient(135deg, #1a56db 0%, #3b82f6 100%);
+}
+
+/* ===== RESET ET BASE ===== */
+.sfl-main-header * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== MARGIN POUR CONTENU PRINCIPAL ===== */
+/* Ajoutez cette classe à votre contenu principal */
+.main-content-with-fixed-header {
+    margin-top: 90px; /* Ajustez selon la hauteur de votre header */
+}
+
+/* ===== HEADER STYLES ===== */
+.sfl-main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--sfl-light);
+    box-shadow: var(--sfl-shadow);
+    transition: var(--sfl-transition);
+}
+
+.sfl-main-header.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sfl-main-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    min-height: 80px; /* Augmenté pour accommoder le logo plus grand */
+}
+
+.sfl-main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* ===== LOGO ===== */
+.sfl-brand-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 28px; /* Augmenté depuis 24px */
+    color: var(--sfl-dark);
+    transition: var(--sfl-transition);
+    z-index: 1002;
+}
+
+.sfl-brand-logo:hover {
+    transform: translateY(-1px);
+}
+
+.sfl-brand-logo img {
+    margin-right: 10px;
+    height: 75px; /* Augmenté depuis 65px */
+    width: auto;
+    transition: var(--sfl-transition);
+}
+
+.sfl-brand-logo span {
+    color: var(--sfl-primary);
+}
+
+/* ===== NAVIGATION DESKTOP ===== */
+.sfl-main-nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 4px;
+}
+
+.sfl-nav-item {
     position: relative;
+}
+
+.sfl-nav-link {
     display: flex;
     align-items: center;
-}
-
-.user-profile {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    padding: 8px 16px;
-    border-radius: 25px;
-    transition: all 0.3s ease;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.user-profile:hover {
-    background: rgba(255, 255, 255, 0.15);
-    transform: translateY(-2px);
-}
-
-.user-avatar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.avatar-img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--primary);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.default-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--gradient);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: 700;
+    gap: 8px;
+    padding: 10px 16px;
+    text-decoration: none;
+    color: var(--sfl-dark);
+    border-radius: 8px;
+    font-weight: 600;
     font-size: 14px;
-    border: 2px solid var(--primary);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: var(--sfl-transition);
+    position: relative;
 }
 
-.user-info {
+.sfl-nav-link:hover {
+    background: var(--sfl-gray-light);
+    color: var(--sfl-primary);
+    transform: translateY(-1px);
+}
+
+.sfl-nav-link.active {
+    color: var(--sfl-primary);
+}
+
+.sfl-nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    background: var(--sfl-primary);
+    border-radius: 2px;
+}
+
+.sfl-nav-icon {
+    font-size: 16px;
+    width: 18px;
+    text-align: center;
+}
+
+.sfl-nav-text {
+    white-space: nowrap;
+}
+
+/* ===== SECTION UTILISATEUR ===== */
+.sfl-user-nav-section {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.user-name {
+/* Affichage du nom utilisateur */
+.sfl-user-welcome {
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: rgba(26, 86, 219, 0.1);
+    border-radius: 20px;
     font-weight: 600;
-    color: var(--dark);
     font-size: 14px;
+    color: var(--sfl-primary);
+    transition: var(--sfl-transition);
+}
+
+.sfl-user-welcome i {
+    margin-right: 8px;
+    font-size: 14px;
+}
+
+.sfl-user-welcome span {
     white-space: nowrap;
 }
 
-.dropdown-arrow {
-    font-size: 12px;
-    color: var(--gray);
-    transition: all 0.3s ease;
+/* Profil utilisateur */
+.sfl-user-section {
+    position: relative;
 }
 
-.user-profile:hover .dropdown-arrow {
-    transform: rotate(180deg);
-    color: var(--primary);
-}
-
-/* Menu déroulant - POSITIONNEMENT CORRIGÉ */
-.dropdown-menu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    width: 200px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    padding: 8px;
-    margin-top: 10px;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-10px);
-    transition: all 0.3s ease;
-    z-index: 9999;
-    border: 1px solid #e2e8f0;
-    pointer-events: none;
-}
-
-.dropdown-menu.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-
-.dropdown-menu::before {
-    content: '';
-    position: absolute;
-    top: -6px;
-    right: 15px;
-    width: 12px;
-    height: 12px;
-    background: white;
-    transform: rotate(45deg);
-    border-left: 1px solid #e2e8f0;
-    border-top: 1px solid #e2e8f0;
-}
-
-.dropdown-item {
+.sfl-profile-trigger {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 25px;
+    transition: var(--sfl-transition);
+    background: var(--sfl-white);
+    border: 1px solid #e2e8f0;
+    gap: 8px;
+    position: relative;
+    z-index: 1001;
+}
+
+.sfl-profile-trigger:hover {
+    background: var(--sfl-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+}
+
+.sfl-profile-trigger:hover .sfl-profile-name,
+.sfl-profile-trigger:hover .sfl-arrow-icon {
+    color: white;
+}
+
+.sfl-user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--sfl-primary);
+    transition: var(--sfl-transition);
+    flex-shrink: 0;
+}
+
+.sfl-default-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--sfl-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    border: 2px solid var(--sfl-primary);
+    flex-shrink: 0;
+}
+
+.sfl-profile-name {
+    font-weight: 600;
+    color: var(--sfl-dark);
+    font-size: 13px;
+    white-space: nowrap;
+    transition: var(--sfl-transition);
+}
+
+.sfl-arrow-icon {
+    font-size: 11px;
+    color: var(--sfl-gray);
+    transition: var(--sfl-transition);
+    flex-shrink: 0;
+}
+
+.sfl-profile-trigger:hover .sfl-arrow-icon {
+    transform: rotate(180deg);
+}
+
+/* ===== MENU DÉROULANT ===== */
+.sfl-profile-menu {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    width: 200px;
+    background: var(--sfl-white);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    margin: 0;
+    z-index: 1002;
+    border: 1px solid #e2e8f0;
+    
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.95);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.sfl-profile-menu.active {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.sfl-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
     text-decoration: none;
     color: #334155;
-    border-radius: 8px;
-    transition: all 0.3s ease;
+    border-radius: 6px;
+    transition: var(--sfl-transition);
     font-weight: 500;
     font-size: 14px;
 }
 
-.dropdown-item:hover {
-    background: #3b82f6;
-    color: white;
-    transform: translateX(5px);
-}
-
-.dropdown-item:hover i {
+.sfl-menu-item:hover {
+    background: var(--sfl-primary);
     color: white;
 }
 
-.dropdown-item i {
-    color: #3b82f6;
+.sfl-menu-item i {
+    color: var(--sfl-primary);
     width: 16px;
     text-align: center;
-    transition: all 0.3s ease;
+    font-size: 14px;
+    transition: var(--sfl-transition);
 }
 
-.dropdown-item.logout {
+.sfl-menu-item:hover i {
+    color: white;
+}
+
+.sfl-menu-item.logout {
+    color: #ef4444;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 4px;
+    padding-top: 10px;
+}
+
+.sfl-menu-item.logout i {
     color: #ef4444;
 }
 
-.dropdown-item.logout:hover {
+.sfl-menu-item.logout:hover {
     background: #ef4444;
     color: white;
 }
 
-.dropdown-item.logout:hover i {
+.sfl-menu-item.logout:hover i {
     color: white;
 }
 
-/* RESPONSIVE */
+/* ===== BOUTONS AUTHENTIFICATION ===== */
+.sfl-auth-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sfl-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: var(--sfl-transition);
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sfl-btn-primary {
+    background: var(--sfl-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+}
+
+.sfl-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(26, 86, 219, 0.4);
+}
+
+.sfl-btn-outline {
+    background: transparent;
+    color: var(--sfl-primary);
+    border: 1px solid var(--sfl-primary);
+}
+
+.sfl-btn-outline:hover {
+    background: var(--sfl-primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.sfl-btn-icon {
+    font-size: 14px;
+}
+
+.sfl-btn-text {
+    white-space: nowrap;
+}
+
+/* ===== BOUTON HAMBURGER ===== */
+.sfl-mobile-toggle {
+    display: none;
+    cursor: pointer;
+    font-size: 20px;
+    background: none;
+    border: none;
+    color: var(--sfl-dark);
+    padding: 8px;
+    border-radius: 6px;
+    transition: var(--sfl-transition);
+    z-index: 1002;
+}
+
+.sfl-mobile-toggle:hover {
+    background: var(--sfl-gray-light);
+    color: var(--sfl-primary);
+}
+
+/* ===== OVERLAY MOBILE ===== */
+.sfl-mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1998;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--sfl-transition);
+}
+
+.sfl-mobile-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== MENU MOBILE ===== */
+.sfl-mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 320px;
+    height: 100vh;
+    background: var(--sfl-white);
+    z-index: 1999;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.sfl-mobile-menu.active {
+    right: 0;
+}
+
+/* Header du menu mobile */
+.sfl-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid var(--sfl-gray-light);
+    background: var(--sfl-white);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.sfl-mobile-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: var(--sfl-dark);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: var(--sfl-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.sfl-mobile-close:hover {
+    background: var(--sfl-gray-light);
+    color: var(--sfl-primary);
+}
+
+/* Section utilisateur mobile */
+.sfl-mobile-user-info {
+    padding: 20px;
+    background: var(--sfl-gray-light);
+    border-bottom: 1px solid var(--sfl-gray-light);
+}
+
+.sfl-mobile-user-welcome {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--sfl-white);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sfl-mobile-user-welcome i {
+    color: var(--sfl-primary);
+    font-size: 16px;
+}
+
+.sfl-mobile-user-welcome span {
+    font-weight: 600;
+    color: var(--sfl-dark);
+    font-size: 15px;
+}
+
+/* Navigation mobile */
+.sfl-mobile-nav {
+    flex: 1;
+    padding: 0;
+}
+
+.sfl-mobile-nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.sfl-mobile-nav-item {
+    border-bottom: 1px solid var(--sfl-gray-light);
+}
+
+.sfl-mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--sfl-dark);
+    font-weight: 600;
+    font-size: 16px;
+    transition: var(--sfl-transition);
+    width: 100%;
+}
+
+.sfl-mobile-nav-link.active {
+    color: var(--sfl-primary);
+    background: rgba(26, 86, 219, 0.05);
+}
+
+.sfl-mobile-nav-link:hover {
+    color: var(--sfl-primary);
+    background: var(--sfl-gray-light);
+}
+
+.sfl-mobile-nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Section auth mobile */
+.sfl-mobile-auth {
+    padding: 20px;
+    border-top: 1px solid var(--sfl-gray-light);
+    background: var(--sfl-gray-light);
+}
+
+.sfl-mobile-auth .sfl-user-section {
+    width: 100%;
+}
+
+.sfl-mobile-auth .sfl-profile-trigger {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.sfl-mobile-auth .sfl-action-btn {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.sfl-mobile-auth .sfl-profile-menu {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    border: 1px solid #e2e8f0;
+    margin-top: 10px;
+    display: none;
+}
+
+.sfl-mobile-auth .sfl-profile-menu.active {
+    display: block;
+}
+
+/* ===== RESPONSIVE ===== */
+
+/* Écrans moyens : masquer textes navigation */
+@media (max-width: 1150px) {
+    .sfl-nav-text {
+        display: none;
+    }
+    
+    .sfl-nav-link {
+        padding: 10px;
+        gap: 0;
+    }
+    
+    .sfl-nav-icon {
+        font-size: 18px;
+    }
+    
+    .sfl-nav-link::before {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: -35px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--sfl-dark);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--sfl-transition);
+        z-index: 1200;
+    }
+    
+    .sfl-nav-link:hover::before {
+        opacity: 1;
+    }
+}
+
+/* Masquer textes boutons */
+@media (max-width: 1050px) {
+    .sfl-btn-text {
+        display: none;
+    }
+    
+    .sfl-action-btn {
+        padding: 10px;
+    }
+    
+    .sfl-btn-icon {
+        font-size: 16px;
+    }
+}
+
+/* Masquer nom utilisateur dans le profil */
+@media (max-width: 1000px) {
+    .sfl-profile-name {
+        display: none;
+    }
+    
+    .sfl-profile-trigger {
+        padding: 6px;
+    }
+}
+
+/* Masquer message de bienvenue sur petits écrans */
+@media (max-width: 900px) {
+    .sfl-user-welcome {
+        display: none;
+    }
+}
+
+/* Activation menu mobile */
+@media (max-width: 992px) {
+    .sfl-main-nav-links,
+    .sfl-user-nav-section {
+        display: none;
+    }
+    
+    .sfl-mobile-toggle {
+        display: block;
+    }
+}
+
+/* Ajustements mobiles */
 @media (max-width: 768px) {
-    .user-name {
-        display: none;
+    .sfl-main-navbar {
+        padding: 10px 0;
+        min-height: 70px; /* Augmenté depuis 60px */
     }
     
-    .dropdown-arrow {
-        display: none;
+    .sfl-brand-logo {
+        font-size: 22px; /* Augmenté depuis 20px */
     }
     
-    .user-profile {
-        padding: 8px;
+    .sfl-brand-logo img {
+        height: 45px; /* Augmenté depuis 35px */
+        margin-right: 8px;
     }
     
-    .dropdown-menu {
-        width: 180px;
-        right: -10px;
+    .sfl-mobile-menu {
+        width: 300px;
     }
+    
+    /* Ajustement du margin-top pour mobile */
+    .main-content-with-fixed-header {
+        margin-top: 80px;
+    }
+}
+
+/* Mobile très petit */
+@media (max-width: 480px) {
+    .sfl-main-container {
+        padding: 0 15px;
+    }
+    
+    .sfl-brand-logo {
+        font-size: 20px; /* Augmenté depuis 18px */
+    }
+    
+    .sfl-brand-logo img {
+        height: 40px; /* Augmenté depuis 30px */
+        margin-right: 6px;
+    }
+    
+    .sfl-mobile-menu {
+        width: 280px;
+    }
+    
+    .sfl-mobile-nav-link {
+        padding: 16px 20px;
+        font-size: 15px;
+    }
+}
+
+/* Empêcher le scroll du body quand menu ouvert */
+body.sfl-mobile-open {
+    overflow: hidden;
 }
 </style>
 
-<header id="header">
-    
-    <div class="container">
-        <nav class="navbar">
-            <a href="{{ path('app_site') }}" class="logo">
-               <img src="{{ asset('images/photos/logo.png') }}" alt="Image statique" loading="lazy" width="90">
+<header class="sfl-main-header" id="sflMainHeader">
+    <div class="sfl-main-container">
+        <nav class="sfl-main-navbar">
+            <!-- Logo -->
+            <a href="{{ path('app_site') }}" class="sfl-brand-logo">
+                <img src="{{ asset('images/photos/logo.png') }}" alt="SafarLoc" loading="lazy">
                 Safar<span>loc</span>
             </a>
-            <ul class="nav-links">
-                <li><a href="{{ path('app_site') }}">Accueil</a></li>
-                <li><a href="{{ path('app_vehicule_location') }}" class="active">Louer un vehicule </a></li>
-                <li><a href="{{ path('app_site') }}#contact">Mettre en location</a></li>
-                 <li><a href="{{ path('app_site') }}#service">Nos Services</a></li>
-                <li><a href="{{ path('app_apropos') }}">Découvrir SAFARLOC</a></li>
+           
+            <!-- Navigation desktop -->
+            <ul class="sfl-main-nav-links">
+                <li class="sfl-nav-item">
+                    <a href="{{ path('app_site') }}" 
+                       class="sfl-nav-link {{ app.request.get('_route') == 'app_site' ? 'active' : '' }}"
+                       data-tooltip="Accueil">
+                        <i class="fas fa-home sfl-nav-icon"></i>
+                        <span class="sfl-nav-text">Accueil</span>
+                    </a>
+                </li>
                 
-            </ul>
-            <div class="auth-buttons">
-                {% if app.user %}
-                    <div class="user-menu">
-                        <div class="user-profile" id="userProfile">
-                            <div class="user-avatar">
-                                {% if app.user.photoProfil %}
-                                    <img src="{{ asset('uploads/profils/' ~ app.user.photoProfil) }}" 
-                                         alt="Photo de profil" 
-                                         class="avatar-img">
-                                {% else %}
-                                    <div class="default-avatar">
-                                        {{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}
-                                    </div>
-                                {% endif %}
-                                <div class="user-info">
-                                    <span class="user-name">{{ app.user.prenom }} {{ app.user.nom }}</span>
-                                    <i class="fas fa-chevron-down dropdown-arrow"></i>
+                <!-- Section Utilisateur Connecté -->
+             
+                
+                <li class="sfl-nav-item">
+                    <a href="{{ path('app_vehicule_location') }}" 
+                       class="sfl-nav-link {{ app.request.get('_route') == 'app_vehicule_location' ? 'active' : '' }}"
+                       data-tooltip="Louer un véhicule">
+                        <i class="fas fa-search sfl-nav-icon"></i>
+                        <span class="sfl-nav-text">Louer un véhicule</span>
+                    </a>
+                </li>
+                <li class="sfl-nav-item">
+                    <a href="{{ path('app_site') }}#contact" 
+                       class="sfl-nav-link"
+                       data-tooltip="Mettre en location">
+                        <i class="fas fa-car-side sfl-nav-icon"></i>
+                        <span class="sfl-nav-text">Mettre en location</span>
+                    </a>
+                </li>
+                <li class="sfl-nav-item">
+                    <a href="{{ path('app_site') }}#service" 
+                       class="sfl-nav-link"
+                       data-tooltip="Nos Services">
+                        <i class="fas fa-concierge-bell sfl-nav-icon"></i>
+                        <span class="sfl-nav-text">Nos Services</span>
+                    </a>
+                </li>
+                <li class="sfl-nav-item">
+                    <a href="{{ path('app_apropos') }}" 
+                       class="sfl-nav-link {{ app.request.get('_route') == 'app_apropos' ? 'active' : '' }}"
+                       data-tooltip="Découvrir SAFARLOC">
+                        <i class="fas fa-info-circle sfl-nav-icon"></i>
+                        <span class="sfl-nav-text">Découvrir SAFARLOC</span>
+                    </a>
+                </li>
+                   {% if app.user %}
+                <div class="sfl-user-nav-section">
+                    <!-- Message de bienvenue -->
+                   
+                    
+                    <!-- Profil utilisateur -->
+                    <div class="sfl-user-section">
+                        <div class="sfl-profile-trigger" id="sflProfileTrigger">
+                            {% if app.user.photoProfil %}
+                                <img src="{{ asset('uploads/profils/' ~ app.user.photoProfil) }}"
+                                     alt="Photo de profil"
+                                     class="sfl-user-avatar">
+                            {% else %}
+                                <div class="sfl-default-avatar">
+                                    {{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}
                                 </div>
-                            </div>
+                            {% endif %}
+                            <span class="sfl-profile-name">{{ app.user.prenom }} {{ app.user.nom }}</span>
+                            <i class="fas fa-chevron-down sfl-arrow-icon"></i>
                         </div>
-                        <div class="dropdown-menu" id="dropdownMenu">
-                            <a href="{{ path('app_profile') }}" class="dropdown-item">
+                        <div class="sfl-profile-menu" id="sflProfileMenu">
+                            <a href="{{ path('app_profile') }}" class="sfl-menu-item">
                                 <i class="fas fa-user"></i>
                                 Mon Profil
                             </a>
-                            <a href="{{ path('app_logout') }}" class="dropdown-item logout">
+                            <a href="{{ path('app_logout') }}" class="sfl-menu-item logout">
                                 <i class="fas fa-sign-out-alt"></i>
                                 Déconnexion
                             </a>
                         </div>
                     </div>
-                {% else %}
-                    <a href="{{ path('app_login') }}" class="btn btn-outline">Connexion</a>
-                    <a href="{{ path('app_register') }}" class="btn btn-primary">Inscription</a>
+                </div>
+                {% endif %}
+            </ul>
+           
+            <!-- Authentification desktop (non connecté) -->
+            <div class="sfl-auth-section">
+                {% if not app.user %}
+                    <a href="{{ path('app_login') }}" class="sfl-action-btn sfl-btn-outline" title="Connexion">
+                        <i class="fas fa-sign-in-alt sfl-btn-icon"></i>
+                        <span class="sfl-btn-text">Connexion</span>
+                    </a>
+                    <a href="{{ path('app_register') }}" class="sfl-action-btn sfl-btn-primary" title="Inscription">
+                        <i class="fas fa-user-plus sfl-btn-icon"></i>
+                        <span class="sfl-btn-text">Inscription</span>
+                    </a>
                 {% endif %}
             </div>
-            <button class="hamburger">
+           
+            <!-- Bouton hamburger mobile -->
+            <button class="sfl-mobile-toggle" id="sflMobileToggle" aria-label="Ouvrir le menu">
                 <i class="fas fa-bars"></i>
             </button>
         </nav>
     </div>
+    
+    <!-- Overlay mobile -->
+    <div class="sfl-mobile-overlay" id="sflMobileOverlay"></div>
+    
+    <!-- Menu mobile -->
+    <div class="sfl-mobile-menu" id="sflMobileMenu">
+        <div class="sfl-mobile-header">
+            <a href="{{ path('app_site') }}" class="sfl-brand-logo">
+                <img src="{{ asset('images/photos/logo.png') }}" alt="SafarLoc">
+                Safar<span>loc</span>
+            </a>
+            <button class="sfl-mobile-close" id="sflMobileClose" aria-label="Fermer le menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Section utilisateur mobile -->
+      
+  
+         {% if app.user %}
+                <div class="sfl-user-section">
+                    <div class="sfl-profile-trigger" id="sflMobileProfileTrigger">
+                        
+                      {% if app.user.photoProfil %}
+    <img src="{{ asset('uploads/profils/' ~ app.user.photoProfil) }}"
+         alt="Photo de profil"
+         class="sfl-user-avatar">
+{% else %}
+    <div class="sfl-default-avatar">
+        {{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}
+    </div>
+{% endif %}
+<span class="sfl-profile-name">{{ app.user.prenom }} {{ app.user.nom }}</span>
+                        <span class="sfl-profile-name">Mon Compte</span>
+                        <i class="fas fa-chevron-down sfl-arrow-icon"></i>
+                    </div>
+                    <div class="sfl-profile-menu" id="sflMobileProfileMenu">
+                        <a href="{{ path('app_profile') }}" class="sfl-menu-item" data-sfl-close-menu>
+                            <i class="fas fa-user"></i>
+                            Mon Profil
+                        </a>
+                        <a href="{{ path('app_logout') }}" class="sfl-menu-item logout" data-sfl-close-menu>
+                            <i class="fas fa-sign-out-alt"></i>
+                            Déconnexion
+                        </a>
+                    </div>
+                </div>
+          
+            {% endif %}
+        
+        
+        <nav class="sfl-mobile-nav" aria-label="Navigation mobile">
+            <ul class="sfl-mobile-nav-links">
+                <li class="sfl-mobile-nav-item">
+                    <a href="{{ path('app_site') }}" 
+                       class="sfl-mobile-nav-link {{ app.request.get('_route') == 'app_site' ? 'active' : '' }}"
+                       data-sfl-close-menu>
+                        <i class="fas fa-home"></i>
+                        Accueil
+                    </a>
+                </li>
+                
+                <li class="sfl-mobile-nav-item">
+                    <a href="{{ path('app_vehicule_location') }}" 
+                       class="sfl-mobile-nav-link {{ app.request.get('_route') == 'app_vehicule_location' ? 'active' : '' }}"
+                       data-sfl-close-menu>
+                        <i class="fas fa-search"></i>
+                        Louer un véhicule
+                    </a>
+                </li>
+                <li class="sfl-mobile-nav-item">
+                    <a href="{{ path('app_site') }}#contact" 
+                       class="sfl-mobile-nav-link"
+                       data-sfl-close-menu>
+                        <i class="fas fa-car-side"></i>
+                        Mettre en location
+                    </a>
+                </li>
+                <li class="sfl-mobile-nav-item">
+                    <a href="{{ path('app_site') }}#service" 
+                       class="sfl-mobile-nav-link"
+                       data-sfl-close-menu>
+                        <i class="fas fa-concierge-bell"></i>
+                        Nos Services
+                    </a>
+                </li>
+                <li class="sfl-mobile-nav-item">
+                    <a href="{{ path('app_apropos') }}" 
+                       class="sfl-mobile-nav-link {{ app.request.get('_route') == 'app_apropos' ? 'active' : '' }}"
+                       data-sfl-close-menu>
+                        <i class="fas fa-info-circle"></i>
+                        Découvrir SAFARLOC
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+        <div class="sfl-mobile-auth">
+            {% if app.user %}
+            
+            {% else %}
+                <a href="{{ path('app_login') }}" class="sfl-action-btn sfl-btn-outline" data-sfl-close-menu>
+                    <i class="fas fa-sign-in-alt sfl-btn-icon"></i>
+                    Connexion
+                </a>
+                <a href="{{ path('app_register') }}" class="sfl-action-btn sfl-btn-primary" data-sfl-close-menu>
+                    <i class="fas fa-user-plus sfl-btn-icon"></i>
+                    Inscription
+                </a>
+            {% endif %}
+        </div>
+    </div>
 </header>
 
 <script>
-// Gestion du menu utilisateur - VERSION FORCÉE
-document.addEventListener('DOMContentLoaded', function() {
-    const userProfile = document.getElementById('userProfile');
-    const dropdownMenu = document.getElementById('dropdownMenu');
+// ===== SCRIPT PROFESSIONNEL COMPLÈTEMENT ISOLÉ =====
+(function() {
+    'use strict';
     
-    console.log('Éléments trouvés:', {
-        userProfile: !!userProfile,
-        dropdownMenu: !!dropdownMenu
-    });
+    console.log('🚀 Initialisation du header SAFARLOC (version avec profil utilisateur)');
     
-    if (userProfile && dropdownMenu) {
-        // Ouvrir/fermer le menu au clic
-        userProfile.addEventListener('click', function(e) {
-            e.stopPropagation();
-            console.log('Clic sur le profil utilisateur');
+    const SFL = {
+        elements: {},
+        state: {
+            mobileMenuOpen: false,
+            profileMenuOpen: false,
+            mobileProfileMenuOpen: false
+        },
+        
+        init: function() {
+            this.cacheElements();
+            this.initScrollEffect();
+            this.initProfileMenu();
+            this.initMobileMenu();
+            this.initMobileProfileMenu();
+            console.log('✅ Header SAFARLOC initialisé avec succès');
+        },
+        
+        cacheElements: function() {
+            this.elements = {
+                header: document.getElementById('sflMainHeader'),
+                profileTrigger: document.getElementById('sflProfileTrigger'),
+                profileMenu: document.getElementById('sflProfileMenu'),
+                mobileToggle: document.getElementById('sflMobileToggle'),
+                mobileMenu: document.getElementById('sflMobileMenu'),
+                mobileOverlay: document.getElementById('sflMobileOverlay'),
+                mobileClose: document.getElementById('sflMobileClose'),
+                mobileProfileTrigger: document.getElementById('sflMobileProfileTrigger'),
+                mobileProfileMenu: document.getElementById('sflMobileProfileMenu')
+            };
             
-            const isActive = dropdownMenu.classList.contains('active');
-            
-            if (isActive) {
-                // Fermer le menu
-                dropdownMenu.classList.remove('active');
-                dropdownMenu.style.display = 'none';
-                dropdownMenu.style.opacity = '0';
-                dropdownMenu.style.visibility = 'hidden';
-            } else {
-                // Ouvrir le menu - FORCER l'affichage
-                dropdownMenu.classList.add('active');
-                dropdownMenu.style.display = 'block';
-                dropdownMenu.style.opacity = '1';
-                dropdownMenu.style.visibility = 'visible';
-                dropdownMenu.style.transform = 'translateY(0)';
-                dropdownMenu.style.pointerEvents = 'auto';
-                
-                // Positionnement forcé
-                dropdownMenu.style.position = 'absolute';
-                dropdownMenu.style.top = '100%';
-                dropdownMenu.style.right = '0';
-                dropdownMenu.style.zIndex = '9999';
+            if (!this.elements.header) {
+                console.error('❌ Header principal non trouvé');
+                return false;
             }
-            
-            // Animation de la flèche
-            const arrow = this.querySelector('.dropdown-arrow');
-            if (arrow) {
-                if (!isActive) {
-                    arrow.style.transform = 'rotate(180deg)';
+            return true;
+        },
+        
+        initScrollEffect: function() {
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.scrollY;
+                if (currentScroll > 50) {
+                    this.elements.header.classList.add('scrolled');
                 } else {
-                    arrow.style.transform = 'rotate(0deg)';
+                    this.elements.header.classList.remove('scrolled');
                 }
-            }
-        });
+            });
+        },
         
-        // Fermer le menu en cliquant ailleurs
-        document.addEventListener('click', function(e) {
-            if (!userProfile.contains(e.target) && !dropdownMenu.contains(e.target)) {
-                dropdownMenu.classList.remove('active');
-                dropdownMenu.style.display = 'none';
-                dropdownMenu.style.opacity = '0';
-                dropdownMenu.style.visibility = 'hidden';
-                
-                const arrow = document.querySelector('.dropdown-arrow');
-                if (arrow) {
-                    arrow.style.transform = 'rotate(0deg)';
+        initProfileMenu: function() {
+            if (!this.elements.profileTrigger || !this.elements.profileMenu) return;
+            
+            this.elements.profileTrigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.toggleProfileMenu();
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!this.elements.profileTrigger.contains(e.target) && 
+                    !this.elements.profileMenu.contains(e.target)) {
+                    this.closeProfileMenu();
                 }
-            }
-        });
-        
-        // Empêcher la fermeture quand on clique dans le menu
-        dropdownMenu.addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-        
-        // Fermer le menu avec la touche Échap
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && dropdownMenu.classList.contains('active')) {
-                dropdownMenu.classList.remove('active');
-                dropdownMenu.style.display = 'none';
-                dropdownMenu.style.opacity = '0';
-                dropdownMenu.style.visibility = 'hidden';
-                
-                const arrow = document.querySelector('.dropdown-arrow');
-                if (arrow) {
-                    arrow.style.transform = 'rotate(0deg)';
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && this.state.profileMenuOpen) {
+                    this.closeProfileMenu();
                 }
-            }
-        });
+            });
+        },
         
-        console.log('Menu utilisateur initialisé avec succès');
+        initMobileProfileMenu: function() {
+            if (!this.elements.mobileProfileTrigger || !this.elements.mobileProfileMenu) return;
+            
+            this.elements.mobileProfileTrigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.toggleMobileProfileMenu();
+            });
+        },
+        
+        initMobileMenu: function() {
+            if (!this.elements.mobileToggle) return;
+            
+            // Ouvrir menu mobile
+            this.elements.mobileToggle.addEventListener('click', () => {
+                this.openMobileMenu();
+            });
+            
+            // Fermer menu mobile
+            this.elements.mobileClose.addEventListener('click', () => {
+                this.closeMobileMenu();
+            });
+            
+            this.elements.mobileOverlay.addEventListener('click', () => {
+                this.closeMobileMenu();
+            });
+            
+            // Fermer au clic sur les liens
+            document.querySelectorAll('[data-sfl-close-menu]').forEach(link => {
+                link.addEventListener('click', () => {
+                    this.closeMobileMenu();
+                });
+            });
+            
+            // Fermer avec Échap
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && this.state.mobileMenuOpen) {
+                    this.closeMobileMenu();
+                }
+            });
+        },
+        
+        toggleProfileMenu: function() {
+            this.state.profileMenuOpen = !this.state.profileMenuOpen;
+            this.elements.profileMenu.classList.toggle('active', this.state.profileMenuOpen);
+        },
+        
+        closeProfileMenu: function() {
+            this.state.profileMenuOpen = false;
+            this.elements.profileMenu.classList.remove('active');
+        },
+        
+        toggleMobileProfileMenu: function() {
+            this.state.mobileProfileMenuOpen = !this.state.mobileProfileMenuOpen;
+            this.elements.mobileProfileMenu.classList.toggle('active', this.state.mobileProfileMenuOpen);
+        },
+        
+        openMobileMenu: function() {
+            this.state.mobileMenuOpen = true;
+            this.elements.mobileMenu.classList.add('active');
+            this.elements.mobileOverlay.classList.add('active');
+            document.body.classList.add('sfl-mobile-open');
+            console.log('📱 Menu mobile ouvert');
+        },
+        
+        closeMobileMenu: function() {
+            this.state.mobileMenuOpen = false;
+            this.elements.mobileMenu.classList.remove('active');
+            this.elements.mobileOverlay.classList.remove('active');
+            document.body.classList.remove('sfl-mobile-open');
+            
+            // Fermer les sous-menus
+            this.closeMobileProfileMenu();
+            console.log('📱 Menu mobile fermé');
+        },
+        
+        closeMobileProfileMenu: function() {
+            this.state.mobileProfileMenuOpen = false;
+            if (this.elements.mobileProfileMenu) {
+                this.elements.mobileProfileMenu.classList.remove('active');
+            }
+        }
+    };
+    
+    // Initialisation
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => SFL.init());
     } else {
-        console.error('Éléments du menu utilisateur non trouvés');
+        SFL.init();
     }
-});
+    
+    // Export global si nécessaire
+    window.SafarLocHeader = SFL;
+})();
 </script>

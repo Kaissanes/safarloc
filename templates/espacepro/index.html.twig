@@ -6,6 +6,7 @@
     <title>Gestion Propriétaire - {{ agence.nom ?? 'Safarloc' }}</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
             --primary: #1a56db;
@@ -959,6 +960,25 @@
             border-radius: 10px;
         }
         
+        .stat-mini {
+    background: var(--gray-light);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-mini .stat-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.stat-mini .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+        
         .incident-card {
             border-left: 4px solid var(--danger);
             padding-left: 15px;
@@ -1760,6 +1780,8 @@
 <body>
     <!-- Header -->
     {% include "site/link/navbar.html.twig" %}
+    
+      {% include "site/link/navbarmobil.html.twig" %}
 
     <!-- Profile Container -->
     <div class="container">
@@ -1929,12 +1951,37 @@
                     </div>
 
                     <!-- Graphiques -->
-                    <div class="chart-container">
-                        <h3 class="chart-title">Revenus mensuels</h3>
-                        <div class="chart-placeholder">
-                            Graphique des revenus mensuels
-                        </div>
-                    </div>
+<!-- Graphiques -->
+<div class="chart-container">
+    <div class="chart-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h3 class="chart-title">Revenus mensuels</h3>
+        <div class="chart-actions">
+            <button class="btn btn-outline btn-sm" onclick="toggleChartType()">
+                <i class="fas fa-chart-bar"></i> Changer le type
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="refreshChart()">
+                <i class="fas fa-sync-alt"></i> Actualiser
+            </button>
+        </div>
+    </div>
+    <div style="position: relative; height: 300px;">
+        <canvas id="revenusChart"></canvas>
+    </div>
+    <div class="chart-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 20px;">
+        <div class="stat-mini">
+            <div class="stat-value" id="totalRevenus">0€</div>
+            <div class="stat-label">Total 12 mois</div>
+        </div>
+        <div class="stat-mini">
+            <div class="stat-value" id="moyenneRevenus">0€</div>
+            <div class="stat-label">Moyenne/mois</div>
+        </div>
+        <div class="stat-mini">
+            <div class="stat-value" id="croissance">0%</div>
+            <div class="stat-label">Croissance</div>
+        </div>
+    </div>
+</div>
 
                     <!-- Réservations récentes -->
                     <div class="card">
@@ -2024,7 +2071,7 @@
                             <div class="card-actions" style="margin-top: 15px;">
                                 <button class="btn btn-outline btn-sm" onclick="showDetailsVehicule({{ vehicule.id }})">Détails</button>
                                 <button class="btn btn-primary btn-sm" onclick="showModifierVehiculeModal({{ vehicule.id }})">Modifier</button>
-                                <button class="btn btn-danger btn-sm" onclick="supprimerVehicule({{ vehicule.id }})">Supprimer</button>
+                              
                             </div>
                         </div>
                         {% else %}
@@ -2475,7 +2522,7 @@
                     <div class="document-tabs">
                         <button class="document-tab active" onclick="switchDocumentTab('vehicules')">Documents Véhicules</button>
                         <button class="document-tab" onclick="switchDocumentTab('agence')">Documents Agence</button>
-                        <button class="document-tab" onclick="switchDocumentTab('contrats')">Contrats de location</button>
+                        
                     </div>
 
                     <!-- Barre de recherche -->
@@ -2542,9 +2589,7 @@
                                         <i class="fas fa-eye"></i> Voir
                                     </button>
                                     {% endif %}
-                                    <button class="btn btn-warning btn-sm" onclick="showModifierDocumentModal({{ document.id }})">
-                                        <i class="fas fa-edit"></i> Modifier
-                                    </button>
+                                  
                                 </div>
                             </div>
                             {% endif %}
@@ -2602,9 +2647,7 @@
                                         <i class="fas fa-eye"></i> Voir
                                     </button>
                                     {% endif %}
-                                    <button class="btn btn-warning btn-sm" onclick="showModifierDocumentModal({{ document.id }})">
-                                        <i class="fas fa-edit"></i> Modifier
-                                    </button>
+                                   
                                 </div>
                             </div>
                             {% endif %}
@@ -2618,63 +2661,7 @@
                     </div>
 
                     <!-- Contenu des contrats de location -->
-                    <div id="documents-contrats" class="documents-content" style="display: none;">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3 class="card-title">Contrats de location</h3>
-                                <button class="btn btn-primary" onclick="genererModeleContrat()">
-                                    <i class="fas fa-file-contract"></i> Modèle de contrat
-                                </button>
-                            </div>
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>Référence</th>
-                                        <th>Client</th>
-                                        <th>Véhicule</th>
-                                        <th>Date de signature</th>
-                                        <th>Statut</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for reservation in reservations %}
-                                    <tr>
-                                        <td>{{ reservation.numeroReservation }}</td>
-                                        <td>{{ reservation.user.prenom }} {{ reservation.user.nom }}</td>
-                                        <td>{{ reservation.vehicule.marque }} {{ reservation.vehicule.modele }}</td>
-                                        <td>{{ reservation.dateReservation|date('d/m/Y') }}</td>
-                                        <td>
-                                            <span class="status-badge 
-                                                {% if reservation.statut == 'en_cours' %}status-confirmed
-                                                {% elseif reservation.statut == 'terminee' %}status-completed
-                                                {% else %}status-pending{% endif %}">
-                                                {{ reservation.statut|replace({'_': ' '})|title }}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div class="action-buttons">
-                                                <button class="action-btn view" onclick="genererContrat({{ reservation.id }})">
-                                                    <i class="fas fa-file-pdf"></i>
-                                                </button>
-                                                <button class="action-btn edit" onclick="visualiserContrat({{ reservation.id }})">
-                                                    <i class="fas fa-eye"></i>
-                                                </button>
-                                                <button class="action-btn contact" onclick="envoyerContrat({{ reservation.id }})">
-                                                    <i class="fas fa-paper-plane"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    {% else %}
-                                    <tr>
-                                        <td colspan="6" style="text-align: center;">Aucun contrat de location</td>
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+
                 </div>
 
                 <!-- Finances Tab -->
@@ -2768,10 +2755,7 @@
                     <form id="profile-form" action="{{ path('app_espacepro_update_profile') }}" method="POST">
                         <div class="form-grid">
                       
-                            <div class="form-group">
-                                <label class="form-label">Téléphone</label>
-                                <input type="tel" class="form-control" name="telephone" value="{{ user.telephone }}" placeholder="Votre téléphone">
-                            </div>
+                         
                             <div class="form-group full-width">
                                 <label class="form-label">Nom de l'agence</label>
                                 <input type="text" class="form-control" name="agence_nom" value="{{ agence.nom }}" placeholder="Nom de votre agence">
@@ -3933,6 +3917,29 @@
             </div>
         </div>
     </div>
+    
+    <!-- Modal pour visualiser les documents -->
+<div id="visualiserDocumentModal" class="modal">
+    <div class="modal-content" style="max-width: 90%; height: 90%;">
+        <div class="modal-header">
+            <h2 class="modal-title">Visualiser le document</h2>
+            <button class="close-modal" onclick="closeModal('visualiserDocumentModal')">&times;</button>
+        </div>
+        <div class="modal-body" style="height: calc(100% - 80px); display: flex; flex-direction: column;">
+            <div id="document-viewer" style="flex: 1; border: 1px solid #ddd; border-radius: 8px; overflow: hidden;">
+                <iframe id="document-frame" 
+                        style="width: 100%; height: 100%; border: none;" 
+                        src=""></iframe>
+            </div>
+            <div class="modal-actions" style="margin-top: 20px;">
+                <button class="btn btn-outline" onclick="closeModal('visualiserDocumentModal')">Fermer</button>
+                <button class="btn btn-primary" id="download-document-btn">
+                    <i class="fas fa-download"></i> Télécharger
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/fr.js"></script>
@@ -5350,13 +5357,83 @@ function handleAjaxError(error, defaultMessage = 'Erreur lors de l\'opération')
         }
 
         // Fonctions pour les documents
-        function telechargerDocument(documentId) {
-            window.open(`/espacepro/document/${documentId}/telecharger`, '_blank');
-        }
+       function telechargerDocument(documentId) {
+    const url = `/espacepro/document/${documentId}/telecharger`;
+    
+    // Créer un lien invisible pour déclencher le téléchargement
+    const link = document.createElement('a');
+    link.href = url;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    // Fermer la modal après téléchargement
+    closeModal('visualiserDocumentModal');
+    
+    showNotification('Téléchargement démarré', 'success');
+}
 
-        function visualiserDocument(documentId) {
-            window.open(`/espacepro/document/${documentId}/visualiser`, '_blank');
-        }
+
+      function visualiserDocument(documentId) {
+    const url = `/espacepro/document/${documentId}/visualiser`;
+    
+    // Afficher un indicateur de chargement
+    document.getElementById('document-frame').src = '';
+    document.getElementById('document-viewer').innerHTML = `
+        <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+            <div class="loading-spinner"></div>
+            <span style="margin-left: 10px;">Chargement du document...</span>
+        </div>
+    `;
+    
+    // Ouvrir la modal
+    openModal('visualiserDocumentModal');
+    
+    // Configurer le bouton de téléchargement
+    document.getElementById('download-document-btn').onclick = function() {
+        telechargerDocument(documentId);
+    };
+    
+    // Tenter de charger le document dans l'iframe
+    fetch(url)
+        .then(response => {
+            if (response.ok) {
+                // Si c'est un PDF ou une image, on peut l'afficher dans l'iframe
+                document.getElementById('document-viewer').innerHTML = `
+                    <iframe id="document-frame" 
+                            style="width: 100%; height: 100%; border: none;" 
+                            src="${url}"></iframe>
+                `;
+            } else {
+                // Si le document ne peut pas être affiché, proposer le téléchargement
+                document.getElementById('document-viewer').innerHTML = `
+                    <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center;">
+                        <i class="fas fa-file-download" style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3>Document non visualisable</h3>
+                        <p>Ce type de document ne peut pas être affiché directement.</p>
+                        <button class="btn btn-primary" onclick="telechargerDocument(${documentId})">
+                            <i class="fas fa-download"></i> Télécharger le document
+                        </button>
+                    </div>
+                `;
+            }
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            document.getElementById('document-viewer').innerHTML = `
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: var(--warning); margin-bottom: 20px;"></i>
+                    <h3>Erreur de chargement</h3>
+                    <p>Impossible de charger le document.</p>
+                    <button class="btn btn-primary" onclick="telechargerDocument(${documentId})">
+                        <i class="fas fa-download"></i> Télécharger le document
+                    </button>
+                </div>
+            `;
+        });
+}
+
 
         function genererContrat(reservationId) {
             showNotification('Génération du contrat en cours...', 'success');
@@ -5443,5 +5520,277 @@ function toggleDisponibilite(vehiculeId, checkbox) {
     });
 }
     </script>
+    
+<!-- UN SEUL SCRIPT JAVASCRIPT -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('🚀 Initialisation du header SAFARLOC');
+    
+    // ========== MENU UTILISATEUR DROPDOWN ==========
+    const userProfile = document.getElementById('userProfile');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+   
+    if (userProfile && dropdownMenu) {
+        console.log('✅ Éléments du menu utilisateur trouvés');
+        
+        // Toggle dropdown au clic sur le profil
+        userProfile.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const isActive = dropdownMenu.classList.contains('active');
+            
+            if (isActive) {
+                dropdownMenu.classList.remove('active');
+                console.log('❌ Menu fermé');
+            } else {
+                dropdownMenu.classList.add('active');
+                console.log('✅ Menu ouvert');
+            }
+        });
+        
+        // Fermer dropdown en cliquant ailleurs dans le document
+        document.addEventListener('click', function(e) {
+            // Vérifier si le clic est en dehors du menu utilisateur
+            if (!userProfile.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                if (dropdownMenu.classList.contains('active')) {
+                    dropdownMenu.classList.remove('active');
+                    console.log('❌ Menu fermé (clic extérieur)');
+                }
+            }
+        });
+        
+        // Fermer dropdown avec la touche Échap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && dropdownMenu.classList.contains('active')) {
+                dropdownMenu.classList.remove('active');
+                console.log('❌ Menu fermé (touche Échap)');
+            }
+        });
+        
+        // Empêcher la propagation des clics à l'intérieur du dropdown
+        dropdownMenu.addEventListener('click', function(e) {
+            // On laisse les liens se comporter normalement
+            // mais on arrête la propagation pour ne pas déclencher la fermeture
+            e.stopPropagation();
+        });
+        
+    } else {
+        console.error('❌ Éléments du menu utilisateur non trouvés:', {
+            userProfile: userProfile ? 'Trouvé' : 'Non trouvé',
+            dropdownMenu: dropdownMenu ? 'Trouvé' : 'Non trouvé'
+        });
+    }
+    
+    // ========== HEADER AU SCROLL ==========
+    const header = document.getElementById('header');
+    if (header) {
+        let lastScroll = 0;
+        
+        window.addEventListener('scroll', function() {
+            const currentScroll = window.scrollY;
+            
+            if (currentScroll > 50) {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.boxShadow = 'var(--shadow)';
+                header.style.background = 'var(--light)';
+                header.style.backdropFilter = 'none';
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        console.log('✅ Effet de scroll du header activé');
+    }
+    
+    console.log('🎉 Header SAFARLOC initialisé avec succès');
+});
+let revenusChart = null;
+let chartType = 'line';
+
+// Fonction pour initialiser le graphique
+function initRevenusChart() {
+    const ctx = document.getElementById('revenusChart').getContext('2d');
+    
+    // Données par défaut en attendant le chargement
+    const data = {
+        labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Jun', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+        datasets: [{
+            label: 'Revenus (€)',
+            data: [],
+            borderColor: '#1a56db',
+            backgroundColor: 'rgba(26, 86, 219, 0.1)',
+            tension: 0.4,
+            fill: true
+        }]
+    };
+
+    const config = {
+        type: chartType,
+        data: data,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                    callbacks: {
+                        label: function(context) {
+                            return `Revenus: ${context.parsed.y}€`;
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value + '€';
+                        }
+                    }
+                }
+            },
+            interaction: {
+                intersect: false,
+                mode: 'nearest'
+            }
+        }
+    };
+
+    revenusChart = new Chart(ctx, config);
+    loadChartData();
+}
+
+// Charger les données du graphique
+function loadChartData() {
+    fetch('/espacepro/api/revenus-mensuels')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                updateChart(data.data);
+                updateStats(data.data);
+            } else {
+                console.error('Erreur lors du chargement des données:', data.message);
+                showChartError();
+            }
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            showChartError();
+        });
+}
+
+// Mettre à jour le graphique avec les données
+function updateChart(chartData) {
+    if (!revenusChart) return;
+
+    revenusChart.data.labels = chartData.labels;
+    revenusChart.data.datasets[0].data = chartData.revenus;
+    
+    // Ajouter un deuxième dataset pour les réservations si en mode bar
+    if (chartType === 'bar' && chartData.reservations) {
+        if (revenusChart.data.datasets.length === 1) {
+            revenusChart.data.datasets.push({
+                label: 'Réservations',
+                data: chartData.reservations,
+                backgroundColor: 'rgba(245, 158, 11, 0.8)',
+                yAxisID: 'y1'
+            });
+            
+            revenusChart.options.scales.y1 = {
+                type: 'linear',
+                display: true,
+                position: 'right',
+                grid: {
+                    drawOnChartArea: false,
+                },
+                ticks: {
+                    callback: function(value) {
+                        return value + ' rés.';
+                    }
+                }
+            };
+        } else {
+            revenusChart.data.datasets[1].data = chartData.reservations;
+        }
+    } else {
+        // En mode ligne, on garde seulement les revenus
+        if (revenusChart.data.datasets.length > 1) {
+            revenusChart.data.datasets = [revenusChart.data.datasets[0]];
+            delete revenusChart.options.scales.y1;
+        }
+    }
+    
+    revenusChart.update();
+}
+
+// Mettre à jour les statistiques
+function updateStats(chartData) {
+    const total = chartData.revenus.reduce((a, b) => a + b, 0);
+    const moyenne = total / chartData.revenus.length;
+    
+    // Calcul de la croissance (dernier mois vs avant-dernier mois)
+    let croissance = 0;
+    if (chartData.revenus.length >= 2) {
+        const dernierMois = chartData.revenus[chartData.revenus.length - 1];
+        const avantDernierMois = chartData.revenus[chartData.revenus.length - 2];
+        if (avantDernierMois > 0) {
+            croissance = ((dernierMois - avantDernierMois) / avantDernierMois) * 100;
+        }
+    }
+    
+    document.getElementById('totalRevenus').textContent = total.toFixed(0) + '€';
+    document.getElementById('moyenneRevenus').textContent = moyenne.toFixed(0) + '€';
+    document.getElementById('croissance').textContent = croissance.toFixed(1) + '%';
+    document.getElementById('croissance').style.color = croissance >= 0 ? 'var(--success)' : 'var(--danger)';
+}
+
+// Afficher une erreur sur le graphique
+function showChartError() {
+    if (!revenusChart) return;
+    
+    revenusChart.data.labels = ['Erreur', 'de', 'chargement'];
+    revenusChart.data.datasets[0].data = [0, 0, 0];
+    revenusChart.update();
+    
+    document.getElementById('totalRevenus').textContent = '0€';
+    document.getElementById('moyenneRevenus').textContent = '0€';
+    document.getElementById('croissance').textContent = '0%';
+}
+
+// Changer le type de graphique
+function toggleChartType() {
+    chartType = chartType === 'line' ? 'bar' : 'line';
+    
+    if (revenusChart) {
+        revenusChart.destroy();
+    }
+    initRevenusChart();
+}
+
+// Actualiser le graphique
+function refreshChart() {
+    if (revenusChart) {
+        loadChartData();
+        showNotification('Graphique actualisé', 'success');
+    }
+}
+
+// Initialiser le graphique au chargement de la page
+document.addEventListener('DOMContentLoaded', function() {
+    // ... votre code existant ...
+    
+    // Initialiser le graphique des revenus
+    initRevenusChart();
+});
+</script>
 </body>
 </html>

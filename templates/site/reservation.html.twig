@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Réservation - {{ vehicule.marque }} {{ vehicule.modele }} - Safarloc</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+{% extends 'base.html.twig' %}
+
+{% block title %}Safarloc - Notre Flotte de Véhicules{% endblock %}
+
+{% block body %}
     <style>
         /* Variables CSS */
         :root {
@@ -19,9 +15,6 @@
             --light: #ffffff;
             --gray: #64748b;
             --gray-light: #f1f5f9;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --error: #ef4444;
             --transition: all 0.3s ease;
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
@@ -38,7 +31,7 @@
         }
 
         body {
-            background-color: var(--secondary);
+            background-color: var(--light);
             color: var(--dark);
             line-height: 1.6;
             overflow-x: hidden;
@@ -46,9 +39,13 @@
 
         .container {
             width: 90%;
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 15px;
+        }
+
+        section {
+            padding: 100px 0;
         }
 
         /* Header et Navigation */
@@ -59,6 +56,12 @@
             top: 0;
             z-index: 1000;
             transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
         }
 
         .navbar {
@@ -111,6 +114,20 @@
             color: var(--primary);
         }
 
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient);
+        }
+
         .nav-links a::after {
             content: '';
             position: absolute;
@@ -128,76 +145,6 @@
 
         .auth-buttons {
             display: flex;
-            gap: 15px;
-        }
-
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            font-size: 24px;
-            background: none;
-            border: none;
-            color: var(--dark);
-        }
-
-        /* Menu mobile */
-.mobile-menu {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 80%;
-    height: 110%;
-    background: var(--light);
-    z-index: 2000;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    padding: 10px 5px;
-}
-
-        .mobile-menu.active {
-            transform: translateX(0);
-        }
-
-        .mobile-menu .close-menu {
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            background: none;
-            border: none;
-            font-size: 2rem;
-            color: var(--dark);
-            cursor: pointer;
-        }
-
-        .mobile-nav-links {
-            list-style: none;
-            text-align: center;
-        }
-
-        .mobile-nav-links li {
-            margin: 20px 0;
-        }
-
-        .mobile-nav-links a {
-            font-size: 1.5rem;
-            color: var(--dark);
-            text-decoration: none;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-
-        .mobile-nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .mobile-auth-buttons {
-            margin-top: 30px;
-            display: flex;
-            flex-direction: column;
             gap: 15px;
         }
 
@@ -238,1075 +185,543 @@
             background: var(--gradient-light);
         }
 
-        /* Breadcrumb */
-        .breadcrumb {
-            background-color: var(--light);
-            padding: 20px 0;
-            margin-bottom: 30px;
-        }
-
-        .breadcrumb-list {
-            display: flex;
-            align-items: center;
-            list-style: none;
-            flex-wrap: wrap;
-        }
-
-        .breadcrumb-list li {
-            display: flex;
-            align-items: center;
-        }
-
-        .breadcrumb-list li:not(:last-child)::after {
-            content: '/';
-            margin: 0 10px;
-            color: var(--gray);
-        }
-
-        .breadcrumb-list a {
-            color: var(--primary);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .breadcrumb-list a:hover {
-            color: var(--primary-dark);
-        }
-
-        .breadcrumb-list span {
-            color: var(--gray);
-        }
-
-        /* Section principale */
-        .reservation-section {
-            padding: 30px 0 80px;
-        }
-
-        .reservation-grid {
-            display: grid;
-            grid-template-columns: 1fr 400px;
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-
-        /* Galerie d'images */
-        .vehicle-gallery {
-            background: var(--light);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
-
-        .main-image {
-            position: relative;
-            height: 500px;
-            overflow: hidden;
-        }
-
-        .main-image-slider {
-            height: 100%;
-        }
-
-        .main-image-slider .swiper-slide {
-            height: 100%;
-        }
-
-        .main-image-slider img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .gallery-badge {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: var(--gradient);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 14px;
-            z-index: 10;
-            box-shadow: var(--shadow);
-        }
-
-        .favorite-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: white;
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            background: none;
             border: none;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-
-        .favorite-btn:hover {
-            transform: scale(1.1);
-            background: var(--primary);
-            color: white;
-        }
-
-        .favorite-btn i {
-            font-size: 20px;
-        }
-
-        .thumbnail-gallery {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            padding: 15px;
-        }
-
-        .thumbnail {
-            height: 100px;
-            border-radius: 8px;
-            overflow: hidden;
-            cursor: pointer;
-            border: 3px solid transparent;
-            transition: var(--transition);
-        }
-
-        .thumbnail:hover {
-            border-color: var(--primary);
-        }
-
-        .thumbnail.active {
-            border-color: var(--primary);
-        }
-
-        .thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Détails du véhicule */
-        .vehicle-details {
-            background: var(--light);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            padding: 30px;
-        }
-
-        .vehicle-header h1 {
-            font-size: 32px;
             color: var(--dark);
-            margin-bottom: 10px;
         }
 
-        .vehicle-rating {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .stars {
-            color: var(--accent);
-            font-size: 18px;
-        }
-
-        .reviews {
-            color: var(--gray);
-            font-size: 14px;
-        }
-
-        .price-section {
-            background: var(--gradient);
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
+        /* Hero Section */
+        .vehicles-hero {
+            background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(30, 41, 59, 0.9)), url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
             color: white;
+            padding: 50px 0 80px;
+            text-align: center;
         }
 
-        .price-label {
-            font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 5px;
-        }
-
-        .price-value {
-            font-size: 36px;
+        .vehicles-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
             font-weight: 800;
-            display: flex;
-            align-items: baseline;
-            gap: 5px;
         }
 
-        .price-period {
-            font-size: 16px;
-            font-weight: 400;
+        .vehicles-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
         }
 
-        .specs-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .spec-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 15px;
+        /* Section Filtres et Recherche */
+        .filters-section {
             background: var(--gray-light);
+            padding: 40px 0;
+            position: relative;
+            z-index: 999;
+            box-shadow: var(--shadow);
+        }
+
+        .search-filters {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr auto;
+            gap: 20px;
+            align-items: end;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 45px 15px 20px;
+            border: 2px solid #e2e8f0;
             border-radius: 10px;
+            font-size: 1rem;
             transition: var(--transition);
         }
 
-        .spec-item:hover {
-            background: var(--primary-light);
-            color: white;
-        }
-
-        .spec-item i {
-            font-size: 22px;
-            color: var(--primary);
-            min-width: 25px;
-        }
-
-        .spec-item:hover i {
-            color: white;
-        }
-
-        .spec-info {
-            flex: 1;
-        }
-
-        .spec-label {
-            font-size: 12px;
-            color: var(--gray);
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        .spec-item:hover .spec-label {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .spec-value {
-            font-weight: 700;
-            font-size: 15px;
-        }
-
-        .btn {
-            padding: 16px 32px;
-            border-radius: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-            border: none;
-            text-decoration: none;
-            display: inline-block;
-            text-align: center;
-            font-size: 16px;
-            width: 100%;
-        }
-
-        .btn-primary {
-            background: var(--gradient);
-            color: white;
-            box-shadow: 0 6px 15px rgba(26, 86, 219, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(26, 86, 219, 0.5);
-            background: var(--gradient-light);
-        }
-
-        .btn-primary i {
-            margin-left: 10px;
-        }
-
-        /* Modale de réservation */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(5px);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal-content {
-            background-color: var(--light);
-            margin: 2% auto;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 900px;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            animation: slideUp 0.3s ease;
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .modal-header {
-            background: var(--gradient);
-            color: white;
-            padding: 30px;
-            border-radius: 20px 20px 0 0;
-            position: relative;
-        }
-
-        .modal-header h2 {
-            font-size: 28px;
-            font-weight: 800;
-            margin-bottom: 5px;
-        }
-
-        .modal-header p {
-            opacity: 0.9;
-            font-size: 14px;
-        }
-
-        .close {
-            position: absolute;
-            right: 30px;
-            top: 30px;
-            color: white;
-            font-size: 32px;
-            font-weight: 300;
-            cursor: pointer;
-            transition: var(--transition);
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .close:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: rotate(90deg);
-        }
-
-        .modal-body {
-            padding: 40px;
-        }
-
-        .payment-steps {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 40px;
-            position: relative;
-        }
-
-        .payment-steps::before {
-            content: '';
-            position: absolute;
-            top: 20px;
-            left: 10%;
-            right: 10%;
-            height: 2px;
-            background: var(--gray-light);
-            z-index: 0;
-        }
-
-        .step {
-            text-align: center;
-            position: relative;
-            z-index: 1;
-            flex: 1;
-        }
-
-        .step-number {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--gray-light);
-            color: var(--gray);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 10px;
-            font-weight: 700;
-            transition: var(--transition);
-        }
-
-        .step.active .step-number {
-            background: var(--gradient);
-            color: white;
-            box-shadow: 0 4px 12px rgba(26, 86, 219, 0.4);
-        }
-
-        .step.completed .step-number {
-            background: var(--success);
-            color: white;
-        }
-
-        .step-label {
-            font-size: 13px;
-            color: var(--gray);
-            font-weight: 600;
-        }
-
-        .step.active .step-label {
-            color: var(--primary);
-        }
-
-        .step-content {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
-
-        .step-content.active {
-            display: block;
-        }
-
-        .payment-section {
-            margin-bottom: 30px;
-        }
-
-        .payment-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        .form-section {
-            background: var(--secondary);
-            padding: 30px;
-            border-radius: 12px;
-        }
-
-        .form-section h3 {
-            font-size: 20px;
-            color: var(--dark);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .form-section h3 i {
-            color: var(--primary);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--dark);
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .form-input, .form-select, .form-textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid var(--gray-light);
-            border-radius: 8px;
-            font-size: 15px;
-            transition: var(--transition);
-            background: white;
-        }
-
-        .form-input:focus, .form-select:focus, .form-textarea:focus {
-            outline: none;
+        .search-box input:focus {
             border-color: var(--primary);
+            outline: none;
             box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
         }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 15px;
-        }
-
-        .payment-methods {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .payment-method {
-            border: 2px solid var(--gray-light);
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            cursor: pointer;
-            transition: var(--transition);
-            background: white;
-        }
-
-        .payment-method:hover {
-            border-color: var(--primary);
-        }
-
-        .payment-method.selected {
-            border-color: var(--primary);
-            background: rgba(26, 86, 219, 0.05);
-        }
-
-        .payment-method i {
-            font-size: 32px;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .payment-method span {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--dark);
-        }
-
-        .summary-section {
-            background: var(--gray-light);
-            padding: 30px;
-            border-radius: 12px;
-        }
-
-        .summary-section h3 {
-            font-size: 20px;
-            color: var(--dark);
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid white;
-        }
-
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            font-size: 15px;
-        }
-
-        .summary-label {
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
             color: var(--gray);
         }
 
-        .summary-value {
-            font-weight: 700;
-            color: var(--dark);
-        }
-
-        .summary-total {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 2px solid white;
-        }
-
-        .summary-total .summary-item {
-            font-size: 18px;
-        }
-
-        .summary-total .summary-label {
-            color: var(--dark);
-            font-weight: 700;
-        }
-
-        .summary-total .summary-value {
-            color: var(--primary);
-            font-size: 24px;
-        }
-
-        .promo-code {
+        .filter-group {
             display: flex;
-            gap: 10px;
-            margin-top: 20px;
+            flex-direction: column;
         }
 
-        .promo-code input {
-            flex: 1;
-        }
-
-        .btn-apply {
-            padding: 12px 24px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 8px;
+        .filter-group label {
             font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-size: 0.9rem;
         }
 
-        .btn-apply:hover {
-            background: var(--primary-dark);
-        }
-
-        .terms-checkbox {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin: 25px 0;
-            padding: 20px;
-            background: var(--secondary);
-            border-radius: 10px;
-        }
-
-        .terms-checkbox input[type="checkbox"] {
-            margin-top: 3px;
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-        }
-
-        .terms-checkbox label {
-            font-size: 14px;
-            color: var(--gray);
-            line-height: 1.6;
-        }
-
-        .terms-checkbox label a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .btn-confirm {
-            width: 100%;
-            padding: 18px;
-            background: var(--gradient);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 6px 15px rgba(26, 86, 219, 0.4);
-        }
-
-        .btn-confirm:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(26, 86, 219, 0.5);
-        }
-
-        .btn-confirm:disabled {
-            background: var(--gray);
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .security-badge {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
+        .filter-select {
             padding: 15px;
-            background: rgba(16, 185, 129, 0.1);
-            border-radius: 8px;
-            color: var(--success);
-            font-size: 14px;
-        }
-
-        .security-badge i {
-            font-size: 20px;
-        }
-
-        /* Navigation entre les étapes */
-        .navigation-buttons {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .btn-next, .btn-prev {
-            padding: 14px 28px;
+            border: 2px solid #e2e8f0;
             border-radius: 10px;
-            font-weight: 600;
+            font-size: 1rem;
+            background: white;
             cursor: pointer;
             transition: var(--transition);
-            border: none;
-            font-size: 16px;
         }
 
-        .btn-next {
-            background: var(--gradient);
-            color: white;
-            box-shadow: 0 4px 12px rgba(26, 86, 219, 0.3);
+        .filter-select:focus {
+            border-color: var(--primary);
+            outline: none;
         }
 
-        .btn-next:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(26, 86, 219, 0.4);
-        }
-
-        .btn-prev {
-            background: var(--gray-light);
-            color: var(--dark);
-            border: 2px solid var(--gray);
-        }
-
-        .btn-prev:hover {
-            background: var(--gray);
-            color: white;
-        }
-
-        /* Styles pour l'étape de confirmation */
-        .confirmation-success {
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .confirmation-success i {
-            font-size: 80px;
-            color: var(--success);
-            margin-bottom: 20px;
-        }
-
-        .confirmation-success h3 {
-            font-size: 28px;
-            color: var(--dark);
-            margin-bottom: 15px;
-        }
-
-        .confirmation-success p {
-            color: var(--gray);
-            margin-bottom: 10px;
-            font-size: 16px;
-        }
-
-        .reservation-details {
-            background: var(--gray-light);
-            padding: 25px;
-            border-radius: 12px;
-            margin: 25px 0;
-            text-align: left;
-        }
-
-        .detail-item {
+        .filter-actions {
             display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            gap: 10px;
         }
 
-        .detail-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .detail-label {
-            color: var(--gray);
-            font-weight: 500;
-        }
-
-        .detail-value {
-            color: var(--dark);
-            font-weight: 600;
-        }
-
-        .payment-processing {
-            text-align: center;
-            padding: 30px 20px;
-        }
-
-        .payment-processing i {
-            font-size: 60px;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-
-        /* Boutons optimisés pour l'étape de confirmation */
-        .confirmation-actions {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-
-        .btn-download {
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            border: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
-        }
-
-        .btn-download:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(5, 150, 105, 0.4);
-            background: linear-gradient(135deg, #047857, #0d9c6e);
-        }
-
-        .btn-home {
-            background: linear-gradient(135deg, #7c3aed, #8b5cf6);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            border: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
-        }
-
-        .btn-home:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(124, 58, 237, 0.4);
-            background: linear-gradient(135deg, #6d28d9, #7c3aed);
-        }
-
-        /* Section d'informations détaillées */
-        .detailed-info {
-            background: var(--light);
-            border-radius: 16px;
-            box-shadow: var(--shadow);
-            padding: 40px;
-            margin-bottom: 60px;
-        }
-
-        .info-tabs {
-            display: flex;
-            gap: 20px;
-            border-bottom: 2px solid var(--gray-light);
-            margin-bottom: 30px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-        }
-
-        .tab-btn {
-            padding: 15px 25px;
-            background: none;
-            border: none;
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--gray);
-            cursor: pointer;
-            position: relative;
-            transition: var(--transition);
+        .btn-filter {
+            padding: 15px 20px;
             white-space: nowrap;
         }
 
-        .tab-btn.active {
-            color: var(--primary);
+        /* Section Résultats */
+        .vehicles-results {
+            padding: 60px 0;
+            background: white;
         }
 
-        .tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -12px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--gradient);
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
         }
 
-        .tab-content {
-            display: none;
+        .results-count {
+            color: var(--gray);
+            font-size: 1.1rem;
         }
 
-        .tab-content.active {
-            display: block;
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .feature-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+        .sort-options {
+            display: flex;
+            align-items: center;
             gap: 15px;
         }
 
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
+        .sort-options label {
+            font-weight: 600;
+            color: var(--dark);
         }
 
-        .feature-item i {
-            color: var(--success);
-            font-size: 18px;
+        .sort-select {
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
         }
 
-        .feature-item span {
-            font-size: 15px;
-        }
-
-        .description-text {
-            line-height: 1.8;
-            color: var(--gray);
-            font-size: 15px;
-        }
-
-        .description-text p {
-            margin-bottom: 15px;
-        }
-
-        /* Section véhicules similaires */
-        .similar-vehicles {
-            padding: 60px 0;
-        }
-
-        .section-header {
-            text-align: center;
+        /* Grille des véhicules */
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
             margin-bottom: 50px;
         }
 
-        .section-title {
-            font-size: 36px;
-            font-weight: 800;
-            color: var(--dark);
-            margin-bottom: 15px;
-        }
-
-        .section-subtitle {
-            font-size: 18px;
-            color: var(--gray);
-        }
-
-        .similar-slider {
-            position: relative;
-            padding: 20px 0;
-        }
-
         .vehicle-card {
-            background: var(--light);
-            border-radius: 16px;
+            background: white;
+            border-radius: 15px;
             overflow: hidden;
             box-shadow: var(--shadow);
             transition: var(--transition);
-            height: 100%;
+            position: relative;
         }
 
         .vehicle-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-5px);
             box-shadow: var(--shadow-lg);
         }
 
-        .vehicle-card-image {
-            position: relative;
+        .vehicle-image {
             height: 220px;
             overflow: hidden;
+            position: relative;
         }
 
-        .vehicle-card-image img {
+        .vehicle-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: var(--transition);
         }
 
-        .vehicle-card:hover .vehicle-card-image img {
-            transform: scale(1.1);
+        .vehicle-card:hover .vehicle-image img {
+            transform: scale(1.05);
         }
 
-        .card-badge {
+        .vehicle-badge {
             position: absolute;
             top: 15px;
             right: 15px;
             background: var(--gradient);
             color: white;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
             font-weight: 600;
+            z-index: 2;
         }
 
-        .vehicle-card-content {
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .favorite-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active {
+            color: #ef4444;
+        }
+
+        .vehicle-info {
             padding: 25px;
         }
 
-        .card-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 10px;
+        .vehicle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
         }
 
-        .card-specs {
+        .vehicle-name h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .vehicle-category {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .vehicle-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: right;
+        }
+
+        .vehicle-price span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: var(--gray);
+            display: block;
+        }
+
+        .vehicle-features {
             display: flex;
-            gap: 15px;
+            justify-content: space-between;
             margin-bottom: 20px;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .feature i {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .feature span {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .vehicle-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-details {
+            flex: 1;
+            background: var(--gray-light);
+            color: var(--dark);
+        }
+
+        .btn-details:hover {
+            background: #e2e8f0;
+        }
+
+        /* Pagination KNP */
+        .pagination-custom {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 50px;
             flex-wrap: wrap;
         }
 
-        .card-spec {
+        .pagination-custom ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .pagination-custom li {
+            margin: 0;
+        }
+
+        .pagination-custom a,
+        .pagination-custom span {
             display: flex;
             align-items: center;
-            gap: 5px;
-            font-size: 13px;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .pagination-custom a:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .pagination-custom .active span {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            transform: scale(1.05);
+        }
+
+        .pagination-custom .disabled span {
+            background: var(--gray-light);
+            color: var(--gray);
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .pagination-custom .disabled span:hover {
+            border-color: #e2e8f0;
+            color: var(--gray);
+            transform: none;
+        }
+
+        .pagination-custom .ellipsis {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
             color: var(--gray);
         }
 
-        .card-spec i {
-            color: var(--primary);
+        /* Modal */
+        .vehicle-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
         }
 
-        .card-footer {
+        .vehicle-modal-content {
+            background: white;
+            max-width: 1000px;
+            margin: 50px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.5s ease;
+        }
+
+        .vehicle-modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 20px;
-            border-top: 1px solid var(--gray-light);
-        }
-
-        .card-price {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .card-price span {
-            font-size: 14px;
-            font-weight: 400;
-            color: var(--gray);
-        }
-
-        .btn-card {
-            padding: 10px 20px;
-            background: var(--primary);
+            padding: 25px 30px;
+            background: var(--gradient);
             color: white;
+        }
+
+        .vehicle-modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .close-vehicle-modal {
+            background: none;
             border: none;
-            border-radius: 8px;
-            font-weight: 600;
+            color: white;
+            font-size: 1.8rem;
             cursor: pointer;
             transition: var(--transition);
         }
 
-        .btn-card:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
+        .close-vehicle-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .vehicle-modal-body {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .vehicle-modal-slider {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .vehicle-modal-slider .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .vehicle-modal-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .vehicle-modal-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .vehicle-modal-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vehicle-modal-feature i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .vehicle-modal-equipments {
+            margin: 20px 0;
+        }
+
+        .vehicle-equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .vehicle-equipment-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: var(--gray-light);
+            border-radius: 8px;
+        }
+
+        .vehicle-equipment-item i {
+            color: var(--primary);
+        }
+
+        .vehicle-modal-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .vehicle-modal-specs {
+            margin-top: 20px;
+        }
+
+        .vehicle-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .vehicle-spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .vehicle-spec-name {
+            color: var(--gray);
+        }
+
+        .vehicle-spec-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .vehicle-modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
         }
 
         /* Footer */
@@ -1395,323 +810,96 @@
             font-size: 0.9rem;
         }
 
-        /* Styles pour le formulaire */
-        .form-errors {
-            color: #ef4444;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .alert {
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-
-        .alert-success {
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--success);
-            border: 1px solid var(--success);
-        }
-
-        .alert-error {
-            background: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-            border: 1px solid #ef4444;
-        }
-
-        /* Styles personnalisés pour Flatpickr */
-        .flatpickr-calendar {
-            border-radius: 12px;
-            box-shadow: var(--shadow-lg);
-            border: none;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .flatpickr-day.selected {
-            background: var(--gradient);
-            border-color: var(--primary);
-        }
-
-        .flatpickr-day.today {
-            border-color: var(--primary);
-        }
-
-        .flatpickr-day:hover {
-            background: var(--primary-light);
-            color: white;
-        }
-
-        .flatpickr-time input:hover,
-        .flatpickr-time .flatpickr-am-pm:hover,
-        .flatpickr-time input:focus,
-        .flatpickr-time .flatpickr-am-pm:focus {
-            background: var(--primary-light);
-            color: white;
-        }
-
-        /* Styles pour les champs date et heure */
-        .datetime-field {
-            position: relative;
-        }
-
-        .datetime-field .form-input {
-            padding-right: 40px;
-            cursor: pointer;
-        }
-
-        .datetime-field i {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--primary);
-            pointer-events: none;
-        }
-
-        /* Champs cachés pour Symfony */
-        .hidden-date-input,
-        .hidden-time-input {
-            display: none !important;
-        }
-
-        /* Styles pour l'étape de vérification des informations utilisateur */
-        .user-info-section {
-            background: var(--light);
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: var(--shadow);
-            margin-bottom: 25px;
-        }
-
-        .user-info-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--gray-light);
-        }
-
-        .user-info-title {
-            font-size: 20px;
-            color: var(--dark);
-            font-weight: 700;
-        }
-
-        .user-info-status {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .status-complete {
-            color: var(--success);
-        }
-
-        .status-incomplete {
-            color: var(--warning);
-        }
-
-        .user-info-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .info-group {
-            margin-bottom: 15px;
-        }
-
-        .info-label {
-            font-size: 13px;
-            color: var(--gray);
-            margin-bottom: 5px;
-            display: block;
-        }
-
-        .info-value {
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--dark);
-        }
-
-        .info-missing {
-            color: var(--error);
-            font-style: italic;
-        }
-
-        .info-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 25px;
-        }
-
-        .btn-edit {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-edit:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        .btn-continue {
-            background: var(--success);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-continue:hover {
-            background: #0da271;
-            transform: translateY(-2px);
-        }
-
-        .btn-continue:disabled {
-            background: var(--gray);
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .user-info-form {
-            background: var(--secondary);
-            padding: 25px;
-            border-radius: 12px;
-            margin-top: 20px;
+        /* Loading animation */
+        .loading {
             display: none;
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
         }
 
-        .user-info-form.active {
-            display: block;
-            animation: fadeIn 0.3s ease;
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
         }
 
-        .form-row-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
-        .form-row-3 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
+        /* No results */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
         }
 
-        .form-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .btn-save {
-            background: var(--success);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-save:hover {
-            background: #0da271;
-        }
-
-        .btn-cancel {
-            background: var(--gray-light);
-            color: var(--dark);
-            border: 2px solid var(--gray);
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-cancel:hover {
-            background: var(--gray);
-            color: white;
-        }
-
-        .info-alert {
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid var(--warning);
-            color: var(--warning);
-            padding: 15px;
-            border-radius: 8px;
+        .no-results i {
+            font-size: 4rem;
             margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            color: #e2e8f0;
         }
 
-        .info-alert i {
-            font-size: 18px;
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark);
         }
 
-        /* Styles pour les dates indisponibles */
-        .flatpickr-day.unavailable {
-            background: rgba(239, 68, 68, 0.1);
-            color: #ef4444;
-            border: 1px solid #ef4444;
-            text-decoration: line-through;
-            cursor: not-allowed;
+        /* Animations */
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .flatpickr-day.unavailable:hover {
-            background: rgba(239, 68, 68, 0.2);
-            color: #ef4444;
-        }
-
-        .unavailable-dates-info {
-            background: rgba(239, 68, 68, 0.05);
-            border: 1px solid rgba(239, 68, 68, 0.2);
+        /* Notification */
+        .vehicle-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #3b82f6;
+            color: white;
             border-radius: 8px;
-            padding: 12px 15px;
-            margin-top: 10px;
-            font-size: 13px;
-            color: #ef4444;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
         }
 
-        .unavailable-dates-info i {
-            font-size: 14px;
+        .vehicle-notification.success {
+            background: #10b981;
+        }
+
+        .vehicle-notification.error {
+            background: #ef4444;
+        }
+
+        .vehicle-notification.warning {
+            background: #f59e0b;
         }
 
         /* Responsive */
         @media (max-width: 1200px) {
-            .reservation-grid {
-                grid-template-columns: 1fr;
+            .vehicles-hero h1 {
+                font-size: 3rem;
             }
 
-            .payment-grid {
-                grid-template-columns: 1fr;
+            .search-filters {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
             }
         }
 
@@ -1719,2052 +907,906 @@
             .nav-links, .auth-buttons {
                 display: none;
             }
-            
+
             .hamburger {
                 display: block;
             }
 
+            .search-filters {
+                grid-template-columns: 1fr;
+            }
+
+            .vehicle-modal-details {
+                grid-template-columns: 1fr;
+            }
+
             .footer-content {
                 grid-template-columns: repeat(2, 1fr);
-            }
-
-            .confirmation-actions {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn-download, .btn-home {
-                width: 100%;
-                max-width: 250px;
-            }
-
-            .user-info-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-row-2, .form-row-3 {
-                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 768px) {
-            .vehicle-header h1 {
-                font-size: 24px;
+            .vehicles-hero {
+                padding: 80px 0 60px;
             }
 
-            .price-value {
-                font-size: 28px;
+            .vehicles-hero h1 {
+                font-size: 2.5rem;
             }
 
-            .specs-grid {
+            .results-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .vehicles-grid {
                 grid-template-columns: 1fr;
             }
 
-            .feature-list {
-                grid-template-columns: 1fr;
-            }
-
-            .thumbnail-gallery {
+            .vehicle-modal-features {
                 grid-template-columns: repeat(2, 1fr);
             }
 
-            .detailed-info {
-                padding: 20px;
+            .vehicle-equipment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .vehicle-actions {
+                flex-direction: column;
             }
 
-            .modal-content {
-                width: 95%;
-                margin: 5% auto;
-            }
-
-            .modal-header {
-                padding: 20px;
-            }
-
-            .modal-body {
-                padding: 20px;
-            }
-
-            .payment-methods {
+            .vehicle-modal-features {
                 grid-template-columns: 1fr;
             }
 
-            .form-row {
+            .vehicle-specs-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .vehicle-modal-actions {
+                flex-direction: column;
             }
 
             .footer-content {
                 grid-template-columns: 1fr;
             }
 
-            .main-image {
-                height: 300px;
+            .pagination-custom {
+                gap: 4px;
             }
 
-            .info-actions {
-                flex-direction: column;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .section-title {
-                font-size: 28px;
+            .pagination-custom a,
+            .pagination-custom span {
+                min-width: 36px;
+                height: 36px;
+                padding: 0 8px;
+                font-size: 0.9rem;
             }
 
-            .vehicle-card-content {
-                padding: 15px;
-            }
-
-            .card-footer {
-                flex-direction: column;
-                gap: 15px;
-                align-items: flex-start;
-            }
-
-            .btn-card {
-                width: 100%;
-            }
-
-            .thumbnail-gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .thumbnail {
-                height: 80px;
-            }
-
-            .payment-steps {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .payment-steps::before {
-                display: none;
-            }
-
-            .step {
-                display: flex;
-                align-items: center;
-                gap: 15px;
-                text-align: left;
-            }
-
-            .step-number {
-                margin: 0;
+            .pagination-custom .ellipsis {
+                min-width: 36px;
+                height: 36px;
+                padding: 0 8px;
             }
         }
     </style>
-     <style>
-     
-        
-        /* css mobil */
-        
-        /* Styles pour le menu utilisateur mobile */
-.mobile-user-section {
-    width: 100%;
-    margin-bottom: 30px;
-    text-align: center;
-    position: relative;
-}
 
-.mobile-user-profile {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    padding: 20px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    border-radius: 15px;
-    transition: var(--transition);
-}
-
-.mobile-user-profile:hover {
-    background: var(--gray-light);
-}
-
-.mobile-user-profile.active {
-    background: var(--gray-light);
-}
-
-.mobile-user-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mobile-avatar-img {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--primary);
-    transition: var(--transition);
-}
-
-.mobile-user-profile:hover .mobile-avatar-img {
-    transform: scale(1.05);
-}
-
-.mobile-default-avatar {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: var(--gradient);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: 700;
-    font-size: 24px;
-    border: 3px solid var(--primary);
-    transition: var(--transition);
-}
-
-.mobile-user-profile:hover .mobile-default-avatar {
-    transform: scale(1.05);
-}
-
-.mobile-user-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-}
-
-.mobile-user-name {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--dark);
-}
-
-.mobile-admin-badge {
-    background: var(--accent);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 15px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.mobile-dropdown-arrow {
-    font-size: 14px;
-    color: var(--gray);
-    transition: var(--transition);
-    margin-top: 5px;
-}
-
-.mobile-user-profile.active .mobile-dropdown-arrow {
-    transform: rotate(180deg);
-    color: var(--primary);
-}
-
-/* Menu déroulant mobile - caché par défaut */
-.mobile-user-dropdown {
-    display: none;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-    background: white;
-    border-radius: 12px;
-    padding: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    margin-top: 10px;
-    animation: slideDown 0.3s ease;
-}
-
-.mobile-user-dropdown.active {
-    display: flex;
-}
-
-@keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.mobile-menu-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 12px 16px;
-    text-decoration: none;
-    color: var(--dark);
-    border-radius: 8px;
-    transition: var(--transition);
-    font-weight: 500;
-    font-size: 16px;
-}
-
-.mobile-menu-item:hover {
-    background: var(--primary-light);
-    color: white;
-    transform: translateX(5px);
-}
-
-.mobile-menu-item i {
-    color: var(--primary);
-    width: 20px;
-    text-align: center;
-    transition: var(--transition);
-}
-
-.mobile-menu-item:hover i {
-    color: white;
-}
-
-.mobile-menu-item.logout {
-    color: #ef4444;
-}
-
-.mobile-menu-item.logout:hover {
-    background: #ef4444;
-    color: white;
-}
-
-.mobile-menu-item.logout:hover i {
-    color: white;
-}
-
-/* Menu mobile principal */
-.mobile-menu {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 80%;
-    height: 110%;
-    background: var(--light);
-    z-index: 2000;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    padding: 40px 20px;
-     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-    backdrop-filter: blur(10px);
-    background: rgba(255, 255, 255, 0.9);
-}
-
-.mobile-menu.active {
-    transform: translateX(0);
-}
-
-.mobile-menu .close-menu {
-    position: absolute;
-    top: 25px;
-    right: 25px;
-    background: none;
-    border: none;
-    font-size: 1.8rem;
-    color: var(--dark);
-    cursor: pointer;
-}
-
-.mobile-nav-links {
-    list-style: none;
-    text-align: center;
-    margin-bottom: 30px;
-    width: 100%;
-}
-
-.mobile-nav-links li {
-    margin: 15px 0;
-}
-
-.mobile-nav-link {
-    font-size: 1.3rem;
-    color: var(--dark);
-    text-decoration: none;
-    font-weight: 600;
-    transition: var(--transition);
-    display: block;
-    padding: 12px 20px;
-    border-radius: 10px;
-}
-
-.mobile-nav-link:hover,
-.mobile-nav-link.active {
-    color: var(--primary);
-    background: var(--gray-light);
-}
-
-.mobile-auth-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    width: 100%;
-    max-width: 300px;
-}
-
-.mobile-auth-buttons .btn {
-    width: 100%;
-    padding: 15px 20px;
-    font-size: 16px;
-}
-        
-    </style>
-   
-    
-</head>
-<body>
     <!-- Header -->
     {% include "site/link/navbar.html.twig" %}
+    {% include "site/link/navbarmobil.html.twig" %}
 
-    <!-- Menu Mobile -->
-    <div class="mobile-menu" id="mobileMenu">
-        <button class="close-menu">
-            <i class="fas fa-times"></i>
-        </button>
-        
-        <!-- Menu utilisateur connecté -->
-        {% if app.user %}
-        <div class="mobile-user-section">
-            <div class="mobile-user-profile" id="mobileUserProfile">
-                <div class="mobile-user-avatar">
-                    {% if app.user.photoProfil %}
-                        <img src="{{ asset('uploads/profils/' ~ app.user.photoProfil) }}" 
-                             alt="Photo de profil" 
-                             class="mobile-avatar-img">
-                    {% else %}
-                        <div class="mobile-default-avatar">
-                            {{ app.user.prenom|first|upper }}{{ app.user.nom|first|upper }}
-                        </div>
-                    {% endif %}
-                </div>
-                <div class="mobile-user-info">
-                    <span class="mobile-user-name">{{ app.user.prenom }} {{ app.user.nom }}</span>
-                    {% if 'ROLE_ADMIN' in app.user.roles %}
-                        <span class="mobile-admin-badge">ADMIN</span>
-                    {% endif %}
-                    <i class="fas fa-chevron-down mobile-dropdown-arrow"></i>
-                </div>
-            </div>
-            
-            <!-- Menu déroulant caché par défaut -->
-            <div class="mobile-user-dropdown" id="mobileUserDropdown">
-                <a href="{{ path('app_profile') }}" class="mobile-menu-item">
-                    <i class="fas fa-user"></i>
-                    Mon Profil
-                </a>
-                <a href="{{ path('app_logout') }}" class="mobile-menu-item logout">
-                    <i class="fas fa-sign-out-alt"></i>
-                    Déconnexion
-                </a>
-            </div>
-        </div>
-        
-        <!-- Menu navigation -->
-        <ul class="mobile-nav-links">
-            <li><a href="{{ path('app_site') }}" class="mobile-nav-link">Accueil</a></li>
-            <li><a href="{{ path('app_vehicule_location') }}" class="mobile-nav-link">Véhicules</a></li>
-            <li><a href="{{ path('app_site') }}#services" class="mobile-nav-link">Services</a></li>
-            {#<li><a href="#rent" class="mobile-nav-link">Louer sa Voiture</a></li>#}
-            {#<li><a href="{{ path('app_apropos') }}" class="mobile-nav-link">À Propos</a></li>#}
-            <li><a href="{{ path('app_site') }}#contact" class="mobile-nav-link">Contact</a></li>
-        </ul>
-        
-        {% else %}
-        <!-- Menu navigation pour utilisateur non connecté -->
-        <ul class="mobile-nav-links">
-            <li><a href="{{ path('app_site') }}" class="mobile-nav-link">Accueil</a></li>
-            <li><a href="{{ path('app_vehicule_location') }}" class="mobile-nav-link">Véhicules</a></li>
-            <li><a href="{{ path('app_site') }}#services" class="mobile-nav-link">Services</a></li>
-            {#<li><a href="#rent" class="mobile-nav-link">Louer sa Voiture</a></li>#}
-            {#<li><a href="#about" class="mobile-nav-link">À Propos</a></li>#}
-            <li><a href="{{ path('app_site') }}contact" class="mobile-nav-link">Contact</a></li>
-        </ul>
-        
-        <!-- Boutons de connexion/inscription -->
-        <div class="mobile-auth-buttons">
-            <a href="{{ path('app_login') }}" class="btn btn-outline">Connexion</a>
-            <a href="{{ path('app_register') }}" class="btn btn-primary">Inscription</a>
-        </div>
-        {% endif %}
-    </div>
-
-    <!-- Breadcrumb -->
-    <div class="breadcrumb">
+    <!-- Hero Section -->
+    <section class="vehicles-hero">
         <div class="container">
-            <ul class="breadcrumb-list">
-                <li><a href="{{ path('app_site') }}">Accueil</a></li>
-                <li><a href="{{ path('app_vehicule_location') }}">Véhicules</a></li>
-                <li><span>Réservation - {{ vehicule.marque }} {{ vehicule.modele }}</span></li>
-            </ul>
+            <h1>Notre Flotte de Véhicules</h1>
+            <p>Trouvez facilement le véhicule qu'il vous faut avec SAFARLOC</p>
+            <p>Louez rapidement, au meilleur prix, auprès de loueurs fiables partout sur l'île.</p>
         </div>
-    </div>
+    </section>
 
-    <!-- Section principale de réservation -->
-    <section class="reservation-section">
+    <!-- Section Filtres et Recherche -->
+    <section class="filters-section">
         <div class="container">
-            <!-- Messages flash -->
-            {% for message in app.flashes('success') %}
-                <div class="alert alert-success">
-                    <i class="fas fa-check-circle"></i> {{ message }}
-                </div>
-            {% endfor %}
-
-            {% for message in app.flashes('error') %}
-                <div class="alert alert-error">
-                    <i class="fas fa-exclamation-circle"></i> {{ message }}
-                </div>
-            {% endfor %}
-
-            <div class="reservation-grid">
-                <!-- Galerie d'images -->
-                <div class="vehicle-gallery">
-                    <div class="main-image">
-                        <div class="gallery-badge">
-                            <i class="fas fa-star"></i> {{ vehicule.marque }}
-                        </div>
-                        <button class="favorite-btn" onclick="toggleFavorite()">
-                            <i class="far fa-heart"></i>
-                        </button>
-                        
-                        <div class="swiper main-image-slider">
-                            <div class="swiper-wrapper">
-                                {% if vehicule.photos is defined and vehicule.photos is not empty %}
-                                    {% for photo in vehicule.photos %}
-                                        <div class="swiper-slide">
-                                            <img src="{{ vich_uploader_asset(photo, 'fichierFile') }}" 
-                                                 alt="{{ vehicule.marque }} {{ vehicule.modele }} - Photo {{ loop.index }}">
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="swiper-slide">
-                                        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800" 
-                                             alt="{{ vehicule.marque }} {{ vehicule.modele }}">
-                                    </div>
-                                {% endif %}
-                            </div>
-                            <div class="swiper-button-next"></div>
-                            <div class="swiper-button-prev"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="thumbnail-gallery">
-                        {% if vehicule.photos is defined and vehicule.photos is not empty %}
-                            {% for photo in vehicule.photos %}
-                                <div class="thumbnail {% if loop.first %}active{% endif %}" onclick="changeMainImage({{ loop.index0 }})">
-                                    <img src="{{ vich_uploader_asset(photo, 'fichierFile') }}" 
-                                         alt="Miniature {{ loop.index }}">
-                                </div>
-                            {% endfor %}
-                        {% else %}
-                            <div class="thumbnail active" onclick="changeMainImage(0)">
-                                <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=200" alt="Vue 1">
-                            </div>
-                        {% endif %}
-                    </div>
+            <div class="search-filters">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Rechercher un véhicule, une marque, un modèle...">
+                    <i class="fas fa-search"></i>
                 </div>
 
-                <!-- Détails du véhicule et bouton de réservation -->
-                <div class="vehicle-details">
-                    <div class="vehicle-header">
-                        <h1>{{ vehicule.marque }} {{ vehicule.modele }}</h1>
-                        <div class="vehicle-rating">
-                            <div class="stars">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star-half-alt"></i>
-                            </div>
-                            <span class="reviews">4.8 ({{ vehicule.reservations|length }} réservations)</span>
-                        </div>
-                    </div>
+                <div class="filter-group">
+                    <label for="categoryFilter">Catégorie</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">Toutes les catégories</option>
+                        {% for category in categories %}
+                            <option value="{{ category.nom|lower }}">{{ category.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
 
-                    <div class="price-section">
-                        <div class="price-label">À partir de</div>
-                        <div class="price-value">
-                            {{ vehicule.prixJour }}€
-                            <span class="price-period">/ jour</span>
-                        </div>
-                    </div>
+                <div class="filter-group">
+                    <label for="priceFilter">Prix max/jour</label>
+                    <select id="priceFilter" class="filter-select">
+                        <option value="">Tous les prix</option>
+                        <option value="50">Moins de 50€</option>
+                        <option value="80">Moins de 80€</option>
+                        <option value="120">Moins de 120€</option>
+                        <option value="200">Moins de 200€</option>
+                    </select>
+                </div>
 
-                    <div class="specs-grid">
-                        <div class="spec-item">
-                            <i class="fas fa-users"></i>
-                            <div class="spec-info">
-                                <span class="spec-label">Passagers</span>
-                                <div class="spec-value">{{ vehicule.nbPlaces ?? '5' }} places</div>
-                            </div>
-                        </div>
-                        <div class="spec-item">
-                            <i class="fas fa-cogs"></i>
-                            <div class="spec-info">
-                                <span class="spec-label">Transmission</span>
-                                <div class="spec-value">{{ vehicule.transmission ?? 'Manuelle' }}</div>
-                            </div>
-                        </div>
-                        <div class="spec-item">
-                            <i class="fas fa-suitcase"></i>
-                            <div class="spec-info">
-                                <span class="spec-label">Bagages</span>
-                                <div class="spec-value">{{ vehicule.nbPortes ?? '5' }} portes</div>
-                            </div>
-                        </div>
-                        <div class="spec-item">
-                            <i class="fas fa-gas-pump"></i>
-                            <div class="spec-info">
-                                <span class="spec-label">Carburant</span>
-                                <div class="spec-value">{{ vehicule.typeCarburant ?? 'Essence' }}</div>
-                            </div>
-                        </div>
-                        <div class="spec-item">
-                            <i class="fas fa-door-open"></i>
-                            <div class="spec-info">
-                                <span class="spec-label">Portes</span>
-                                <div class="spec-value">{{ vehicule.nbPortes ?? '5' }} portes</div>
-                            </div>
-                        </div>
-                        <div class="spec-item">
-                            <i class="fas fa-tachometer-alt"></i>
-                            <div class="spec-info">
-                                <span class="spec-label">Kilométrage</span>
-                                <div class="spec-value">Illimité</div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="filter-group">
+                    <label for="fuelFilter">Carburant</label>
+                    <select id="fuelFilter" class="filter-select">
+                        <option value="">Tous les carburants</option>
+                        <option value="essence">Essence</option>
+                        <option value="diesel">Diesel</option>
+                        <option value="hybride">Hybride</option>
+                        <option value="electrique">Électrique</option>
+                    </select>
+                </div>
 
-                    <button class="btn btn-primary" onclick="openReservationModal()">
-                        Continuer la réservation
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
+                <div class="filter-actions">
+                    <button id="resetFilters" class="btn btn-outline">Réinitialiser</button>
+                    <button id="applyFilters" class="btn btn-primary">Appliquer</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Résultats -->
+    <section class="vehicles-results">
+        <div class="container">
+            <div class="results-header">
+                <div class="results-count" id="resultsCount">
+                    {{ vehicules.getTotalItemCount }} véhicule{{ vehicules.getTotalItemCount > 1 ? 's' : '' }} trouvé{{ vehicules.getTotalItemCount > 1 ? 's' : '' }}
+                </div>
+                <div class="sort-options">
+                    <label for="sortSelect">Trier par :</label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="name-asc">Nom A-Z</option>
+                        <option value="name-desc">Nom Z-A</option>
+                        <option value="year-desc">Plus récent</option>
+                    </select>
                 </div>
             </div>
 
-            <!-- Section d'informations détaillées -->
-            <div class="detailed-info">
-              <div class="info-tabs">
-  <button class="tab-btn active" onclick="switchTab(event,'description')">Description</button>
-  <button class="tab-btn" onclick="switchTab(event,'features')">Caractéristiques</button>
-  <button class="tab-btn" onclick="switchTab(event,'equipments')">Équipements</button>
-  <button class="tab-btn" onclick="switchTab(event,'specifications')">Spécifications</button>
-  <button class="tab-btn" onclick="switchTab(event,'conditions')">Conditions</button>
-  <button class="tab-btn" onclick="switchTab(event,'insurance')">Assurance</button>
-</div>
-
-
-                <div id="description" class="tab-content active">
-                    <div class="description-text">
-                        <p>{{ vehicule.description ?? 'Véhicule de qualité, parfaitement entretenu et prêt pour la route.' }}</p>
-                        <p><strong>Année :</strong> {{ vehicule.annee ?? '2023' }}</p>
-                        <p><strong>Kilométrage :</strong> {{ vehicule.kilometrage ?? 'Faible' }} km</p>
-                        {% if vehicule.commentaire %}
-                            <p><strong>Commentaire :</strong> {{ vehicule.commentaire }}</p>
-                        {% endif %}
-                    </div>
-                </div>
-
-                <div id="features" class="tab-content">
-                    <div class="feature-list">
-                        <!-- Caractéristiques dynamiques du véhicule -->
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Transmission : {{ vehicule.transmission ?? 'Manuelle' }}</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Carburant : {{ vehicule.typeCarburant ?? 'Essence' }}</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Places : {{ vehicule.nbPlaces ?? '5' }} passagers</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Portes : {{ vehicule.nbPortes ?? '5' }} portes</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Cylindrée : {{ vehicule.cylindree ?? '1.6L' }}</span>
-                        </div>
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Puissance : {{ vehicule.puissanceFiscale ?? '120' }} CV</span>
-                        </div>
-                        {% if vehicule.consommation %}
-                        <div class="feature-item">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Consommation : {{ vehicule.consommation }} L/100km</span>
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
-
-                <div id="equipments" class="tab-content">
-                    <div class="feature-list">
-                        <!-- Équipements de sécurité -->
-                        <h4 style="color: var(--primary); margin: 20px 0 15px; grid-column: 1 / -1;">Sécurité</h4>
-                        
-                        {% if vehicule.equipements is defined and vehicule.equipements is not empty %}
-                            {% for equipement in vehicule.equipements %}
-                                {% if equipement.nom in ['Ceintures de Sécurité', 'Système de Freinage Antiblocage (ABS)', 
-                                                       'Contrôle Électronique de Stabilité (EPS)', 'Assistance au Freinage d\'Urgence (AFU)',
-                                                       'Extincteur', 'Kit de Premiers Secours', 'Triangle de Pré-signalisation', 
-                                                       'Gilet Réfléchissant'] %}
-                                <div class="feature-item">
-                                    <i class="fas fa-shield-alt" style="color: #ef4444;"></i>
-                                    <span>{{ equipement.nom }}</span>
-                                </div>
-                                {% endif %}
-                            {% endfor %}
-                        {% endif %}
-
-                        <!-- Équipements de confort -->
-                        <h4 style="color: var(--primary); margin: 20px 0 15px; grid-column: 1 / -1;">Confort et Technologie</h4>
-                        
-                        {% if vehicule.equipements is defined and vehicule.equipements is not empty %}
-                            {% for equipement in vehicule.equipements %}
-                                {% if equipement.nom in ['GPS', 'Bluetooth', 'Climatisation', 'Feux de Jour', 'Assistance au Stationnement'] %}
-                                <div class="feature-item">
-                                    <i class="fas fa-star" style="color: var(--accent);"></i>
-                                    <span>{{ equipement.nom }}</span>
-                                </div>
-                                {% endif %}
-                            {% endfor %}
-                        {% endif %}
-
-                        <!-- Équipements mécaniques -->
-                        <h4 style="color: var(--primary); margin: 20px 0 15px; grid-column: 1 / -1;">Mécanique</h4>
-                        
-                        {% if vehicule.equipements is defined and vehicule.equipements is not empty %}
-                            {% for equipement in vehicule.equipements %}
-                                {% if equipement.nom in ['Pneus et roue de secours'] %}
-                                <div class="feature-item">
-                                    <i class="fas fa-cog" style="color: var(--primary);"></i>
-                                    <span>{{ equipement.nom }}</span>
-                                </div>
-                                {% endif %}
-                            {% endfor %}
-                        {% endif %}
-
-                        <!-- Message si aucun équipement -->
-                        {% if vehicule.equipements is not defined or vehicule.equipements is empty %}
-                        <div class="no-equipments" style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--gray);">
-                            <i class="fas fa-info-circle" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
-                            <p>Aucun équipement supplémentaire n' est configuré pour ce véhicule.</p>
-                        </div>
-                        {% endif %}
-                    </div>
-                </div>
-
-                <div id="specifications" class="tab-content">
-                    <div class="specs-detailed">
-                        <div class="specs-grid-detailed">
-                            <div class="spec-group">
-                                <h4 style="color: var(--primary); margin-bottom: 15px;">Moteur</h4>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Type de carburant</span>
-                                    <span class="spec-value">{{ vehicule.typeCarburant ?? 'Essence' }}</span>
-                                </div>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Cylindrée</span>
-                                    <span class="spec-value">{{ vehicule.cylindree ?? '1.6L' }}</span>
-                                </div>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Puissance fiscale</span>
-                                    <span class="spec-value">{{ vehicule.puissanceFiscale ?? '120' }} CV</span>
-                                </div>
-                                {% if vehicule.consommation %}
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Consommation mixte</span>
-                                    <span class="spec-value">{{ vehicule.consommation }} L/100km</span>
-                                </div>
-                                {% endif %}
-                            </div>
-
-                            <div class="spec-group">
-                                <h4 style="color: var(--primary); margin-bottom: 15px;">Dimensions</h4>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Nombre de places</span>
-                                    <span class="spec-value">{{ vehicule.nbPlaces ?? '5' }}</span>
-                                </div>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Nombre de portes</span>
-                                    <span class="spec-value">{{ vehicule.nbPortes ?? '5' }}</span>
-                                </div>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Transmission</span>
-                                    <span class="spec-value">{{ vehicule.transmission ?? 'Manuelle' }}</span>
-                                </div>
-                            </div>
-
-                            <div class="spec-group">
-                                <h4 style="color: var(--primary); margin-bottom: 15px;">Informations générales</h4>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Année</span>
-                                    <span class="spec-value">{{ vehicule.annee ?? '2023' }}</span>
-                                </div>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Kilométrage</span>
-                                    <span class="spec-value">{{ vehicule.kilometrage ?? 'Faible' }} km</span>
-                                </div>
-                                <div class="spec-item-detailed">
-                                    <span class="spec-label">Immatriculation</span>
-                                    <span class="spec-value">{{ vehicule.immatriculation ?? 'Non spécifiée' }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="conditions" class="tab-content">
-                    <div class="description-text">
-                        <h4 style="color: var(--primary); margin-bottom: 15px;">Conditions générales de location</h4>
-                        
-                        <div class="conditions-list">
-                            <div class="condition-item">
-                                <i class="fas fa-user" style="color: var(--primary);"></i>
-                                <div>
-                                    <strong>Âge minimum :</strong> 25 ans avec 2 ans de permis de conduire minimum.
-                                </div>
-                            </div>
-                            
-                            <div class="condition-item">
-                                <i class="fas fa-credit-card" style="color: var(--primary);"></i>
-                                <div>
-                                    <strong>Caution :</strong> {{ vehicule.caution ?? '1500' }}€ (bloquée sur carte)
-                                </div>
-                            </div>
-                            
-                            <div class="condition-item">
-                                <i class="fas fa-road" style="color: var(--primary);"></i>
-                                <div>
-                                    <strong>Kilométrage :</strong> Illimité inclus
-                                </div>
-                            </div>
-                            
-                            <div class="condition-item">
-                                <i class="fas fa-gas-pump" style="color: var(--primary);"></i>
-                                <div>
-                                    <strong>Carburant :</strong> Plein à prendre et à rendre
-                                </div>
-                            </div>
-                            
-                            <div class="condition-item">
-                                <i class="fas fa-calendar" style="color: var(--primary);"></i>
-                                <div>
-                                    <strong>Retard :</strong> Majoration de 25% du prix journalier par heure de retard
-                                </div>
-                            </div>
-                            
-                            {% if vehicule.condtionGenerales %}
-                            <div class="condition-item">
-                                <i class="fas fa-file-contract" style="color: var(--primary);"></i>
-                                <div>
-                                    <strong>Conditions spécifiques :</strong> {{ vehicule.condtionGenerales }}
-                                </div>
-                            </div>
+            <!-- Grille des véhicules -->
+            <div class="vehicles-grid" id="vehiclesGrid">
+                {% for vehicule in vehicules %}
+                    <div class="vehicle-card" data-vehicle-id="{{ vehicule.id }}">
+                        <div class="vehicle-image">
+                            {% if vehicule.photos is defined and vehicule.photos is not empty and vehicule.photos.first %}
+                                <img src="{{ vich_uploader_asset(vehicule.photos.first, 'fichierFile') }}"
+                                     alt="{{ vehicule.marque }} {{ vehicule.modele }}"
+                                     loading="lazy">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1000&q=80"
+                                     alt="Image non disponible"
+                                     loading="lazy">
                             {% endif %}
+                            <div class="vehicle-badge">{{ vehicule.category.nom ?? vehicule.marque }}</div>
+                            <button class="favorite-btn" data-vehicle-id="{{ vehicule.id }}">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="vehicle-info">
+                            <div class="vehicle-header">
+                                <div class="vehicle-name">
+                                    <h3>{{ vehicule.marque }} {{ vehicule.modele }}</h3>
+                                    <div class="vehicle-category">{{ vehicule.category.nom ?? vehicule.marque }} • {{ vehicule.annee }}</div>
+                                </div>
+                                <div class="vehicle-price">
+                                    {% if vehicule.prixJour is defined and vehicule.prixJour %}
+                                        {{ vehicule.prixJour }}€<span>/jour</span>
+                                    {% else %}
+                                        Sur demande<span>/jour</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="vehicle-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-friends"></i>
+                                    <span>{{ vehicule.nbPlaces|default(5) }} places</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-suitcase"></i>
+                                    <span>{{ vehicule.nbPortes|default(5) }} portes</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-gas-pump"></i>
+                                    <span>{{ vehicule.typeCarburant|default('Essence') }}</span>
+                                </div>
+                            </div>
+                            <div class="vehicle-actions">
+                                <button class="btn btn-details" data-vehicle-id="{{ vehicule.id }}">Détails</button>
+                                {% if vehicule.id is defined %}
+                                    <a href="{{ path('app_reservation_vehicule', {'id': vehicule.id}) }}" class="btn btn-primary">Réserver</a>
+                                {% else %}
+                                    <button class="btn btn-primary" disabled>Réserver</button>
+                                {% endif %}
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                <div id="insurance" class="tab-content">
-                    <div class="description-text">
-                        <h4 style="color: var(--primary); margin-bottom: 15px;">Options d'assurance</h4>
-                        
-                        <div class="insurance-options">
-                            <div class="insurance-option">
-                                <h5 style="color: var(--success); margin-bottom: 10px;">Assurance de base (incluse)</h5>
-                                <p><strong>Franchise :</strong> {{ vehicule.caution ?? '1500' }}€</p>
-                                <p><strong>Couverture :</strong> Responsabilité civile, protection du véhicule</p>
-                            </div>
-                            
-                            <div class="insurance-option" style="margin-top: 20px;">
-                                <h5 style="color: var(--accent); margin-bottom: 10px;">Protection Premium (+25€/jour)</h5>
-                                <p><strong>Franchise réduite :</strong> 300€</p>
-                                <p><strong>Avantages :</strong> Franchise réduite, assistance 24h/24</p>
-                            </div>
-                            
-                            <div class="insurance-option" style="margin-top: 20px;">
-                                <h5 style="color: var(--primary); margin-bottom: 10px;">Protection Intégrale (+45€/jour)</h5>
-                                <p><strong>Franchise :</strong> 0€</p>
-                                <p><strong>Avantages :</strong> Couverture complète, zéro franchise, tous risques</p>
-                            </div>
-                        </div>
+                {% else %}
+                    <div class="no-results">
+                        <i class="fas fa-car-crash"></i>
+                        <h3>Aucun véhicule trouvé</h3>
+                        <p>Aucun véhicule n'est actuellement disponible dans notre flotte.</p>
                     </div>
-                </div>
+                {% endfor %}
             </div>
+
+            <!-- Pagination -->
+            {% if vehicules.getTotalItemCount > 0 %}
+                <div class="pagination-custom">
+                    {{ knp_pagination_render(vehicules) }}
+                </div>
+            {% endif %}
         </div>
     </section>
 
-    <!-- Section Véhicules Similaires -->
-    <section class="similar-vehicles">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Véhicules Similaires</h2>
-                <p class="section-subtitle">Découvrez d'autres {{ vehicule.marque }} qui pourraient vous intéresser</p>
-            </div>
-
-            <div class="swiper similar-slider">
-                <div class="swiper-wrapper">
-                    {% for similar in similarVehicles %}
-                        <div class="swiper-slide">
-                            <div class="vehicle-card">
-                                <div class="vehicle-card-image">
-                                    {% if similar.photos is defined and similar.photos is not empty and similar.photos.first %}
-                                        <img src="{{ vich_uploader_asset(similar.photos.first, 'fichierFile') }}" 
-                                             alt="{{ similar.marque }} {{ similar.modele }}">
-                                    {% else %}
-                                        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=250&fit=crop" 
-                                             alt="{{ similar.marque }} {{ similar.modele }}">
-                                    {% endif %}
-                                    <div class="card-badge">{{ similar.category.nom ?? similar.marque }}</div>
-                                </div>
-                                <div class="vehicle-card-content">
-                                    <h3 class="card-title">{{ similar.marque }} {{ similar.modele }}</h3>
-                                    <div class="card-specs">
-                                        <div class="card-spec">
-                                            <i class="fas fa-user-friends"></i>
-                                            <span>{{ similar.nbPlaces ?? '5' }} places</span>
-                                        </div>
-                                        <div class="card-spec">
-                                            <i class="fas fa-cogs"></i>
-                                            <span>{{ similar.transmission ?? 'Manuelle' }}</span>
-                                        </div>
-                                        <div class="card-spec">
-                                            <i class="fas fa-gas-pump"></i>
-                                            <span>{{ similar.typeCarburant ?? 'Essence' }}</span>
-                                        </div>
-                                    </div>
-                                    <div class="card-footer">
-                                        <div class="card-price">
-                                            {{ similar.prixJour ?? '0' }}€<span>/jour</span>
-                                        </div>
-                                        <a href="{{ path('app_reservation_vehicule', {'id': similar.id}) }}" class="btn-card">
-                                            Réserver
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    {% else %}
-                        <div class="swiper-slide">
-                            <div class="no-similar-vehicles" style="text-align: center; padding: 40px; color: var(--gray);">
-                                <i class="fas fa-car" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.5;"></i>
-                                <h3 style="color: var(--dark); margin-bottom: 10px;">Aucun véhicule similaire trouvé</h3>
-                                <p>Découvrez notre collection complète de véhicules</p>
-                                <a href="{{ path('app_vehicule_location') }}" class="btn btn-primary" style="margin-top: 20px;">
-                                    Voir tous les véhicules
-                                </a>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-pagination"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Modale de réservation -->
-    <div id="reservationModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Finaliser votre réservation</h2>
-                <p>{{ vehicule.marque }} {{ vehicule.modele }}</p>
-                <span class="close" onclick="closeReservationModal()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <!-- Étapes de paiement -->
-                <div class="payment-steps">
-                    <div class="step active" id="step-1">
-                        <div class="step-number">1</div>
-                        <div class="step-label">Informations</div>
-                    </div>
-                    <div class="step" id="step-2">
-                        <div class="step-number">2</div>
-                        <div class="step-label">Vérification</div>
-                    </div>
-                    <div class="step" id="step-3">
-                        <div class="step-number">3</div>
-                        <div class="step-label">Paiement</div>
-                    </div>
-                </div>
-
-                <!-- Étape 1: Informations de réservation -->
-                <div id="step-1-content" class="step-content active">
-                    <div class="payment-grid">
-                        <!-- Formulaire de réservation Symfony -->
-                        <div>
-                            {{ form_start(form, {'attr': {'id': 'reservation-form', 'class': 'reservation-form'}}) }}
-                            
-                            <!-- Champs cachés pour le véhicule et l'utilisateur -->
-                            {{ form_widget(form._token) }}
-                            
-                            <!-- Dates de location -->
-                            <div class="form-section">
-                                <h3><i class="fas fa-calendar-alt"></i> Dates de location</h3>
-                                
-                                <!-- Champs cachés pour Symfony -->
-                                {{ form_widget(form.date_debut, {'attr': {'class': 'hidden-date-input'}}) }}
-                                {{ form_widget(form.date_fin, {'attr': {'class': 'hidden-date-input'}}) }}
-                                {{ form_widget(form.heure_debut, {'attr': {'class': 'hidden-time-input'}}) }}
-                                {{ form_widget(form.heure_fin, {'attr': {'class': 'hidden-time-input'}}) }}
-
-                                <div class="unavailable-dates-info">
-                                    <i class="fas fa-exclamation-triangle"></i>
-                                    <span>Les dates en rouge sont déjà réservées et ne sont pas disponibles.</span>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="form-label">Date de début *</label>
-                                    <div class="datetime-field">
-                                        <input type="text" class="form-input date-picker-display" 
-                                               placeholder="Sélectionnez la date" 
-                                               data-target="#{{ form.date_debut.vars.id }}"
-                                               data-time-target="#{{ form.heure_debut.vars.id }}"
-                                               readonly>
-                                        <i class="fas fa-calendar-alt"></i>
-                                    </div>
-                                    <div class="form-errors">{{ form_errors(form.date_debut) }}</div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label">Heure de début *</label>
-                                    <div class="datetime-field">
-                                        <input type="text" class="form-input time-picker-display" 
-                                               placeholder="Sélectionnez l'heure" 
-                                               data-target="#{{ form.heure_debut.vars.id }}"
-                                               readonly>
-                                        <i class="fas fa-clock"></i>
-                                    </div>
-                                    <div class="form-errors">{{ form_errors(form.heure_debut) }}</div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label">Date de fin *</label>
-                                    <div class="datetime-field">
-                                        <input type="text" class="form-input date-picker-display" 
-                                               placeholder="Sélectionnez la date" 
-                                               data-target="#{{ form.date_fin.vars.id }}"
-                                               data-time-target="#{{ form.heure_fin.vars.id }}"
-                                               readonly>
-                                        <i class="fas fa-calendar-alt"></i>
-                                    </div>
-                                    <div class="form-errors">{{ form_errors(form.date_fin) }}</div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label">Heure de fin *</label>
-                                    <div class="datetime-field">
-                                        <input type="text" class="form-input time-picker-display" 
-                                               placeholder="Sélectionnez l'heure" 
-                                               data-target="#{{ form.heure_fin.vars.id }}"
-                                               readonly>
-                                        <i class="fas fa-clock"></i>
-                                    </div>
-                                    <div class="form-errors">{{ form_errors(form.heure_fin) }}</div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label">Lieu de départ *</label>
-                                    {{ form_widget(form.lieu_depart, {'attr': {'class': 'form-input', 'placeholder': 'Adresse de départ'}}) }}
-                                    <div class="form-errors">{{ form_errors(form.lieu_depart) }}</div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label">Lieu de retour *</label>
-                                    {{ form_widget(form.lieu_retour, {'attr': {'class': 'form-input', 'placeholder': 'Adresse de retour'}}) }}
-                                    <div class="form-errors">{{ form_errors(form.lieu_retour) }}</div>
-                                </div>
-                            </div>
-
-                            <!-- Options supplémentaires -->
-                            <div class="form-section" style="margin-top: 30px;">
-                                <h3><i class="fas fa-plus-circle"></i> Options supplémentaires</h3>
-                                
-                                <div class="form-group">
-                                    <label class="form-label">Options de location</label>
-                                    <div class="options-container">
-                                        {{ form_widget(form.rESERVATIONOPTIONs) }}
-                                    </div>
-                                    <div class="form-errors">{{ form_errors(form.rESERVATIONOPTIONs) }}</div>
-                                </div>
-                            </div>
-
-                            <!-- Commentaire -->
-                            <div class="form-group">
-                                <label class="form-label">Commentaire</label>
-                                {{ form_widget(form.commentaire, {'attr': {'class': 'form-textarea', 'placeholder': 'Remarques particulières...', 'rows': 4}}) }}
-                                <div class="form-errors">{{ form_errors(form.commentaire) }}</div>
-                            </div>
-                            
-                            {{ form_end(form, {'render_rest': false}) }}
-                        </div>
-
-                        <!-- Résumé de la réservation -->
-                        <div>
-                            <div class="summary-section">
-                                <h3>Résumé de la réservation</h3>
-                                
-                                <div class="summary-item">
-                                    <span class="summary-label">Véhicule</span>
-                                    <span class="summary-value">{{ vehicule.marque }} {{ vehicule.modele }}</span>
-                                </div>
-                                <div class="summary-item">
-                                    <span class="summary-label">Durée</span>
-                                    <span class="summary-value" id="duration-display">0 jours</span>
-                                </div>
-                                <div class="summary-item">
-                                    <span class="summary-label">Prix de base</span>
-                                    <span class="summary-value" id="base-price">0€</span>
-                                </div>
-                                <div class="summary-item">
-                                    <span class="summary-label">Options</span>
-                                    <span class="summary-value" id="options-price">0€</span>
-                                </div>
-                                <div class="summary-item">
-                                    <span class="summary-label">Taxes</span>
-                                    <span class="summary-value" id="taxes-price">0€</span>
-                                </div>
-
-                                <div class="summary-total">
-                                    <div class="summary-item">
-                                        <span class="summary-label">Total TTC</span>
-                                        <span class="summary-value" id="total-price">0€</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="terms-checkbox">
-                                <input type="checkbox" id="terms" required>
-                                <label for="terms">
-                                    J'accepte les <a href="#">conditions générales de location</a> et 
-                                    la <a href="#">politique de confidentialité</a>.
-                                </label>
-                            </div>
-
-                            <div class="navigation-buttons">
-                                <button class="btn-prev" style="visibility: hidden;">Précédent</button>
-                                <button class="btn-next" onclick="goToStep(2)">Vérifier mes informations</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Étape 2: Vérification des informations utilisateur -->
-                <div id="step-2-content" class="step-content">
-                    <div class="user-info-section">
-                        <div class="user-info-header">
-                            <div class="user-info-title">Vos informations personnelles</div>
-                            <div class="user-info-status" id="user-info-status">
-                                <i class="fas fa-check-circle"></i>
-                                <span class="status-complete">Complètes</span>
-                            </div>
-                        </div>
-
-                        <div id="user-info-alert" class="info-alert" style="display: none;">
-                            <i class="fas fa-exclamation-triangle"></i>
-                            <div>
-                                <strong>Informations manquantes</strong>
-                                <p>Certaines informations nécessaires à la location sont manquantes. Veuillez les compléter pour continuer.</p>
-                            </div>
-                        </div>
-
-                        <div class="user-info-grid">
-                            <div class="info-group">
-                                <span class="info-label">Nom complet</span>
-                                <span class="info-value" id="user-fullname">{{ app.user.prenom ?? '' }} {{ app.user.nom ?? '' }}</span>
-                            </div>
-                            <div class="info-group">
-                                <span class="info-label">Email</span>
-                                <span class="info-value" id="user-email">{{ app.user.email ?? '' }}</span>
-                            </div>
-                            <div class="info-group">
-                                <span class="info-label">Téléphone</span>
-                                <span class="info-value" id="user-phone">
-                                    {% if app.user.telephone %}
-                                        {{ app.user.telephone }}
-                                    {% else %}
-                                        <span class="info-missing">Non renseigné</span>
-                                    {% endif %}
-                                </span>
-                            </div>
-                            <div class="info-group">
-                                <span class="info-label">Date de naissance</span>
-                                <span class="info-value" id="user-birthdate">
-                                    {% if app.user.dateNaissance %}
-                                        {{ app.user.dateNaissance|date('d/m/Y') }}
-                                    {% else %}
-                                        <span class="info-missing">Non renseignée</span>
-                                    {% endif %}
-                                </span>
-                            </div>
-                            <div class="info-group">
-                                <span class="info-label">Adresse</span>
-                                <span class="info-value" id="user-address">
-                                    {% if app.user.adresse %}
-                                        {{ app.user.adresse }}, {{ app.user.codePostal }} {{ app.user.ville }}, {{ app.user.pays }}
-                                    {% else %}
-                                        <span class="info-missing">Non renseignée</span>
-                                    {% endif %}
-                                </span>
-                            </div>
-                            <div class="info-group">
-                                <span class="info-label">Numéro de permis</span>
-                                <span class="info-value" id="user-license">
-                                    {% if app.user.numeroPermis %}
-                                        {{ app.user.numeroPermis }}
-                                    {% else %}
-                                        <span class="info-missing">Non renseigné</span>
-                                    {% endif %}
-                                </span>
-                            </div>
-                            <div class="info-group">
-                                <span class="info-label">Date d'expiration permis</span>
-                                <span class="info-value" id="user-license-expiry">
-                                    {% if app.user.dateExpirationPermis %}
-                                        {{ app.user.dateExpirationPermis|date('d/m/Y') }}
-                                    {% else %}
-                                        <span class="info-missing">Non renseignée</span>
-                                    {% endif %}
-                                </span>
-                            </div>
-                            <div class="info-group">
-                                <span class="info-label">Pays du permis</span>
-                                <span class="info-value" id="user-license-country">
-                                    {% if app.user.paysPermis %}
-                                        {{ app.user.paysPermis }}
-                                    {% else %}
-                                        <span class="info-missing">Non renseigné</span>
-                                    {% endif %}
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="info-actions">
-                            <button class="btn-edit" onclick="toggleUserInfoForm()">
-                                <i class="fas fa-edit"></i> Modifier mes informations
-                            </button>
-                            <button class="btn-continue" id="continue-to-payment" onclick="goToStep(3)">
-                                <i class="fas fa-arrow-right"></i> Continuer vers le paiement
-                            </button>
-                        </div>
-
-                        <!-- Formulaire d'édition des informations utilisateur -->
-                        <div class="user-info-form" id="user-info-form">
-                            <h4 style="margin-bottom: 20px;">Modifier vos informations</h4>
-                            
-                            <div class="form-group">
-                                <label class="form-label">Nom *</label>
-                                <input type="text" class="form-input" id="edit-nom" value="{{ app.user.nom ?? '' }}" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">Prénom *</label>
-                                <input type="text" class="form-input" id="edit-prenom" value="{{ app.user.prenom ?? '' }}" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">Téléphone *</label>
-                                <input type="tel" class="form-input" id="edit-telephone" value="{{ app.user.telephone ?? '' }}" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">Date de naissance *</label>
-                                <input type="date" class="form-input" id="edit-date-naissance" value="{{ app.user.dateNaissance ? app.user.dateNaissance|date('Y-m-d') : '' }}" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">Adresse *</label>
-                                <input type="text" class="form-input" id="edit-adresse" value="{{ app.user.adresse ?? '' }}" required>
-                            </div>
-                            
-                            <div class="form-row-3">
-                                <div class="form-group">
-                                    <label class="form-label">Code postal *</label>
-                                    <input type="text" class="form-input" id="edit-code-postal" value="{{ app.user.codePostal ?? '' }}" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="form-label">Ville *</label>
-                                    <input type="text" class="form-input" id="edit-ville" value="{{ app.user.ville ?? '' }}" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="form-label">Pays *</label>
-                                    <input type="text" class="form-input" id="edit-pays" value="{{ app.user.pays ?? '' }}" required>
-                                </div>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label class="form-label">Numéro de permis *</label>
-                                <input type="text" class="form-input" id="edit-numero-permis" value="{{ app.user.numeroPermis ?? '' }}" required>
-                            </div>
-                            
-                            <div class="form-row-2">
-                                <div class="form-group">
-                                    <label class="form-label">Date d'expiration du permis *</label>
-                                    <input type="date" class="form-input" id="edit-date-expiration-permis" value="{{ app.user.dateExpirationPermis ? app.user.dateExpirationPermis|date('Y-m-d') : '' }}" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="form-label">Pays du permis *</label>
-                                    <input type="text" class="form-input" id="edit-pays-permis" value="{{ app.user.paysPermis ?? '' }}" required>
-                                </div>
-                            </div>
-                            
-                            <div class="form-actions">
-                                <button class="btn-cancel" onclick="toggleUserInfoForm()">Annuler</button>
-                                <button class="btn-save" onclick="saveUserInfo()">Enregistrer</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="navigation-buttons">
-                        <button class="btn-prev" onclick="goToStep(1)">Précédent</button>
-                        <button class="btn-next" onclick="goToStep(3)">Continuer vers le paiement</button>
-                    </div>
-                </div>
-
-                <!-- Étape 3: Paiement -->
-                <div id="step-3-content" class="step-content">
-                    <div class="confirmation-success">
-                        <i class="fas fa-check-circle"></i>
-                        <h3>Réservation confirmée !</h3>
-                        <p>Votre réservation a été enregistrée avec succès</p>
-                        <p>Vous allez être redirigé vers Stripe pour le paiement</p>
-                        
-                        <div class="reservation-details">
-                            <div class="detail-item">
-                                <span class="detail-label">Véhicule</span>
-                                <span class="detail-value">{{ vehicule.marque }} {{ vehicule.modele }}</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Dates</span>
-                                <span class="detail-value" id="confirmation-dates">28 Oct - 01 Nov 2024</span>
-                            </div>
-                            <div class="detail-item">
-                                <span class="detail-label">Montant à payer</span>
-                                <span class="detail-value" id="confirmation-amount">0€</span>
-                            </div>
-                        </div>
-
-                        <div class="confirmation-actions">
-                            <button class="btn btn-primary" onclick="submitReservationForm()">
-                                <i class="fas fa-lock"></i> Procéder au paiement
-                            </button>
-                            <button class="btn btn-outline" onclick="goToStep(2)">
-                                <i class="fas fa-edit"></i> Modifier la réservation
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal de succès de paiement -->
-    <div id="successModal" class="modal">
-        <div class="modal-content" style="max-width: 600px;">
-            <div class="modal-header">
-                <h2>Paiement Confirmé !</h2>
-                <p>Votre réservation a été validée avec succès</p>
-                <span class="close" onclick="closeSuccessModal()">&times;</span>
-            </div>
-            <div class="modal-body">
-                <div class="confirmation-success">
-                    <i class="fas fa-check-circle"></i>
-                    <h3>Félicitations !</h3>
-                    <p>Votre paiement a été traité avec succès</p>
-                    <p>Un email de confirmation avec votre reçu et contrat vous a été envoyé.</p>
-                    
-                    {% if reservation_success is defined and reservation_success is not null %}
-                    <div class="reservation-details">
-                        <div class="detail-item">
-                            <span class="detail-label">Numéro de réservation</span>
-                            <span class="detail-value">{{ reservation_success.numeroReservation ?? 'N/A' }}</span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="detail-label">Véhicule</span>
-                            <span class="detail-value">
-                                {% if reservation_success.vehicule is defined and reservation_success.vehicule is not null %}
-                                    {{ reservation_success.vehicule.marque }} {{ reservation_success.vehicule.modele }}
-                                {% else %}
-                                    {{ vehicule.marque }} {{ vehicule.modele }}
-                                {% endif %}
-                            </span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="detail-label">Dates</span>
-                            <span class="detail-value">
-                                {% if reservation_success.dateDebut is defined and reservation_success.dateDebut is not null %}
-                                    {{ reservation_success.dateDebut|date('d/m/Y') }} - {{ reservation_success.dateFin|date('d/m/Y') }}
-                                {% else %}
-                                    Dates non définies
-                                {% endif %}
-                            </span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="detail-label">Lieu de départ</span>
-                            <span class="detail-value">{{ reservation_success.lieuDepart ?? 'Non spécifié' }}</span>
-                        </div>
-                        <div class="detail-item">
-                            <span class="detail-label">Montant payé</span>
-                            <span class="detail-value" style="color: var(--primary); font-weight: 700; font-size: 1.2rem;">
-                                {{ reservation_success.prixTotal ?? '0' }}€
-                            </span>
-                        </div>
-                    </div>
-                    {% endif %}
-
-                    <div class="confirmation-actions">
-                        <button class="btn-download" onclick="downloadReceiptSuccess()">
-                            <i class="fas fa-download"></i> Télécharger le reçu
-                        </button>
-                        <button class="btn-home" onclick="redirectToHome()">
-                            <i class="fas fa-home"></i> Retour à l'accueil
-                        </button>
-                        <button class="btn btn-primary" onclick="closeSuccessModal()">
-                            <i class="fas fa-car"></i> Continuer la navigation
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <!-- Footer -->
     {% include "site/link/footer.html.twig" %}
 
-    <!-- Scripts -->
+    <!-- Modal pour les détails des véhicules -->
+    <div id="vehicleModal" class="vehicle-modal">
+        <div class="vehicle-modal-content">
+            <div class="vehicle-modal-header">
+                <h2 class="vehicle-modal-title" id="vehicleModalName">Nom du véhicule</h2>
+                <button class="close-vehicle-modal">&times;</button>
+            </div>
+            <div class="vehicle-modal-body">
+                <div class="vehicle-modal-slider swiper" id="vehicleModalSlider">
+                    <div class="swiper-wrapper" id="vehicleModalSliderWrapper">
+                        <!-- Les images seront ajoutées dynamiquement -->
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+                <div class="vehicle-modal-details">
+                    <div>
+                        <h3>Description</h3>
+                        <p id="vehicleModalDescription">Description du véhicule...</p>
+
+                        <h3>Caractéristiques principales</h3>
+                        <div class="vehicle-modal-features" id="vehicleModalFeatures">
+                            <!-- Les caractéristiques seront ajoutées dynamiquement -->
+                        </div>
+
+                        <div class="vehicle-modal-equipments" id="vehicleModalEquipments">
+                            <h3>Équipements disponibles</h3>
+                            <div class="vehicle-equipment-grid" id="vehicleModalEquipmentGrid">
+                                <!-- Les équipements seront ajoutés dynamiquement -->
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Spécifications techniques</h3>
+                        <div class="vehicle-modal-specs">
+                            <div class="vehicle-specs-grid" id="vehicleModalSpecs">
+                                <!-- Les spécifications seront ajoutées dynamiquement -->
+                            </div>
+                        </div>
+
+                        <div class="vehicle-modal-price" id="vehicleModalPrice">0€ <span>/jour</span></div>
+
+                        <div class="vehicle-modal-actions">
+                            <a href="#" class="btn btn-primary" id="vehicleModalReserveBtn">Réserver Maintenant</a>
+                            <button class="btn btn-outline close-vehicle-modal">Fermer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Swiper JS #}
     <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
-    
+
     <script>
-(() => {
-  'use strict';
+        // Données des véhicules depuis Twig (version sécurisée)
+        const vehiclesData = [
+            {% for vehicule in vehicules %}
+            {
+                id: {{ vehicule.id|default(0) }},
+                name: "{{ (vehicule.marque ~ ' ' ~ vehicule.modele)|e('js') }}",
+                category: "{{ (vehicule.category.nom ?? vehicule.marque)|lower|e('js') }}",
+                price: {{ vehicule.prixJour|default(0) }},
+                fuel: "{{ vehicule.typeCarburant|default('essence')|lower|e('js') }}",
+                year: {{ vehicule.annee|default(2023) }},
+                images: [
+                    {% if vehicule.photos is defined and vehicule.photos is not empty %}
+                        {% for photo in vehicule.photos %}
+                            "{{ vich_uploader_asset(photo, 'fichierFile')|e('js') }}"{% if not loop.last %},{% endif %}
+                        {% endfor %}
+                    {% else %}
+                        "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1000&q=80"
+                    {% endif %}
+                ],
+                features: {
+                    seats: {{ vehicule.nbPlaces|default(5) }},
+                    doors: {{ vehicule.nbPortes|default(5) }},
+                    transmission: "{{ vehicule.transmission|default('Manuelle')|e('js') }}",
+                    ac: true,
+                    bluetooth: true,
+                    navigation: {{ (vehicule.prixSemaine is defined and vehicule.prixSemaine) ? 'true' : 'false' }}
+                },
+                specs: {
+                    engine: "{{ vehicule.cylindree|default('1.6L')|e('js') }}",
+                    power: "{{ vehicule.puissanceFiscale|default('120 ch')|e('js') }}",
+                    consumption: "{{ vehicule.consommation|default('6.5L/100km')|e('js') }}",
+                    acceleration: "9.5 s",
+                    trunk: "{{ (vehicule.nbPlaces is defined and vehicule.nbPlaces) ? (vehicule.nbPlaces * 100) : 450 }} L"
+                },
+                description: "{{ (vehicule.description is defined and vehicule.description ? vehicule.description : 'Véhicule de qualité, parfaitement entretenu et prêt pour la route.')|e('js') }}",
+                equipments: [
+                    {% if vehicule.equipements is defined and vehicule.equipements is not empty %}
+                        {% for equipement in vehicule.equipements %}
+                            {
+                                name: "{{ equipement.nom|e('js') }}",
+                                icon: "fas fa-check"
+                            }{% if not loop.last %},{% endif %}
+                        {% endfor %}
+                    {% endif %}
+                ]
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ];
 
-  // -----------------------------
-  // Données injectées depuis Twig (sécurisées)
-  // -----------------------------
-  const vehiclePrice = Number({{ vehicule.prixJour|default(0)|replace({',':'.'})|json_encode|raw }}) || 0;
+        // URL de base pour la réservation (on remplace l'id 0 côté JS)
+        const reservationBaseUrl = "{{ path('app_reservation_vehicule', {'id': 0}) }}";
 
-  // Construit la liste des dates indisponibles côté client sans casser le parsing JS
-  const unavailableDates = (function () {
-    const arr = [];
-    {% for reservation in vehicule.reservations %}
-      {% if reservation.dateDebut and reservation.dateFin and reservation.statut in ['confirmée','en_cours'] %}
-      (function(){
-        const start = "{{ reservation.dateDebut|date('Y-m-d') }}";
-        const end   = "{{ reservation.dateFin|date('Y-m-d') }}";
-        const s = new Date(start), e = new Date(end);
-        for (let d = new Date(s); d <= e; d.setDate(d.getDate()+1)) {
-          arr.push(d.toISOString().split('T')[0]);
-        }
-      })();
-      {% endif %}
-    {% endfor %}
-    return arr;
-  })();
+        // Variables globales
+        let vehicleModalSwiper = null;
 
-  // -----------------------------
-  // Variables d'état
-  // -----------------------------
-  let selectedOptions = [];
-  let totalPrice = 0;
-  let currentStep = 1;
-  let reservationData = {};
-  let userInfoComplete = false;
-
-  // -----------------------------
-  // Utils
-  // -----------------------------
-  function showNotification(message, type = 'info') {
-    const notification = document.createElement('div');
-    notification.className = `alert alert-${type === 'error' ? 'error' : 'success'}`;
-    notification.innerHTML = `
-      <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i> 
-      ${message}
-    `;
-    const modalBody = document.querySelector('.modal-body') || document.body;
-    modalBody.insertBefore(notification, modalBody.firstChild);
-    setTimeout(() => notification.remove(), 5000);
-  }
-
-  function formatDateFR(dateString) {
-    const date = new Date(dateString);
-    return isNaN(date) ? dateString : date.toLocaleDateString('fr-FR');
-  }
-
-function switchTab(e, tabName) {
-  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-
-  if (e && e.currentTarget) e.currentTarget.classList.add('active');
-
-  const panel = document.getElementById(tabName);
-  if (panel) panel.classList.add('active');
-}
-
-  // -----------------------------
-  // Vérification infos utilisateur
-  // -----------------------------
-  function updateUserInfoStatus(complete) {
-    const statusElement = document.getElementById('user-info-status');
-    const alertElement = document.getElementById('user-info-alert');
-    const continueButton = document.getElementById('continue-to-payment');
-
-    if (!statusElement) return;
-
-    if (complete) {
-      statusElement.innerHTML = '<i class="fas fa-check-circle"></i><span class="status-complete">Complètes</span>';
-      if (alertElement) alertElement.style.display = 'none';
-      if (continueButton) continueButton.disabled = false;
-    } else {
-      statusElement.innerHTML = '<i class="fas fa-exclamation-triangle"></i><span class="status-incomplete">Incomplètes</span>';
-      if (alertElement) alertElement.style.display = 'flex';
-      if (continueButton) continueButton.disabled = true;
-    }
-  }
-
-  function checkUserInfoCompleteness() {
-    const requiredFields = [
-      'user-phone', 'user-birthdate', 'user-address',
-      'user-license', 'user-license-expiry', 'user-license-country'
-    ];
-    let complete = true;
-    requiredFields.forEach(id => {
-      const el = document.getElementById(id);
-      if (el && el.querySelector('.info-missing')) complete = false;
-    });
-    userInfoComplete = complete;
-    updateUserInfoStatus(complete);
-    return complete;
-  }
-
-  function toggleUserInfoForm() {
-    const form = document.getElementById('user-info-form');
-    if (form) form.classList.toggle('active');
-  }
-  window.toggleUserInfoForm = toggleUserInfoForm; // utilisé par onclick
-
-  function saveUserInfo() {
-    const nom = document.getElementById('edit-nom')?.value?.trim();
-    const prenom = document.getElementById('edit-prenom')?.value?.trim();
-    const telephone = document.getElementById('edit-telephone')?.value?.trim();
-    const dateNaissance = document.getElementById('edit-date-naissance')?.value;
-    const adresse = document.getElementById('edit-adresse')?.value?.trim();
-    const codePostal = document.getElementById('edit-code-postal')?.value?.trim();
-    const ville = document.getElementById('edit-ville')?.value?.trim();
-    const pays = document.getElementById('edit-pays')?.value?.trim();
-    const numeroPermis = document.getElementById('edit-numero-permis')?.value?.trim();
-    const dateExpirationPermis = document.getElementById('edit-date-expiration-permis')?.value;
-    const paysPermis = document.getElementById('edit-pays-permis')?.value?.trim();
-
-    if (!nom || !prenom || !telephone || !dateNaissance || !adresse || !codePostal ||
-        !ville || !pays || !numeroPermis || !dateExpirationPermis || !paysPermis) {
-      alert('Veuillez remplir tous les champs obligatoires.');
-      return;
-    }
-
-    const saveBtn = document.querySelector('.btn-save');
-    const originalText = saveBtn ? saveBtn.innerHTML : null;
-    if (saveBtn) {
-      saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enregistrement...';
-      saveBtn.disabled = true;
-    }
-
-    fetch('{{ path("app_user_update_ajax") }}', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-        'X-Requested-With': 'XMLHttpRequest'
-      },
-      body: new URLSearchParams({
-        'nom': nom,
-        'prenom': prenom,
-        'telephone': telephone,
-        'dateNaissance': dateNaissance,
-        'adresse': adresse,
-        'codePostal': codePostal,
-        'ville': ville,
-        'pays': pays,
-        'numeroPermis': numeroPermis,
-        'dateExpirationPermis': dateExpirationPermis,
-        'paysPermis': paysPermis
-      })
-    })
-    .then(r => r.json())
-    .then(data => {
-      if (!data.success) throw new Error(data.message || 'Mise à jour impossible');
-      document.getElementById('user-fullname')?.replaceChildren(`${prenom} ${nom}`);
-      const phoneEl = document.getElementById('user-phone');
-      if (phoneEl) phoneEl.textContent = telephone;
-      const birthEl = document.getElementById('user-birthdate');
-      if (birthEl) birthEl.textContent = formatDateFR(dateNaissance);
-      const addrEl = document.getElementById('user-address');
-      if (addrEl) addrEl.textContent = `${adresse}, ${codePostal} ${ville}, ${pays}`;
-      const licEl = document.getElementById('user-license');
-      if (licEl) licEl.textContent = numeroPermis;
-      const licExpEl = document.getElementById('user-license-expiry');
-      if (licExpEl) licExpEl.textContent = formatDateFR(dateExpirationPermis);
-      const licCountryEl = document.getElementById('user-license-country');
-      if (licCountryEl) licCountryEl.textContent = paysPermis;
-
-      toggleUserInfoForm();
-      checkUserInfoCompleteness();
-      showNotification(data.message || 'Informations mises à jour', 'success');
-    })
-    .catch(err => {
-      console.error(err);
-      showNotification('Erreur lors de la mise à jour: ' + err.message, 'error');
-    })
-    .finally(() => {
-      if (saveBtn && originalText !== null) {
-        saveBtn.innerHTML = originalText;
-        saveBtn.disabled = false;
-      }
-    });
-  }
-  window.saveUserInfo = saveUserInfo;
-
-  // -----------------------------
-  // Modales Réservation & Succès
-  // -----------------------------
-  function openReservationModal() {
-    const modal = document.getElementById('reservationModal');
-    if (!modal) { console.error('reservationModal introuvable'); return; }
-    modal.style.display = 'block';
-    document.body.style.overflow = 'hidden';
-    calculatePrice?.();
-  }
-  window.openReservationModal = openReservationModal;
-
-  function closeReservationModal() {
-    const modal = document.getElementById('reservationModal');
-    if (!modal) return;
-    modal.style.display = 'none';
-    document.body.style.overflow = 'auto';
-    goToStep?.(1);
-  }
-  window.closeReservationModal = closeReservationModal;
-
-  function closeSuccessModal() {
-    const successModal = document.getElementById('successModal');
-    if (!successModal) return;
-    successModal.style.display = 'none';
-    if (window.history.replaceState) {
-      const url = new URL(window.location);
-      url.searchParams.delete('payment_success');
-      window.history.replaceState({}, '', url);
-    }
-  }
-  window.closeSuccessModal = closeSuccessModal;
-
-  function redirectToHome() {
-    window.location.href = "{{ path('app_site') }}";
-  }
-  window.redirectToHome = redirectToHome;
-
-  function downloadReceiptSuccess() {
-    const reservationNumber = '{{ reservation_success is defined and reservation_success is not null ? reservation_success.numeroReservation : "N/A" }}';
-    const vehicleName = '{% if reservation_success is defined and reservation_success is not null and reservation_success.vehicule is defined %}{{ reservation_success.vehicule.marque }} {{ reservation_success.vehicule.modele }}{% else %}{{ vehicule.marque }} {{ vehicule.modele }}{% endif %}';
-    const dates = '{% if reservation_success is defined and reservation_success is not null and reservation_success.dateDebut is defined %}{{ reservation_success.dateDebut|date("d/m/Y") }} - {{ reservation_success.dateFin|date("d/m/Y") }}{% else %}Dates non disponibles{% endif %}';
-    const amount = '{{ reservation_success is defined and reservation_success is not null ? reservation_success.prixTotal : "0" }}€';
-    const lieuDepart = `{{ reservation_success.lieuDepart ?? "N/A" }}`;
-
-    const receiptContent = `
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Reçu de réservation - Safarloc</title>
-<style>
-body { font-family: Arial, sans-serif; margin: 40px; color: #333; }
-.header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #1a56db; padding-bottom: 20px; }
-.header h1 { color: #1a56db; margin-bottom: 5px; }
-.details { background: #f8fafc; padding: 25px; border-radius: 12px; margin: 25px 0; }
-.detail-item { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
-.detail-item:last-child { border-bottom: none; }
-.footer { text-align: center; margin-top: 40px; color: #64748b; font-size: 14px; }
-.total { font-size: 18px; font-weight: bold; color: #1a56db; margin-top: 20px; }
-.thank-you { text-align: center; margin: 30px 0; padding: 20px; background: #f0f9ff; border-radius: 10px; }
-</style>
-</head>
-<body>
-  <div class="header">
-    <h1>Safarloc</h1>
-    <p>Reçu de réservation confirmée</p>
-  </div>
-  <div class="thank-you">
-    <h2>Merci pour votre confiance !</h2>
-    <p>Votre réservation a été confirmée et votre paiement a été traité avec succès.</p>
-  </div>
-  <div class="details">
-    <h3>Détails de la réservation</h3>
-    <div class="detail-item"><span>Numéro de réservation:</span><span><strong>${reservationNumber}</strong></span></div>
-    <div class="detail-item"><span>Date du paiement:</span><span>${new Date().toLocaleDateString('fr-FR')}</span></div>
-    <div class="detail-item"><span>Véhicule:</span><span>${vehicleName}</span></div>
-    <div class="detail-item"><span>Période de location:</span><span>${dates}</span></div>
-    <div class="detail-item"><span>Lieu de départ:</span><span>${lieuDepart}</span></div>
-    <div class="detail-item"><span>Montant payé:</span><span class="total">${amount}</span></div>
-    <div class="detail-item"><span>Statut:</span><span style="color:#10b981;font-weight:bold;">Confirmée</span></div>
-  </div>
-  <div class="footer">
-    <p>Pour toute question : 📞 +33 1 23 45 67 89 | ✉️ contact@safarloc.com</p>
-    <p>Heures d'ouverture : Lun-Sam 8h00-20h00</p>
-  </div>
-</body>
-</html>`;
-    const blob = new Blob([receiptContent], { type: 'text/html' });
-    const url = URL.createObjectURL(blob);
-    const a = Object.assign(document.createElement('a'), { href: url, download: `reçu-reservation-${reservationNumber}.html` });
-    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-  }
-  window.downloadReceiptSuccess = downloadReceiptSuccess;
-
-  // -----------------------------
-  // Étapes Réservation
-  // -----------------------------
-  function isDateRangeUnavailable(startDate, endDate) {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    for (let d = new Date(start); d <= end; d.setDate(d.getDate()+1)) {
-      const dateString = d.toISOString().split('T')[0];
-      if (unavailableDates.includes(dateString)) return true;
-    }
-    return false;
-  }
-
-  function validateStep1() {
-    const dateDebut = document.querySelector('#{{ form.date_debut.vars.id }}')?.value;
-    const dateFin   = document.querySelector('#{{ form.date_fin.vars.id }}')?.value;
-    const termsChecked = document.getElementById('terms')?.checked;
-
-    if (!dateDebut || !dateFin) {
-      alert('Veuillez sélectionner les dates de début et de fin.');
-      return false;
-    }
-    if (isDateRangeUnavailable(dateDebut, dateFin)) {
-      alert('Les dates sélectionnées ne sont pas disponibles. Veuillez choisir d\'autres dates.');
-      return false;
-    }
-    if (!termsChecked) {
-      alert('Veuillez accepter les conditions générales de location.');
-      return false;
-    }
-    return true;
-  }
-
-  function updateConfirmationDetails() {
-    const dateDebut = document.querySelector('#{{ form.date_debut.vars.id }}')?.value;
-    const dateFin   = document.querySelector('#{{ form.date_fin.vars.id }}')?.value;
-
-    if (dateDebut && dateFin) {
-      const startDate = new Date(dateDebut);
-      const endDate = new Date(dateFin);
-      const options = { day: 'numeric', month: 'short', year: 'numeric' };
-      const startStr = startDate.toLocaleDateString('fr-FR', options);
-      const endStr = endDate.toLocaleDateString('fr-FR', options);
-      const el = document.getElementById('confirmation-dates');
-      if (el) el.textContent = `${startStr} - ${endStr}`;
-    }
-    const amountEl = document.getElementById('confirmation-amount');
-    const totalEl = document.getElementById('total-price');
-    if (amountEl && totalEl) amountEl.textContent = totalEl.textContent;
-  }
-
-  function goToStep(step) {
-    if (step === 2 && !validateStep1()) return;
-    if (step === 3 && !userInfoComplete) {
-      alert('Veuillez compléter vos informations personnelles avant de continuer vers le paiement.');
-      return;
-    }
-
-    document.querySelectorAll('.step-content').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll('.step').forEach(s => s.classList.remove('active','completed'));
-
-    document.getElementById(`step-${step}-content`)?.classList.add('active');
-
-    for (let i = 1; i <= step; i++) {
-      const stepEl = document.getElementById(`step-${i}`);
-      if (!stepEl) continue;
-      if (i === step) stepEl.classList.add('active');
-      else stepEl.classList.add('completed');
-    }
-
-    currentStep = step;
-    if (step === 3) updateConfirmationDetails();
-  }
-  window.goToStep = goToStep;
-
-  function submitReservationForm() {
-    const form = document.getElementById('reservation-form');
-    const submitBtn = document.querySelector('#step-3-content .btn-primary');
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirection vers le paiement...';
-    }
-    if (!form?.checkValidity()) {
-      form?.reportValidity();
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<i class="fas fa-lock"></i> Procéder au paiement';
-      }
-      return;
-    }
-    form.submit();
-  }
-  window.submitReservationForm = submitReservationForm;
-
-  // -----------------------------
-  // Calcul prix
-  // -----------------------------
-  function calculatePrice() {
-    const dateDebut = document.querySelector('#{{ form.date_debut.vars.id }}')?.value;
-    const dateFin   = document.querySelector('#{{ form.date_fin.vars.id }}')?.value;
-    if (!dateDebut || !dateFin) return;
-
-    const start = new Date(dateDebut);
-    const end   = new Date(dateFin);
-    const diffMs = Math.abs(end - start);
-    const diffDays = Math.ceil(diffMs / (1000*60*60*24)) || 0;
-
-    const durationEl = document.getElementById('duration-display');
-    if (durationEl) durationEl.textContent = diffDays + ' jours';
-
-    const basePrice = diffDays * vehiclePrice;
-    document.getElementById('base-price') && (document.getElementById('base-price').textContent = basePrice + '€');
-
-    let optionsPrice = 0;
-    selectedOptions.forEach(o => { optionsPrice += (o.price || 0) * diffDays; });
-    document.getElementById('options-price') && (document.getElementById('options-price').textContent = optionsPrice + '€');
-
-    const taxes = Math.round((basePrice + optionsPrice) * 0.2);
-    document.getElementById('taxes-price') && (document.getElementById('taxes-price').textContent = taxes + '€');
-
-    totalPrice = basePrice + optionsPrice + taxes;
-    document.getElementById('total-price') && (document.getElementById('total-price').textContent = Math.round(totalPrice) + '€');
-  }
-  window.calculatePrice = calculatePrice;
-
-  // -----------------------------
-  // UI divers
-  // -----------------------------
-  function toggleFavorite() {
-    const btn = document.querySelector('.favorite-btn i');
-    if (!btn) return;
-    btn.classList.toggle('far');
-    btn.classList.toggle('fas');
-  }
-  window.toggleFavorite = toggleFavorite;
-
-  function switchTab(e, tabName) {
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-    if (e?.currentTarget) e.currentTarget.classList.add('active');
-    const panel = document.getElementById(tabName);
-    if (panel) panel.classList.add('active');
-  }
-  window.switchTab = switchTab;
-
-  function updateThumbnails(index) {
-    document.querySelectorAll('.thumbnail').forEach((t,i) => {
-      t.classList.toggle('active', i === index);
-    });
-  }
-  window.updateThumbnails = updateThumbnails;
-
-  function changeMainImage(index) {
-    if (window.__mainSwiper) {
-      window.__mainSwiper.slideTo(index);
-      updateThumbnails(index);
-    }
-  }
-  window.changeMainImage = changeMainImage;
-
-  // -----------------------------
-  // DOM Ready
-  // -----------------------------
-  document.addEventListener('DOMContentLoaded', function () {
-    // Menu mobile
-    const hamburger = document.querySelector('.hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const closeMenu = document.querySelector('.close-menu');
-    if (hamburger && mobileMenu) {
-      hamburger.addEventListener('click', () => {
-        mobileMenu.style.display = 'flex';
-        setTimeout(() => mobileMenu.classList.add('active'), 10);
-      });
-    }
-    if (closeMenu && mobileMenu) {
-      closeMenu.addEventListener('click', () => {
-        mobileMenu.classList.remove('active');
-        setTimeout(() => { mobileMenu.style.display = 'none'; }, 300);
-      });
-    }
-
-    // Menu utilisateur mobile
-    const mobileUserProfile = document.getElementById('mobileUserProfile');
-    const mobileUserDropdown = document.getElementById('mobileUserDropdown');
-    if (mobileUserProfile && mobileUserDropdown) {
-      mobileUserProfile.addEventListener('click', function () {
-        mobileUserProfile.classList.toggle('active');
-        mobileUserDropdown.classList.toggle('active');
-      });
-    }
-
-    // Flatpickr (guards si non chargé)
-    if (typeof flatpickr === 'function') {
-      const dateConfig = {
-        enableTime: false,
-        dateFormat: "Y-m-d",
-        altFormat: "d/m/Y",
-        altInput: true,
-        locale: "fr",
-        minDate: "today",
-        static: true,
-        appendTo: document.body,
-        clickOpens: true,
-        theme: "light",
-        disable: [
-          function(date) {
-            const ds = date.toISOString().split('T')[0];
-            return unavailableDates.includes(ds);
-          }
-        ],
-        onDayCreate: function(dObj, dStr, fp, dayElem) {
-          const ds = dayElem.dateObj.toISOString().split('T')[0];
-          if (unavailableDates.includes(ds)) dayElem.classList.add('unavailable');
-        },
-        onReady: function(selectedDates, dateStr, instance) {
-          instance.calendarContainer.style.zIndex = "9999";
-        },
-        onChange: function(selectedDates, dateStr, instance) {
-          const targetInput = document.querySelector(instance.input.dataset.target);
-          if (targetInput) targetInput.value = dateStr;
-          calculatePrice();
-        }
-      };
-
-      const timeConfig = {
-        enableTime: true,
-        noCalendar: true,
-        dateFormat: "H:i",
-        time_24hr: true,
-        locale: "fr",
-        static: true,
-        position: "auto",
-        appendTo: document.body,
-        clickOpens: true,
-        theme: "light",
-        onReady: function(selectedDates, dateStr, instance) {
-          instance.calendarContainer.style.zIndex = "9999";
-        },
-        onChange: function(selectedDates, dateStr, instance) {
-          const targetInput = document.querySelector(instance.input.dataset.target);
-          if (targetInput) targetInput.value = dateStr;
-          calculatePrice();
-        }
-      };
-
-      document.querySelectorAll('.date-picker-display').forEach(el => flatpickr(el, dateConfig));
-      document.querySelectorAll('.time-picker-display').forEach(el => flatpickr(el, timeConfig));
-
-      // Sync affichages initiaux
-      document.querySelectorAll('.date-picker-display').forEach(displayInput => {
-        const targetId = displayInput.dataset.target;
-        const targetInput = document.querySelector(targetId);
-        if (targetInput?.value) {
-          const d = new Date(targetInput.value + 'T00:00:00');
-          if (!isNaN(d)) displayInput.value = d.toLocaleDateString('fr-FR');
-        }
-      });
-      document.querySelectorAll('.time-picker-display').forEach(displayInput => {
-        const targetId = displayInput.dataset.target;
-        const targetInput = document.querySelector(targetId);
-        if (targetInput?.value) displayInput.value = targetInput.value;
-      });
-    } else {
-      console.warn('Flatpickr non chargé – le datepicker sera inactif.');
-    }
-
-    // Swiper (guards si non chargé)
-    if (typeof Swiper === 'function') {
-      window.__mainSwiper = new Swiper('.main-image-slider', {
-        slidesPerView: 1,
-        spaceBetween: 0,
-        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-        on: { slideChange: function() { updateThumbnails(this.activeIndex); } }
-      });
-
-      new Swiper('.similar-slider', {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-        pagination: { el: '.swiper-pagination', clickable: true },
-        breakpoints: { 640: { slidesPerView: 2 }, 992: { slidesPerView: 3 }, 1200: { slidesPerView: 4 } }
-      });
-    } else {
-      console.warn('Swiper non chargé – les carrousels seront statiques.');
-    }
-
-    // Options (checkbox)
-    const optionCheckboxes = document.querySelectorAll('input[name="{{ form.rESERVATIONOPTIONs.vars.full_name }}[]"]');
-    optionCheckboxes.forEach(cb => {
-      const label = cb.closest('label');
-      if (label) {
-        label.style.cssText = `
-          display:flex;align-items:center;gap:10px;padding:12px;border:2px solid var(--gray-light);
-          border-radius:8px;cursor:pointer;transition:var(--transition);margin-bottom:8px;
-        `;
-        label.addEventListener('mouseenter', () => { label.style.borderColor = 'var(--primary)'; });
-        label.addEventListener('mouseleave', () => { if (!cb.checked) label.style.borderColor = 'var(--gray-light)'; });
-
-        const applyCheckedStyle = () => {
-          if (cb.checked) {
-            label.style.borderColor = 'var(--primary)';
-            label.style.background = 'rgba(26, 86, 219, 0.05)';
-          } else {
-            label.style.borderColor = 'var(--gray-light)';
-            label.style.background = 'transparent';
-          }
-        };
-        applyCheckedStyle();
-
-        cb.addEventListener('change', function () {
-          const optionId = this.value;
-          const optionName = label.textContent.trim();
-          const optionPrice = parseFloat(this.dataset.price) || 0;
-
-          if (this.checked) {
-            selectedOptions.push({ id: optionId, name: optionName, price: optionPrice });
-          } else {
-            selectedOptions = selectedOptions.filter(o => o.id !== optionId);
-          }
-          applyCheckedStyle();
-          calculatePrice();
+        // Initialisation principale
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initialisation de la page véhicules...');
+            setupEventListeners();
+            checkFavorites();
+            initializeSwiper();
         });
-      }
-    });
 
-    // Vérifier complétude au chargement
-    checkUserInfoCompleteness();
+        // Configuration des écouteurs d'événements
+        function setupEventListeners() {
+            console.log('Configuration des écouteurs...');
 
-    // Fermer la modale en cliquant dehors
-    window.addEventListener('click', function (evt) {
-      const modal = document.getElementById('reservationModal');
-      if (modal && evt.target === modal) closeReservationModal();
-      const successModal = document.getElementById('successModal');
-      if (successModal && evt.target === successModal) closeSuccessModal();
-    });
-  });
-})();
-</script>
+            // Recherche en temps réel
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', debounce(filterVehicles, 300));
+            }
 
-</body>
-</html>
+            // Filtres
+            const categoryFilter = document.getElementById('categoryFilter');
+            const priceFilter = document.getElementById('priceFilter');
+            const fuelFilter = document.getElementById('fuelFilter');
+
+            if (categoryFilter) categoryFilter.addEventListener('change', filterVehicles);
+            if (priceFilter) priceFilter.addEventListener('change', filterVehicles);
+            if (fuelFilter) fuelFilter.addEventListener('change', filterVehicles);
+
+            // Boutons
+            const applyFilters = document.getElementById('applyFilters');
+            const resetFiltersBtn = document.getElementById('resetFilters');
+
+            if (applyFilters) applyFilters.addEventListener('click', filterVehicles);
+            if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetAllFilters);
+
+            // Tri
+            const sortSelect = document.getElementById('sortSelect');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', function(e) {
+                    sortVehicles(e.target.value);
+                });
+            }
+
+            // Boutons favoris
+            const favoriteBtns = document.querySelectorAll('.favorite-btn');
+            favoriteBtns.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const vehicleId = this.getAttribute('data-vehicle-id');
+                    toggleFavorite(vehicleId, this);
+                });
+            });
+
+            // Boutons détails
+            const detailBtns = document.querySelectorAll('.btn-details');
+            detailBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const vehicleId = this.getAttribute('data-vehicle-id');
+                    showVehicleDetails(vehicleId);
+                });
+            });
+
+            // Fermeture modale
+            const closeModalBtns = document.querySelectorAll('.close-vehicle-modal');
+            closeModalBtns.forEach(btn => {
+                btn.addEventListener('click', closeVehicleModal);
+            });
+
+            // Fermer modale en cliquant à l'extérieur
+            const modal = document.getElementById('vehicleModal');
+            if (modal) {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeVehicleModal();
+                    }
+                });
+            }
+
+            // Header scroll
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (header && window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else if (header) {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Gestion du menu mobile + escape
+            setupMobileMenu();
+        }
+
+        // Initialiser Swiper
+        function initializeSwiper() {
+            if (document.getElementById('vehicleModalSlider')) {
+                vehicleModalSwiper = new Swiper('#vehicleModalSlider', {
+                    slidesPerView: 1,
+                    spaceBetween: 10,
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                    },
+                    loop: true,
+                });
+            }
+        }
+
+        // Fonction de debounce pour la recherche
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Filtrage des véhicules
+        function filterVehicles() {
+            console.log('Filtrage des véhicules...');
+            const searchTerm = (document.getElementById('searchInput').value || '').toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            const maxPrice = document.getElementById('priceFilter').value;
+            const fuel = document.getElementById('fuelFilter').value;
+
+            const vehicleCards = document.querySelectorAll('.vehicle-card');
+            let visibleCount = 0;
+
+            vehicleCards.forEach(card => {
+                const vehicleId = parseInt(card.dataset.vehicleId, 10);
+                const vehicle = vehiclesData.find(v => v.id === vehicleId);
+
+                if (!vehicle) {
+                    card.style.display = 'none';
+                    return;
+                }
+
+                const matchesSearch =
+                    !searchTerm ||
+                    vehicle.name.toLowerCase().includes(searchTerm) ||
+                    vehicle.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !category || vehicle.category === category;
+                const matchesPrice = !maxPrice || vehicle.price <= parseInt(maxPrice, 10);
+                const matchesFuel = !fuel || vehicle.fuel === fuel;
+
+                const isVisible = matchesSearch && matchesCategory && matchesPrice && matchesFuel;
+                card.style.display = isVisible ? 'block' : 'none';
+
+                if (isVisible) visibleCount++;
+            });
+
+            // Mettre à jour le compteur de résultats
+            const resultsCount = document.getElementById('resultsCount');
+            if (resultsCount) {
+                resultsCount.textContent = `${visibleCount} véhicule${visibleCount > 1 ? 's' : ''} trouvé${visibleCount > 1 ? 's' : ''}`;
+            }
+        }
+
+        // Réinitialisation des filtres
+        function resetAllFilters() {
+            console.log('Réinitialisation des filtres...');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('priceFilter').value = '';
+            document.getElementById('fuelFilter').value = '';
+            document.getElementById('sortSelect').value = 'price-asc';
+
+            filterVehicles();
+        }
+
+        // Tri des véhicules
+        function sortVehicles(sortType) {
+            console.log('Tri des véhicules:', sortType);
+            const grid = document.getElementById('vehiclesGrid');
+            const vehicleCards = Array.from(document.querySelectorAll('.vehicle-card'));
+
+            vehicleCards.sort((a, b) => {
+                const aId = parseInt(a.dataset.vehicleId, 10);
+                const bId = parseInt(b.dataset.vehicleId, 10);
+                const vehicleA = vehiclesData.find(v => v.id === aId);
+                const vehicleB = vehiclesData.find(v => v.id === bId);
+
+                if (!vehicleA || !vehicleB) return 0;
+
+                switch (sortType) {
+                    case 'price-asc':
+                        return vehicleA.price - vehicleB.price;
+                    case 'price-desc':
+                        return vehicleB.price - vehicleA.price;
+                    case 'name-asc':
+                        return vehicleA.name.localeCompare(vehicleB.name);
+                    case 'name-desc':
+                        return vehicleB.name.localeCompare(vehicleA.name);
+                    case 'year-desc':
+                        return vehicleB.year - vehicleA.year;
+                    default:
+                        return 0;
+                }
+            });
+
+            // Réorganiser les cartes dans le DOM
+            vehicleCards.forEach(card => grid.appendChild(card));
+        }
+
+        // Affichage des détails d'un véhicule
+        function showVehicleDetails(vehicleId) {
+            console.log('Affichage détails véhicule:', vehicleId);
+            const vehicle = vehiclesData.find(v => v.id === parseInt(vehicleId, 10));
+            if (!vehicle) {
+                console.error('Véhicule non trouvé:', vehicleId);
+                return;
+            }
+
+            // Mettre à jour le modal avec les données du véhicule
+            document.getElementById('vehicleModalName').textContent = vehicle.name;
+            document.getElementById('vehicleModalDescription').textContent = vehicle.description;
+            document.getElementById('vehicleModalPrice').innerHTML = `${vehicle.price}€ <span>/jour</span>`;
+
+            // Mettre à jour le lien de réservation (remplace le 0 à la fin par l'id)
+            const reserveBtn = document.getElementById('vehicleModalReserveBtn');
+            reserveBtn.href = reservationBaseUrl.replace(/0$/, vehicleId);
+
+            // Images du slider
+            const sliderWrapper = document.getElementById('vehicleModalSliderWrapper');
+            sliderWrapper.innerHTML = vehicle.images.map(img => `
+                <div class="swiper-slide">
+                    <img src="${img}" alt="${vehicle.name}" loading="lazy">
+                </div>
+            `).join('');
+
+            // Caractéristiques
+            const featuresContainer = document.getElementById('vehicleModalFeatures');
+            featuresContainer.innerHTML = `
+                <div class="vehicle-modal-feature">
+                    <i class="fas fa-user-friends"></i>
+                    <span>${vehicle.features.seats} places</span>
+                </div>
+                <div class="vehicle-modal-feature">
+                    <i class="fas fa-suitcase"></i>
+                    <span>${vehicle.features.doors} portes</span>
+                </div>
+                <div class="vehicle-modal-feature">
+                    <i class="fas fa-gas-pump"></i>
+                    <span>${getFuelLabel(vehicle.fuel)}</span>
+                </div>
+                <div class="vehicle-modal-feature">
+                    <i class="fas fa-cogs"></i>
+                    <span>${vehicle.features.transmission}</span>
+                </div>
+                <div class="vehicle-modal-feature">
+                    <i class="fas fa-snowflake"></i>
+                    <span>Climatisation</span>
+                </div>
+                <div class="vehicle-modal-feature">
+                    <i class="fas fa-bluetooth"></i>
+                    <span>${vehicle.features.bluetooth ? 'Bluetooth' : 'Sans Bluetooth'}</span>
+                </div>
+            `;
+
+            // Équipements
+            const equipmentContainer = document.getElementById('vehicleModalEquipmentGrid');
+            if (vehicle.equipments && vehicle.equipments.length > 0) {
+                equipmentContainer.innerHTML = vehicle.equipments.map(equipment => `
+                    <div class="vehicle-equipment-item">
+                        <i class="${equipment.icon || 'fas fa-check'}"></i>
+                        <span>${equipment.name}</span>
+                    </div>
+                `).join('');
+                document.getElementById('vehicleModalEquipments').style.display = 'block';
+            } else {
+                document.getElementById('vehicleModalEquipments').style.display = 'none';
+            }
+
+            // Spécifications techniques
+            const specsContainer = document.getElementById('vehicleModalSpecs');
+            specsContainer.innerHTML = `
+                <div class="vehicle-spec-item">
+                    <span class="vehicle-spec-name">Moteur</span>
+                    <span class="vehicle-spec-value">${vehicle.specs.engine}</span>
+                </div>
+                <div class="vehicle-spec-item">
+                    <span class="vehicle-spec-name">Puissance</span>
+                    <span class="vehicle-spec-value">${vehicle.specs.power}</span>
+                </div>
+                <div class="vehicle-spec-item">
+                    <span class="vehicle-spec-name">Consommation</span>
+                    <span class="vehicle-spec-value">${vehicle.specs.consumption}</span>
+                </div>
+                <div class="vehicle-spec-item">
+                    <span class="vehicle-spec-name">Année</span>
+                    <span class="vehicle-spec-value">${vehicle.year}</span>
+                </div>
+                <div class="vehicle-spec-item">
+                    <span class="vehicle-spec-name">Coffre</span>
+                    <span class="vehicle-spec-value">${vehicle.specs.trunk}</span>
+                </div>
+                <div class="vehicle-spec-item">
+                    <span class="vehicle-spec-name">Carburant</span>
+                    <span class="vehicle-spec-value">${getFuelLabel(vehicle.fuel)}</span>
+                </div>
+            `;
+
+            // Réinitialiser le slider
+            if (vehicleModalSwiper) {
+                vehicleModalSwiper.destroy();
+            }
+
+            // Ouvrir le modal
+            openVehicleModal();
+
+            // Réinitialiser Swiper
+            setTimeout(() => {
+                vehicleModalSwiper = new Swiper('#vehicleModalSlider', {
+                    slidesPerView: 1,
+                    spaceBetween: 10,
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                    pagination: {
+                        el: '.swiper-pagination',
+                        clickable: true,
+                    },
+                    autoplay: {
+                        delay: 4000,
+                    },
+                    loop: vehicle.images.length > 1,
+                });
+            }, 100);
+        }
+
+        // Fonction pour basculer les favoris
+        async function toggleFavorite(vehicleId, button) {
+            console.log('Toggle favoris:', vehicleId);
+
+            // Vérifier si l'utilisateur est connecté
+            const isLoggedIn = {% if app.user %}true{% else %}false{% endif %};
+
+            if (!isLoggedIn) {
+                showNotification('Veuillez vous connecter pour ajouter aux favoris', 'warning');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/favoris/toggle/${vehicleId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    credentials: 'include'
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    const icon = button.querySelector('i');
+
+                    if (result.action === 'added') {
+                        button.classList.add('active');
+                        icon.className = 'fas fa-heart';
+                        button.style.color = '#ef4444';
+                    } else {
+                        button.classList.remove('active');
+                        icon.className = 'far fa-heart';
+                        button.style.color = '';
+                    }
+
+                    showNotification(result.message, 'success');
+                } else {
+                    showNotification(result.message || 'Action non effectuée', 'error');
+                }
+            } catch (error) {
+                console.error('Erreur favoris:', error);
+                showNotification('Erreur lors de la mise à jour des favoris', 'error');
+            }
+        }
+
+        // Fonction pour vérifier l'état des favoris
+        async function checkFavorites() {
+            console.log('Vérification des favoris...');
+            const favoriteBtns = document.querySelectorAll('.favorite-btn');
+
+            for (const btn of favoriteBtns) {
+                const vehicleId = btn.getAttribute('data-vehicle-id');
+
+                try {
+                    const response = await fetch(`/favoris/check/${vehicleId}`, {
+                        credentials: 'include'
+                    });
+                    const result = await response.json();
+
+                    if (result.success && result.is_favori) {
+                        btn.classList.add('active');
+                        const icon = btn.querySelector('i');
+                        icon.className = 'fas fa-heart';
+                        btn.style.color = '#ef4444';
+                    }
+                } catch (error) {
+                    console.error('Erreur vérification favoris:', error);
+                }
+            }
+        }
+
+        // Fonction pour afficher les notifications
+        function showNotification(message, type = 'info') {
+            // Supprimer les notifications existantes
+            const existingNotifications = document.querySelectorAll('.vehicle-notification');
+            existingNotifications.forEach(notif => notif.remove());
+
+            // Créer une nouvelle notification
+            const notification = document.createElement('div');
+            notification.className = `vehicle-notification ${type}`;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            // Animation d'entrée
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            // Supprimer après 3 secondes
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Fonctions utilitaires
+        function getFuelLabel(fuel) {
+            const labels = {
+                'essence': 'Essence',
+                'diesel': 'Diesel',
+                'hybride': 'Hybride',
+                'electrique': 'Électrique'
+            };
+            return labels[fuel] || fuel;
+        }
+
+        // Fonctions pour les modales
+        function openVehicleModal() {
+            document.getElementById('vehicleModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVehicleModal() {
+            document.getElementById('vehicleModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            if (vehicleModalSwiper) {
+                vehicleModalSwiper.destroy();
+                vehicleModalSwiper = null;
+            }
+        }
+
+        // Gestion du menu mobile + Échap
+        function setupMobileMenu() {
+            const hamburger = document.querySelector('.hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMenu = document.querySelector('.close-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            const mobileUserProfile = document.getElementById('mobileUserProfile');
+            const mobileUserDropdown = document.getElementById('mobileUserDropdown');
+
+            // Menu principal mobile
+            if (hamburger && mobileMenu) {
+                hamburger.addEventListener('click', function() {
+                    mobileMenu.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                    setTimeout(() => {
+                        mobileMenu.classList.add('active');
+                    }, 10);
+                });
+            }
+
+            if (closeMenu && mobileMenu) {
+                closeMenu.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                    setTimeout(() => {
+                        mobileMenu.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }, 300);
+                });
+            }
+
+            if (mobileNavLinks) {
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.remove('active');
+                        setTimeout(() => {
+                            mobileMenu.style.display = 'none';
+                            document.body.style.overflow = 'auto';
+                        }, 300);
+                    });
+                });
+            }
+
+            // Menu déroulant du profil utilisateur
+            if (mobileUserProfile && mobileUserDropdown) {
+                mobileUserProfile.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    mobileUserProfile.classList.toggle('active');
+                    mobileUserDropdown.classList.toggle('active');
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!mobileUserProfile.contains(e.target) && !mobileUserDropdown.contains(e.target)) {
+                        mobileUserProfile.classList.remove('active');
+                        mobileUserDropdown.classList.remove('active');
+                    }
+                });
+
+                mobileUserDropdown.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            }
+
+            // Fermer le menu / modal avec la touche Échap
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (mobileMenu && mobileMenu.classList.contains('active') && closeMenu) {
+                        closeMenu.click();
+                    }
+                    if (document.getElementById('vehicleModal').style.display === 'block') {
+                        closeVehicleModal();
+                    }
+                }
+            });
+        }
+
+        console.log('JavaScript de la page véhicules chargé avec succès!');
+    </script>
+{% endblock %}

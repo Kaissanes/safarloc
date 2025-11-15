@@ -144,6 +144,8 @@ $carburants = $this->entityManager->getRepository(Carburant::class)
         ]);
     }
 
+
+
     #[Route('/vehicule/add', name: 'app_espacepro_add_vehicule', methods: ['POST'])]
     public function addVehicule(Request $request): Response
     {
@@ -1214,44 +1216,105 @@ public function testEtatLieux(int $id): JsonResponse
         return $this->redirectToRoute('app_espacepro', ['_fragment' => 'documents']);
     }
 
-    #[Route('/document/telecharger/{id}', name: 'app_espacepro_telecharger_document', methods: ['GET'])]
-    public function telechargerDocument(int $id): Response
-    {
-        $document = $this->entityManager->getRepository(Document::class)->find($id);
-        
-        if (!$document) {
-            throw $this->createNotFoundException('Document non trouvé');
-        }
-
-        // Vérifier les droits
-        $user = $this->security->getUser();
-        $agence = $this->entityManager->getRepository(Agence::class)->findOneBy(['user' => $user]);
-        
-        if ($document->getVehicule() && $document->getVehicule()->getAgence() !== $agence) {
-            throw $this->createAccessDeniedException('Accès non autorisé');
-        }
-
-        $filePath = $this->getParameter('kernel.project_dir').'/public'.$document->getUrlFichier();
-        
-        if (!file_exists($filePath)) {
-            throw $this->createNotFoundException('Fichier non trouvé');
-        }
-
-        $response = new Response(file_get_contents($filePath));
-        
-        // Déterminer le type MIME
-        $mimeType = mime_content_type($filePath);
-        if ($mimeType === false) {
-            $mimeType = 'application/octet-stream';
-        }
-        
-        $response->headers->set('Content-Type', $mimeType);
-        $response->headers->set('Content-Disposition', 
-            'attachment; filename="' . $document->getNomFichier() . '"');
-        $response->headers->set('Content-Length', filesize($filePath));
-        
-        return $response;
+    #[Route('/document/{id}/telecharger', name: 'app_espacepro_telecharger_document')]
+public function telechargerDocument(int $id): Response
+{
+    $document = $this->entityManager->getRepository(Document::class)->find($id);
+    
+    if (!$document) {
+        throw $this->createNotFoundException('Document non trouvé');
     }
+
+    // Vérifier les droits
+    $user = $this->security->getUser();
+    $agence = $this->entityManager->getRepository(Agence::class)->findOneBy(['user' => $user]);
+    
+    if ($document->getVehicule() && $document->getVehicule()->getAgence() !== $agence) {
+        throw $this->createAccessDeniedException('Accès non autorisé');
+    }
+
+    $filePath = $this->getParameter('kernel.project_dir').'/public'.$document->getUrlFichier();
+    
+    if (!file_exists($filePath)) {
+        throw $this->createNotFoundException('Fichier non trouvé: ' . $filePath);
+    }
+
+    // Créer la réponse
+    $response = new Response(file_get_contents($filePath));
+    
+    // Déterminer le type MIME
+    $mimeType = mime_content_type($filePath);
+    if ($mimeType === false) {
+        $mimeType = 'application/octet-stream';
+    }
+    
+    $response->headers->set('Content-Type', $mimeType);
+    $response->headers->set('Content-Disposition', 
+        'attachment; filename="' . $document->getNomFichier() . '"');
+    $response->headers->set('Content-Length', filesize($filePath));
+    
+    return $response;
+}
+
+#[Route('/api/revenus-mensuels', name: 'app_espacepro_revenus_mensuels', methods: ['GET'])]
+public function getRevenusMensuels(): JsonResponse
+{
+    $user = $this->security->getUser();
+    $agence = $this->entityManager->getRepository(Agence::class)->findOneBy(['user' => $user]);
+
+    if (!$agence) {
+        return new JsonResponse(['success' => false, 'message' => 'Agence non trouvée'], 404);
+    }
+
+    // Récupérer les 12 derniers mois
+    $endDate = new \DateTime();
+    $startDate = (new \DateTime())->modify('-11 months');
+    
+    $revenusMensuels = [];
+    $current = clone $startDate;
+    
+    while ($current <= $endDate) {
+        $mois = $current->format('Y-m');
+        $revenusMensuels[$mois] = [
+            'mois' => $current->format('M Y'),
+            'revenus' => 0,
+            'reservations' => 0
+        ];
+        $current->modify('+1 month');
+    }
+
+    // Récupérer les réservations des 12 derniers mois
+    $reservations = $this->entityManager->getRepository(Reservation::class)
+        ->createQueryBuilder('r')
+        ->join('r.vehicule', 'v')
+        ->where('v.agence = :agence')
+        ->andWhere('r.dateReservation >= :startDate')
+        ->andWhere('r.statut IN (:statuts)')
+        ->setParameter('agence', $agence)
+        ->setParameter('startDate', $startDate->format('Y-m-01'))
+        ->setParameter('statuts', ['confirmee', 'en_cours', 'terminee'])
+        ->getQuery()
+        ->getResult();
+
+    // Calculer les revenus par mois
+    foreach ($reservations as $reservation) {
+        $mois = $reservation->getDateReservation()->format('Y-m');
+        if (isset($revenusMensuels[$mois])) {
+            $revenusMensuels[$mois]['revenus'] += (float) $reservation->getPrixTotal();
+            $revenusMensuels[$mois]['reservations']++;
+        }
+    }
+
+    // Convertir en format pour le graphique
+    $data = [
+        'labels' => array_column($revenusMensuels, 'mois'),
+        'revenus' => array_column($revenusMensuels, 'revenus'),
+        'reservations' => array_column($revenusMensuels, 'reservations')
+    ];
+
+    return new JsonResponse(['success' => true, 'data' => $data]);
+}
+
 
     #[Route('/document/visualiser/{id}', name: 'app_espacepro_visualiser_document', methods: ['GET'])]
     public function visualiserDocument(int $id): Response
