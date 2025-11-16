@@ -1639,8 +1639,13 @@ private function getNiveauCarburantActuel(array $carburantData): int
         // Rediriger simplement vers la route Stripe existante
         return $this->redirectToRoute('app_paiement_stripe', ['reservationId' => $id]);
     }
+    /**
+ * Génère un numéro de réservation basé sur l'ID auto-incrémenté.
+ * Format : RES-YYYY-0001
+ */
 
-    #[Route('/site/reservation/{id}', name: 'app_reservation_vehicule')]
+
+   #[Route('/site/reservation/{id}', name: 'app_reservation_vehicule')]
     public function reservation(
         Vehicule $vehicule,
         Request $request
@@ -1657,8 +1662,7 @@ private function getNiveauCarburantActuel(array $carburantData): int
             $session->remove('paiement_success');
             $reservationSuccess = $this->entityManager->getRepository(Reservation::class)->find($paiementSuccessData['reservation_id']);
             if ($reservationSuccess && $reservationSuccess->getUser() === $this->getUser()) {
-                $message = '✅ Paiement confirmé ! Votre réservation a été validée. Numéro: ' . $reservationSuccess->getNumeroReservation();
-                $this->addFlash('success', $message);
+                $this->addFlash('success', '✅ Paiement confirmé ! Votre réservation a été validée. Numéro: ' . $reservationSuccess->getNumeroReservation());
             }
         }
 
@@ -1682,7 +1686,7 @@ private function getNiveauCarburantActuel(array $carburantData): int
         $reservation->setVehicule($vehicule);
         $reservation->setUser($this->getUser());
         $reservation->setDateReservation(new \DateTime());
-        $reservation->setStatut('en_attente');
+        $reservation->setStatut('en_attente_paiement');
 
         $form = $this->createForm(ReservationType::class, $reservation, [
             'mode_public' => true,
@@ -1691,6 +1695,7 @@ private function getNiveauCarburantActuel(array $carburantData): int
         ]);
 
         $form->handleRequest($request);
+        
 
         if ($form->isSubmitted() && $form->isValid()) {
             try {
@@ -1698,38 +1703,35 @@ private function getNiveauCarburantActuel(array $carburantData): int
                 $dateDebut = $reservation->getDateDebut();
                 $dateFin = $reservation->getDateFin();
                 
-                // Vérifier les conflits de réservation
                 if ($this->hasReservationConflict($vehicule, $dateDebut, $dateFin)) {
                     $this->addFlash('error', 'Certaines dates sélectionnées sont déjà réservées. Veuillez choisir d\'autres dates.');
                 } else {
-                    $prixTotal = $this->calculerPrixTotal($reservation);
-                    $reservation->setPrixTotal((string)$prixTotal);
-                    $reservation->setPrixLocation((string)$prixTotal);
+                    // Calculer le prix total
+                    // Calculer le prix total
+$prixTotal = $this->calculerPrixTotal($reservation);
+$reservation->setPrixTotal((string)$prixTotal);
+$reservation->setPrixLocation((string)$prixTotal);
 
-                    $date = date('dmy');
+// 1️⃣ Sauvegarder la réservation pour obtenir l'ID auto-incrémenté
+$this->entityManager->persist($reservation);
+$this->entityManager->flush(); // 🔥 l'ID est maintenant disponible
 
-// Génère un identifiant unique (par exemple, un numéro incrémental ou un identifiant unique basé sur uniqid)
- static $compteur = 0;
+// 2️⃣ Générer le numéro de réservation basé sur l'ID (format 0001, 0002...)
+$id = $reservation->getId();
+$numeroReservation = sprintf("RES-%s-%04d", date('Y'), $id); 
+// Exemple → RES-2025-0007
 
-    // Incrémenter l'ID
-    $compteur++;
-
-    // Formater le numéro de réservation avec l'ID incrémenté
-    $numeroReservation = 'RES-' . $date . '-' . str_pad($compteur, 3, '0', STR_PAD_LEFT);
-
-
-// Assigne à ton objet reservation
+// 3️⃣ Enregistrer le numéro dans l'entité
 $reservation->setNumeroReservation($numeroReservation);
 
-                    // Sauvegarder la réservation en attente de paiement
-                    $reservation->setStatut('en_attente_paiement');
-                    $this->entityManager->persist($reservation);
-                    $this->entityManager->flush();
+// 4️⃣ Deuxième flush pour sauvegarder le numéro
+$this->entityManager->flush();
 
-                    // Rediriger vers la page de paiement Stripe
-                    return $this->redirectToRoute('app_paiement_stripe', [
-                        'reservationId' => $reservation->getId()
-                    ]);
+// 5️⃣ Redirection vers Stripe
+return $this->redirectToRoute('app_paiement_stripe', [
+    'reservationId' => $reservation->getId(),
+]);
+
                 }
                 
             } catch (\Exception $e) {
@@ -1913,8 +1915,7 @@ $reservation->setNumeroReservation($numeroReservation);
             return $this->redirectToRoute('app_reservation_vehicule', ['id' => $reservation->getVehicule()->getId()]);
         }
     }
-
-    #[Route('/paiement/success/{reservationId}', name: 'app_paiement_success')]
+     #[Route('/paiement/success/{reservationId}', name: 'app_paiement_success')]
     public function paiementSuccess(int $reservationId, Request $request): Response
     {
         $reservation = $this->entityManager->getRepository(Reservation::class)->find($reservationId);
@@ -1933,13 +1934,12 @@ $reservation->setNumeroReservation($numeroReservation);
         
         $this->entityManager->flush();
 
-        // Envoyer l'email de confirmation et capturer le résultat
+        // Envoyer l'email de confirmation
         $emailSent = false;
         try {
             $this->emailService->sendReservationConfirmation($reservation, $reservation->getUser());
             $emailSent = true;
         } catch (\Exception $e) {
-            // Logger l'erreur mais ne pas bloquer le processus
             error_log('Erreur envoi email: ' . $e->getMessage());
         }
 
@@ -2381,7 +2381,7 @@ public function modifyReservation(int $id, Request $request, EntityManagerInterf
         }
     }
 
-    #[Route('/user/update-profile-ajax', name: 'app_user_update_ajax', methods: ['POST'])]
+   #[Route('/user/update-profile-ajax', name: 'app_user_update_ajax', methods: ['POST'])]
     public function updateUserProfileAjax(Request $request): JsonResponse
     {
         $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
@@ -2455,6 +2455,7 @@ public function modifyReservation(int $id, Request $request, EntityManagerInterf
             ], 500);
         }
     }
+
 
     #[Route('/user/update-avatar', name: 'app_user_update_avatar', methods: ['POST'])]
     public function updateAvatar(Request $request, EntityManagerInterface $entityManager): JsonResponse
